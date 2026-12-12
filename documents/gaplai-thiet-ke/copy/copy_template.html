@@ -1,0 +1,299 @@
+<title>Bảng chữ Gaplai</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Bố cục: tài liệu một cột cùng hệ với các trang dự án; bảng chữ lọc được, mỗi màn là một nhóm; phần gửi luật sư dạng văn bản đọc liền */
+:root{
+  --bg:#FFFFFF; --surface:#F7F6F3; --ink:#222222; --ink-2:#686661; --rule:#E6E3DD;
+  --accent:#BD4235; --accent-soft:#FCECE9; --ok:#2E7D4F; --ok-soft:#E6F2EA; --hl:#FFF1C2; --hl-line:#B7791F; --nv:#EEEDEA; --info:#E3EEFF;
+  --font-ui:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-read:"Literata",Georgia,"Times New Roman",serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#1C1C1E; --surface:#2A2A2C; --ink:#E8E6E3; --ink-2:#A3A19D; --rule:#3A3A3C; --accent:#F08A7E; --accent-soft:#3D2522; --ok:#5DBB7E; --ok-soft:#1E3326; --hl:#4A3A12; --hl-line:#E0A93B; --nv:#333336; --info:#1E3357; color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#1C1C1E; --surface:#2A2A2C; --ink:#E8E6E3; --ink-2:#A3A19D; --rule:#3A3A3C; --accent:#F08A7E; --accent-soft:#3D2522; --ok:#5DBB7E; --ok-soft:#1E3326; --hl:#4A3A12; --hl-line:#E0A93B; --nv:#333336; --info:#1E3357; color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:1.62}
+a{color:var(--accent);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+code{font-family:var(--font-mono);font-size:12.5px;background:var(--surface);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1120px;margin:0 auto;padding-block:0 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.hero{padding:40px 0 4px;max-width:820px}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
+h1{font-size:clamp(30px,4.4vw,42px);line-height:1.15;font-weight:700;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:18px;color:var(--ink-2);margin:0 0 18px;max-width:740px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--ink-2)}
+.meta strong{color:var(--ink);font-weight:600}
+h2{font-size:25px;line-height:1.25;font-weight:600;margin:60px 0 12px;text-wrap:balance;scroll-margin-top:16px}
+h3{font-size:18px;font-weight:600;margin:30px 0 8px;line-height:1.35;text-wrap:balance}
+h4{font-size:15px;font-weight:600;margin:0 0 6px}
+p{margin:0 0 14px}
+.prose{max-width:760px}
+.muted{color:var(--ink-2)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:24px 0 0;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.toc a{font-size:13.5px;font-weight:500;text-decoration:none;color:var(--ink);padding:5px 12px;border-radius:999px;background:var(--surface)}
+.toc a:hover{background:var(--accent-soft);color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr));gap:10px;margin:14px 0 8px}
+.stats div{background:var(--surface);border-radius:14px;padding:12px 14px;min-width:0}
+.stats b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stats span{font-size:13.5px;color:var(--ink-2)}
+.tbl{overflow-x:auto;margin:10px 0 22px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule)}
+thead th{font-size:12.5px;font-weight:600;color:var(--ink-2);border-bottom:1.5px solid var(--ink-2);white-space:nowrap}
+.tag{display:inline-block;font-size:12px;line-height:1.5;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap;color:var(--ink)}
+.tag.keep{background:var(--nv)}.tag.merge{background:var(--info)}.tag.fix{background:var(--accent-soft);color:var(--accent)}.tag.new{background:var(--hl)}
+.ph{font-family:var(--font-mono);font-size:.86em;background:var(--info);border-radius:4px;padding:0 3px}
+ul.plain,ol.plain{padding-left:22px;margin:0 0 14px;max-width:820px}
+ul.plain li,ol.plain li{margin-bottom:8px}
+.note{background:var(--surface);border-radius:14px;padding:16px 20px;margin:8px 0 22px;font-size:15px;max-width:820px}
+.note p:last-child,.note ul:last-child{margin-bottom:0}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px;margin:12px 0}
+.rules div{border-top:2px solid var(--ink);padding:10px 2px 2px;min-width:0}
+.rules b{display:block;font-size:15.5px;margin-bottom:4px}
+.rules span{font-size:14px;color:var(--ink-2)}
+.rules em{font-style:normal;background:var(--surface);border-radius:4px;padding:0 4px;color:var(--ink)}
+/* bảng chữ */
+.filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.filters input,.filters select{font:inherit;font-size:14px;height:38px;border-radius:10px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);padding:0 10px;min-width:0}
+.filters input{flex:1 1 220px}
+@media (max-width:600px){.filters{position:static}}
+.filters select{flex:0 1 auto;max-width:100%}
+.chipset{display:flex;flex-wrap:wrap;gap:6px}
+.chipset button{font:inherit;font-size:13px;font-weight:500;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.chipset button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{font-size:13px;color:var(--ink-2);margin-left:auto;font-variant-numeric:tabular-nums}
+#deck table{min-width:900px}
+#deck tr.grp td{background:var(--surface);padding:10px;border-bottom:none}
+#deck tr.grp b{font-size:14px;margin-right:10px}
+#deck tr.grp span{font-size:12.5px;color:var(--ink-2)}
+#deck td.k{width:17%}
+#deck td.k code{display:block;background:none;padding:0;font-size:12px;color:var(--ink)}
+#deck td.k .kd{font-size:12px;color:var(--ink-2)}
+#deck td.tx{width:38%}
+#deck td.tx .t{font-size:15px}
+#deck td.tx .mt{font-size:12.5px;color:var(--ink-2);margin-top:4px}
+#deck td.tx .nt{color:var(--ink)}
+#deck td.cx{font-size:13px;color:var(--ink-2);width:24%}
+#deck td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px;color:var(--ink-2)}
+#deck td.num.over{color:var(--accent);font-weight:700}
+#deck td.wh{white-space:nowrap}
+.w{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-size:11px;font-weight:700;margin-right:3px;background:var(--surface);color:var(--ink-2);opacity:.55}
+.w.on{background:var(--ok-soft);color:var(--ok);opacity:1}
+.lg{display:inline-block;font-size:11.5px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0 7px;margin-top:4px}
+tr[hidden]{display:none}
+.newlist{columns:2 340px;column-gap:28px;padding-left:18px;font-size:14px}
+.newlist li{break-inside:avoid;margin-bottom:8px}
+/* gửi luật sư */
+.legal{max-width:820px}
+.lgb{border-top:1px solid var(--rule);padding:14px 0 6px}
+.lgb ul{list-style:none;padding:0;margin:0}
+.lgb li{margin:0 0 10px;font-family:var(--font-read);font-size:16px;line-height:1.55}
+.lgb li b{font-weight:600}
+.lgb .lk{display:block;font-family:var(--font-ui);font-size:12.5px;color:var(--ink-2)}
+.policy{font-family:var(--font-read);font-size:16.5px;line-height:1.6;max-width:760px}
+.policy h4{font-family:var(--font-ui);font-size:15.5px;margin:22px 0 6px}
+.policy .gap{background:var(--hl);border-bottom:2px solid var(--hl-line);border-radius:3px;padding:0 3px;font-family:var(--font-ui);font-size:.9em}
+.qs li{margin-bottom:12px}
+.src{font-size:13.5px;color:var(--ink-2)}
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <p class="eyebrow">Gaplai · P1-7 bảng chữ</p>
+  <h1>Bảng chữ Gaplai</h1>
+  <p class="lede">Mọi câu chữ của ứng dụng ở một chỗ: mã, màn, ngữ cảnh, giới hạn độ dài, biến. Trang này, tệp <code>app_vi.arb</code> cho Flutter và phép so khớp với high-fidelity, prototype đều chạy từ một tệp nguồn <code>copy/copy_source.py</code>.</p>
+  <div class="meta">
+    <span><strong>Phiên bản</strong> 0.2, 14/10/2026</span>
+    <span><strong>Trạng thái</strong> đã duyệt, là nguồn chuẩn cho câu chữ (#81)</span>
+    <span><strong>Căn cứ</strong> requirements 1.0, high-fidelity 0.8, prototype 0.6, quyết định #67, #73, #80–#87</span>
+  </div>
+  <nav class="toc" aria-label="Mục lục">
+    <a href="#tom-tat">Tóm tắt</a><a href="#quy-tac">Quy tắc viết</a><a href="#da-doi">Đã đổi</a><a href="#can-quyet">Đã quyết</a><a href="#bang">Bảng chữ</a><a href="#luat-su">Gửi luật sư</a><a href="#flutter">Bàn giao Flutter</a>
+  </nav>
+</header>
+
+<section id="tom-tat">
+<h2>Tóm tắt</h2>
+<div class="stats">
+  <div><b>{{N}}</b><span>chuỗi, trong đó {{N_ARB}} vào tệp ARB</span></div>
+  <div><b>{{N_FIX}}</b><span>sửa cho đúng quyết định đã chốt</span></div>
+  <div><b>{{N_MERGE}}</b><span>thống nhất chỗ hai bản thiết kế ghi khác nhau</span></div>
+  <div><b>{{N_NEW}}</b><span>chuỗi mới viết từ requirements, chưa có trong thiết kế</span></div>
+  <div><b>{{N_LEGAL}}</b><span>chuỗi pháp lý, tách riêng để gửi luật sư</span></div>
+  <div><b>{{N_ERR}} · {{N_UNK}}</b><span>lỗi, chữ lạ còn lại sau khi so khớp</span></div>
+</div>
+<div class="prose">
+<p>Tôi trích toàn bộ chữ hiển thị trong 38 khung high-fidelity và chữ trong mã prototype, rồi gom thành bảng. Script <code>check_copy.py</code> báo ba loại vấn đề: chuỗi có trong thiết kế mà bảng chữ không có, chữ cấm theo #67 và YC-8.7 (như "ôn", "phiên", "quá hạn"), và chữ vượt giới hạn độ dài. Sau khi sửa, cả ba loại đều bằng 0.</p>
+<p>Cột "Có ở" cho biết chuỗi đang có trong high-fidelity (H) và prototype (P): {{N_H}} chuỗi có ở H, {{N_P}} có ở P. Chuỗi thiếu ở một bên thường là trạng thái chỉ vẽ ở một bên, hoặc chuỗi mới chưa vẽ.</p>
+</div>
+</section>
+
+<section id="quy-tac">
+<h2>Quy tắc viết</h2>
+<div class="rules">
+  <div><b>Gọi người dùng là "bạn"</b><span>Ứng dụng không xưng "tôi" hay "chúng tôi" trong giao diện. Văn bản quyền riêng tư được dùng "chúng tôi" cho bên chịu trách nhiệm.</span></div>
+  <div><b>"Gặp lại", đếm bằng "từ"</b><span>Không dùng "ôn", "phiên", "thẻ ôn" trên giao diện (#67). Viết hoa <em>Gặp lại</em> khi là tên tính năng: "lượt Gặp lại", "lịch Gặp lại".</span></div>
+  <div><b>Không tạo cảm giác tồn đọng</b><span>Không "quá hạn", "bỏ lỡ", "còn nợ", "chuỗi"; không nói đã vắng bao lâu (YC-8.7, YC-8.10).</span></div>
+  <div><b>Một con số mỗi màn</b><span>Số về tiến độ học tập chỉ một con số mỗi màn. Phần trăm chỉ ở Lịch sử và Chi tiết bài.</span></div>
+  <div><b>Nút nói đúng việc sẽ xảy ra</b><span>Động từ trước: <em>Lưu</em>, <em>Dịch câu</em>, <em>Xuất sổ từ trước</em>. Sau khi làm, thông báo dùng "Đã …": <em>Đã lưu</em>, <em>Đã xóa câu gốc.</em></span></div>
+  <div><b>Lỗi nói chuyện gì và cách sửa</b><span>Không xin lỗi, không mơ hồ. Câu sau nói việc vẫn làm được: "Tra từ và Lưu vẫn dùng được."</span></div>
+  <div><b>Dấu câu thống nhất</b><span>Dấu chấm giữa <em> · </em> ngăn các phần trên một dòng; ngoặc kép cong <em>“ ”</em>; ba chấm một ký tự <em>…</em>; không dấu chấm than, không biểu tượng cảm xúc. Câu trọn vẹn trong thông báo có dấu chấm cuối; nhãn và nút thì không.</span></div>
+  <div><b>Số và ngày</b><span>Số viết bằng chữ số, trừ "hai", "ba" trong câu về từ gốc. Ngày dạng <em>14/10/2026</em>; thời điểm tương đối <em>hôm nay</em>, <em>hôm qua</em>, <em>6 ngày trước</em>, <em>2 tháng trước</em>.</span></div>
+  <div><b>Tên riêng giữ nguyên</b><span>Tên ứng dụng lấy từ một biến <code>{app}</code> (tên tạm, #64). Chia sẻ, Wi-Fi, ML Kit, CSV, Android, iPhone giữ nguyên chữ.</span></div>
+  <div><b>Giới hạn độ dài</b><span>Đếm ký tự với giá trị ví dụ, ở cỡ chữ mặc định, màn 360 × 640. Nút nửa màn tối đa 14–16 ký tự; nhãn thanh dưới 9; tiêu đề màn 16–24. Vượt giới hạn thì viết lại, không thu nhỏ chữ.</span></div>
+</div>
+</section>
+
+<section id="da-doi">
+<h2>Đã đổi trong vòng này</h2>
+<div class="prose"><p>Các chuỗi dưới đây khác với ít nhất một bản thiết kế trước đó. High-fidelity và prototype đã được sửa theo bảng chữ, nên giờ ba nơi khớp nhau.</p></div>
+<div class="tbl"><table style="min-width:860px">
+<thead><tr><th style="width:16%">Mã</th><th style="width:8%">Màn</th><th style="width:32%">Chữ trong bảng</th><th>Lý do</th><th style="width:9%">Loại</th></tr></thead>
+<tbody>{{CHANGED}}</tbody></table></div>
+<h3>Chuỗi mới, chưa có trong thiết kế</h3>
+<div class="prose"><p>Viết từ yêu cầu đã chốt cho các trạng thái, nhãn trợ năng và tệp CSV chưa ai vẽ. Duyệt cùng bảng chữ.</p></div>
+<ul class="newlist">{{NEWLIST}}</ul>
+</section>
+
+<section id="can-quyet">
+<h2>Đã quyết</h2>
+<ol class="plain">
+<li><b>#81 Bảng chữ là nguồn chuẩn cho câu chữ.</b> Khi high-fidelity, prototype và bảng chữ khác nhau về chữ, theo bảng chữ; <code>check_copy.py</code> giữ ba nơi khớp nhau.</li>
+<li><b>#82 Chi tiết mục từ chỉ có một con số học tập.</b> Bỏ "Nhớ N lần"; giữ lịch gặp lại theo YC-8.4.</li>
+<li><b>#83 "Lịch Gặp lại" trong văn bản quyền riêng tư,</b> không ngoại lệ cho #67.</li>
+<li><b>#84 Xóa toàn bộ lịch sử ở menu ⋯ của Lịch sử,</b> thực hiện ngay, có Hoàn tác. Chữ: <code>historyClearAll</code>, <code>historyClearedSnack</code>.</li>
+<li><b>#87 Báo lỗi chỉ gửi khi đã đồng ý.</b> Lời văn màn đồng ý giữ nguyên vì "sự kiện sử dụng" và báo lỗi dùng chung công tắc; chính sách ghi rõ ở mục Báo lỗi.</li>
+</ol>
+<h3>Thêm ở bản 0.2</h3>
+<ul class="plain">
+<li>Chữ cho xóa toàn bộ lịch sử, màn đồng ý rút gọn (YC-6.11) và cách tra từ bằng trình đọc màn hình (5 chuỗi trợ năng).</li>
+<li>Tấm "Mở bài nhanh" là trạng thái của ST-01, không còn mã ST-05.</li>
+</ul>
+</section>
+
+<section id="bang">
+<h2>Bảng chữ</h2>
+<div class="filters" role="search">
+  <label class="muted" for="q" style="position:absolute;left:-9999px">Tìm</label>
+  <input id="q" type="search" placeholder="Tìm theo chữ, mã, ngữ cảnh, YC">
+  <label for="fs" style="position:absolute;left:-9999px">Màn</label>
+  <select id="fs"><option value="">Mọi màn</option>{{SCR_OPTS}}</select>
+  <label for="fk" style="position:absolute;left:-9999px">Loại</label>
+  <select id="fk"><option value="">Mọi loại</option>{{KIND_OPTS}}</select>
+  <div class="chipset" role="group" aria-label="Trạng thái">
+    <button type="button" data-st="" aria-pressed="true">Tất cả</button>
+    <button type="button" data-st="fix" aria-pressed="false">Sửa</button>
+    <button type="button" data-st="merge" aria-pressed="false">Thống nhất</button>
+    <button type="button" data-st="new" aria-pressed="false">Mới</button>
+    <button type="button" data-legal="1" aria-pressed="false">Pháp lý</button>
+  </div>
+  <span class="count" id="cnt" aria-live="polite"></span>
+</div>
+<div class="tbl" id="deck"><table>
+<thead><tr><th>Mã · loại</th><th>Chữ</th><th>Ngữ cảnh</th><th>Dài</th><th>Trạng thái</th><th>Có ở</th></tr></thead>
+<tbody>
+{{ROWS}}
+</tbody></table></div>
+<p class="src">Biến hiện dạng <span class="ph">{n}</span>. Phần in đậm là phần nhấn trong câu (trong ARB ghi ở <code>x-emphasis</code>). "Dài" là số ký tự với giá trị ví dụ trên giới hạn; số đỏ là vượt.</p>
+</section>
+
+<section id="luat-su" class="legal">
+<h2>Gửi luật sư</h2>
+<div class="note">
+<p>Phần này gom mọi chữ có tính pháp lý, một bản nháp chính sách đầy đủ hơn bản đang vẽ, và các câu hỏi cần luật sư trả lời. Tôi không phải luật sư; phần dưới là bản nháp để luật sư sửa, không phải ý kiến pháp lý. Các chỗ <span class="gap" style="font-family:var(--font-ui)">tô vàng</span> là chỗ cần bạn hoặc luật sư điền.</p>
+</div>
+
+<h3>1. Chữ pháp lý đang dùng trong ứng dụng</h3>
+{{LEGAL}}
+
+<h3>2. Bản nháp chính sách quyền riêng tư (mở rộng)</h3>
+<div class="prose"><p class="muted">ST-04 hiện chỉ có tóm tắt và ba mục. Bản dưới thêm các mục luật sư thường cần xem. Mọi chi tiết lấy từ requirements 0.9; không có cam kết nào mới ngoài các chỗ tô vàng.</p></div>
+<div class="policy">
+<h4>Ai chịu trách nhiệm</h4>
+<p>{{APP}} do <span class="gap">họ tên người sáng lập</span> phát triển và chịu trách nhiệm về dữ liệu nêu ở đây. Liên hệ: <span class="gap">email</span>.</p>
+<h4>Dữ liệu chỉ nằm trên máy của bạn</h4>
+<p>Những thứ sau được lưu trong vùng lưu trữ riêng của ứng dụng trên điện thoại và không gửi đi đâu: sổ từ (từ, câu gốc, nghĩa đã chọn, tiêu đề và link bài), lịch Gặp lại và lịch sử chấm thẻ, lịch sử đọc (link, tiêu đề, vị trí đang đọc), lịch sử tra từ, phần chữ của tối đa 50 bài gần nhất, cài đặt và lựa chọn đồng ý của bạn.</p>
+<h4>Dữ liệu gửi đi khi bạn đồng ý</h4>
+<p>Nếu bạn đồng ý, ứng dụng gửi sự kiện sử dụng: mở ứng dụng lần đầu, đổi lựa chọn đồng ý, mở bài, bỏ bài khỏi thẻ Đọc tiếp, đọc xong bài, tra từ, dịch câu, lưu một mục, bắt đầu và xong một lượt Gặp lại, chấm và hoàn tác một thẻ, phát âm, xuất sổ từ. Mỗi sự kiện kèm thời điểm, một mã cài đặt ngẫu nhiên tạo khi cài ứng dụng (không gắn với tên, số điện thoại, email hay mã quảng cáo), loại máy (Android hoặc iOS) và phiên bản ứng dụng. Sự kiện không bao giờ chứa nội dung bài, câu, từ hay link.</p>
+<h4>Báo lỗi</h4>
+<p>Khi ứng dụng gặp lỗi và bạn đã đồng ý, ứng dụng gửi báo cáo kỹ thuật về lỗi đó (loại lỗi, vị trí trong mã, loại máy, phiên bản). Báo cáo được lọc để không chứa chữ của bài, câu, từ hay link.</p>
+<h4>Mục đích</h4>
+<p>Chúng tôi dùng các sự kiện để biết ứng dụng có giúp người dùng đọc và nhớ từ hay không, và dùng báo lỗi để sửa lỗi. Dữ liệu không dùng cho quảng cáo, không bán, không chia sẻ cho ai ngoài các bên xử lý nêu dưới đây.</p>
+<h4>Bên xử lý và nơi lưu</h4>
+<p>Sự kiện được xử lý bởi PostHog, báo lỗi bởi Sentry. Máy chủ của hai dịch vụ đặt ở <span class="gap">vùng: Liên minh châu Âu hoặc Hoa Kỳ</span>, nên dữ liệu được chuyển ra khỏi Việt Nam.</p>
+<h4>Thời gian lưu</h4>
+<p>Sự kiện và báo lỗi được giữ <span class="gap">số tháng</span>, sau đó bị xóa.</p>
+<h4>Quyền của bạn</h4>
+<p>Bạn có thể từ chối và vẫn dùng đủ mọi tính năng; rút lại sự đồng ý bất cứ lúc nào trong Cài đặt, khi đó ứng dụng dừng gửi ngay và xóa các sự kiện chưa gửi; xóa toàn bộ dữ liệu trên máy trong Cài đặt, khi đó ứng dụng cũng tạo mã cài đặt mới để dữ liệu về sau không nối với trước; xuất sổ từ ra tệp CSV. Để yêu cầu xóa dữ liệu đã gửi, <span class="gap">cách thực hiện</span>.</p>
+<h4>Độ tuổi</h4>
+<p><span class="gap">Độ tuổi tối thiểu, hoặc cách xử lý khi người dùng là trẻ em</span>.</p>
+<h4>Thay đổi chính sách</h4>
+<p>Khi thay đổi loại dữ liệu thu thập, ứng dụng hỏi lại sự đồng ý của bạn. Khi chỉ sửa câu chữ, số bản chính sách được cập nhật và ghi ngày có hiệu lực.</p>
+</div>
+
+<h3>3. Câu hỏi cho luật sư</h3>
+<ol class="plain qs">
+<li><b>Màn xin đồng ý (OB-01) và ST-02</b> có đủ yêu cầu về sự đồng ý không? Hai nút cùng kiểu, không chọn sẵn; ứng dụng lưu thời điểm và số bản chính sách (YC-6.1, YC-6.3).</li>
+<li><b>Chuyển dữ liệu ra nước ngoài</b> (PostHog, Sentry): người phát triển là cá nhân, chưa có pháp nhân (#57), có phải lập hồ sơ đánh giá tác động chuyển dữ liệu ra nước ngoài không? Nghị định hướng dẫn miễn hồ sơ cho hộ kinh doanh, doanh nghiệp siêu nhỏ, nhỏ và khởi nghiệp, có điều kiện; tôi chưa thấy nói về cá nhân.</li>
+<li><b>Mã cài đặt ngẫu nhiên</b> đi kèm sự kiện có bị coi là dữ liệu cá nhân không, và có làm thay đổi câu trả lời ở câu 2 không?</li>
+<li><b>Báo lỗi</b> chỉ gửi khi đã đồng ý, chung một công tắc với sự kiện sử dụng (#87). Cách này và lời văn hiện tại đã đủ chưa?</li>
+<li><b>Thời gian lưu</b> phù hợp, và cách đáp ứng yêu cầu xóa dữ liệu đã gửi khi người dùng không thấy mã cài đặt của mình.</li>
+<li><b>Độ tuổi tối thiểu</b> và cách ghi trong chính sách, cửa hàng ứng dụng.</li>
+<li><b>Giấy phép nguồn từ điển</b> (CC BY-SA, và GPL nếu dùng FVDP) và cách ghi nguồn ở màn Giới thiệu đã đủ chưa.</li>
+<li><b>Lưu tạm nội dung bài và câu trích</b> trên máy người dùng có rủi ro bản quyền không (mục 7, điểm 4).</li>
+<li><b>Thủ tục</b> nào cần làm với cơ quan quản lý trước khi phát hành thử cho 30–50 người.</li>
+</ol>
+<div class="note">
+<p><b>Bối cảnh tôi tra được, cần luật sư xác nhận:</b></p>
+<ul class="plain">
+<li>Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 có hiệu lực từ 01/01/2026.</li>
+<li>Nghị định 356/2025/NĐ-CP, ban hành 31/12/2025, có hiệu lực từ 01/01/2026 và thay Nghị định 13/2023/NĐ-CP. Nghị định yêu cầu sự đồng ý rõ ràng, kiểm chứng được, cấm đồng ý mặc định; hồ sơ chuyển dữ liệu ra nước ngoài phải được thẩm định trước. Miễn hồ sơ có thời hạn cho doanh nghiệp nhỏ và khởi nghiệp, không áp dụng khi xử lý dữ liệu nhạy cảm hoặc từ 100.000 chủ thể trở lên.</li>
+</ul>
+<p class="src">Nguồn: <a href="https://luatvietnam.vn/dan-su/nghi-dinh-huong-dan-luat-bao-ve-du-lieu-ca-nhan-2025-la-nghi-dinh-nao-568-103658-article.html">LuatVietnam, Nghị định hướng dẫn Luật Bảo vệ dữ liệu cá nhân 2025</a>; <a href="https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/nghi-dinh-so-356-2025-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-thi-hanh-luat-bao-ve-du-lieu-ca-nhan">EY Việt Nam, Nghị định 356/2025/NĐ-CP</a>.</p>
+</div>
+</section>
+
+<section id="flutter">
+<h2>Bàn giao Flutter</h2>
+<ul class="plain">
+<li><code>app_vi.arb</code> dùng với <code>flutter gen-l10n</code>: đặt tệp vào <code>lib/l10n</code>, <code>template-arb-file: app_vi.arb</code>, <code>nullable-getter: false</code>. Bản 0 chỉ có tiếng Việt.</li>
+<li>Mỗi mục có <code>description</code> (màn và ngữ cảnh), <code>placeholders</code> kèm kiểu và ví dụ, cùng các thuộc tính riêng: <code>x-screen</code>, <code>x-kind</code>, <code>x-maxLength</code>, <code>x-emphasis</code> (phần in đậm, ghép bằng <code>TextSpan</code>), <code>x-legal</code>.</li>
+<li>Tiếng Việt không đổi dạng số nhiều, nên không có cú pháp số nhiều; biến số là <code>int</code>.</li>
+<li>Chuỗi loại "Hệ thống" (tên ứng dụng, mục "Tra bằng {{APP}}" trong menu chọn chữ, tiện ích chia sẻ iPhone) không vào ARB: đặt trong <code>strings.xml</code> của Android và tệp chuỗi của tiện ích iOS.</li>
+<li>Ngày dùng <code>DateFormat</code> của gói <code>intl</code> với locale <code>vi</code> theo mẫu ở nhóm Mẫu định dạng.</li>
+<li>Muốn đổi chữ: sửa <code>copy_source.py</code>, chạy <code>check_copy.py</code> (phải báo 0 lỗi, 0 chữ lạ) rồi <code>build_copy.py</code>. Không sửa tay trong ARB.</li>
+</ul>
+</section>
+</div>
+
+<script>
+(function(){
+  var rows=[].slice.call(document.querySelectorAll('#deck tbody tr:not(.grp)'));
+  var grps=[].slice.call(document.querySelectorAll('#deck tbody tr.grp'));
+  var q=document.getElementById('q'),fs=document.getElementById('fs'),fk=document.getElementById('fk'),cnt=document.getElementById('cnt');
+  var chips=[].slice.call(document.querySelectorAll('.chipset button'));
+  var st='',legal=false;
+  function apply(){
+    var t=(q.value||'').trim().toLowerCase(),s=fs.value,k=fk.value,n=0,seen={};
+    rows.forEach(function(r){
+      var ok=(!t||r.getAttribute('data-q').indexOf(t)>=0)&&(!s||r.getAttribute('data-scr')===s)&&(!k||r.getAttribute('data-kind')===k)&&(!st||r.getAttribute('data-st')===st)&&(!legal||r.getAttribute('data-legal')==='1');
+      r.hidden=!ok;if(ok){n++;seen[r.getAttribute('data-scr')]=1;}
+    });
+    grps.forEach(function(g){g.hidden=!seen[g.getAttribute('data-scr')];});
+    cnt.textContent=n+' / '+rows.length+' chuỗi';
+  }
+  chips.forEach(function(b){b.addEventListener('click',function(){
+    if(b.hasAttribute('data-legal')){legal=!legal;b.setAttribute('aria-pressed',String(legal));}
+    else{st=b.getAttribute('data-st');chips.forEach(function(c){if(!c.hasAttribute('data-legal'))c.setAttribute('aria-pressed',String(c===b));});}
+    apply();
+  });});
+  [q,fs,fk].forEach(function(el){el.addEventListener('input',apply);el.addEventListener('change',apply);});
+  apply();
+})();
+</script>

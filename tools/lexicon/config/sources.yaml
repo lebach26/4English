@@ -1,0 +1,228 @@
+# Sổ nguồn dữ liệu từ vựng (máy đọc được). Xem docs/data_sources.md để biết
+# bằng chứng và lý do. last_verified: ngày kiểm tra thật trang giấy phép / tệp.
+#
+# distributable:
+#   yes         — được đưa vào bản xuất "distributable" (dùng trong ứng dụng).
+#   no          — chỉ dùng nội bộ / đánh giá.
+#   unresolved  — giấy phép chưa rõ: KHÔNG đưa vào bản xuất distributable.
+
+sources:
+  oewn:
+    name: Open English WordNet 2025
+    url: https://github.com/globalwordnet/english-wordnet
+    category: en_en_lexicon
+    tier: 1
+    access: official_download
+    languages: [en]
+    files:
+      - url: https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025-json.zip
+        name: english-wordnet-2025-json.zip
+    license:
+      id: CC-BY-4.0 AND WordNet-License
+      url: https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/LICENSE.md
+      commercial_use: yes
+      redistribution: yes
+      derivatives: yes
+      share_alike: no
+      attribution: >-
+        Open English WordNet (CC BY 4.0), based on Princeton WordNet
+        (WordNet License, Princeton University).
+    distributable: yes
+    quality_label: source_editorial
+    last_verified: 2026-10-16
+    status: implemented
+    reason: Định nghĩa tiếng Anh theo nghĩa, từ loại, ví dụ, từ đồng nghĩa, phái sinh, phát âm; có biên tập.
+
+  tatoeba_en_vi:
+    name: Tatoeba (cặp câu Anh–Việt)
+    url: https://tatoeba.org
+    category: parallel_corpus
+    tier: 2
+    access: official_download
+    languages: [en, vi]
+    files:
+      - url: https://downloads.tatoeba.org/exports/per_language/eng/eng-vie_links.tsv.bz2
+        name: eng-vie_links.tsv.bz2
+      - url: https://downloads.tatoeba.org/exports/per_language/vie/vie_sentences.tsv.bz2
+        name: vie_sentences.tsv.bz2
+      - url: https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences.tsv.bz2
+        name: eng_sentences.tsv.bz2
+    license:
+      id: CC-BY-2.0-FR
+      url: https://tatoeba.org/en/terms_of_use
+      commercial_use: yes
+      redistribution: yes
+      derivatives: yes
+      share_alike: no
+      attribution: >-
+        Câu từ Tatoeba (https://tatoeba.org), CC BY 2.0 FR. Ghi nguồn theo
+        từng câu khi có thể (mã câu được giữ trong dữ liệu).
+      notes: >-
+        Một số câu có thể theo CC0; mặc định áp CC BY 2.0 FR cho mọi câu.
+    distributable: yes
+    quality_label: parallel_corpus_checked
+    last_verified: 2026-10-16
+    status: implemented
+    reason: Câu ví dụ Anh–Việt do người dịch; tách riêng khỏi từ điển.
+
+  ipadict_en_us:
+    name: ipa-dict en_US (General American)
+    url: https://github.com/open-dict-data/ipa-dict
+    category: pronunciation
+    tier: 1
+    access: official_download
+    languages: [en]
+    files:
+      - url: https://raw.githubusercontent.com/open-dict-data/ipa-dict/master/data/en_US.txt
+        name: en_US.txt
+    license:
+      id: MIT
+      url: https://raw.githubusercontent.com/open-dict-data/ipa-dict/master/LICENSE
+      commercial_use: yes
+      redistribution: yes
+      derivatives: yes
+      share_alike: no
+      attribution: >-
+        ipa-dict (MIT) — en_US dựa trên cmudict-ipa (MIT), từ CMU Pronouncing
+        Dictionary (BSD, Carnegie Mellon University).
+    distributable: yes
+    quality_label: trusted_structured
+    last_verified: 2026-10-16
+    status: implemented
+    reason: IPA giọng Mỹ cho ~126 nghìn từ.
+
+  ipadict_en_uk:
+    name: ipa-dict en_UK (Received Pronunciation)
+    url: https://github.com/open-dict-data/ipa-dict
+    category: pronunciation
+    tier: 2
+    access: official_download
+    languages: [en]
+    files:
+      - url: https://raw.githubusercontent.com/open-dict-data/ipa-dict/master/data/en_UK.txt
+        name: en_UK.txt
+    license:
+      id: GPL-3.0
+      url: https://github.com/leoboiko/ipacards/blob/master/LICENSE
+      commercial_use: yes
+      redistribution: yes
+      derivatives: yes
+      share_alike: yes
+      attribution: ipa-dict en_UK, derived from ipacards (GPL 3.0).
+      notes: >-
+        README của ipa-dict ghi en_UK lấy từ ipacards (GPL-3.0), khác giấy
+        phép MIT của repo. Copyleft với dữ liệu nhúng trong ứng dụng cần luật
+        sư xem.
+    distributable: unresolved
+    quality_label: trusted_structured
+    last_verified: 2026-10-16
+    status: implemented
+    reason: IPA giọng Anh; chỉ dùng nội bộ cho tới khi xem xong giấy phép.
+
+  fvdp:
+    name: Free Vietnamese Dictionary Project — Anh–Việt (anhviet109K)
+    url: https://www.informatik.uni-leipzig.de/~duc/Dict/
+    category: en_vi_dictionary
+    tier: 2
+    access: local_file
+    languages: [en, vi]
+    files:
+      - path: ../../vocab_pipeline/anhviet109K.txt
+        name: anhviet109K.txt
+    license:
+      id: UNRESOLVED (repo ghi GPL)
+      url: https://www.informatik.uni-leipzig.de/~duc/Dict/
+      commercial_use: unresolved
+      redistribution: unresolved
+      derivatives: unresolved
+      share_alike: unresolved
+      attribution: Free Vietnamese Dictionary Project (Hồ Ngọc Đức).
+      notes: >-
+        Tệp dữ liệu không kèm văn bản giấy phép; trang dự án không truy cập
+        được để xác minh (16/10/2026). Tài liệu trong repo (fvdp_parser.py)
+        ghi GPL. Gói từ điển hiện có của ứng dụng đã dựng từ nguồn này — rủi
+        ro pháp lý cần luật sư xem (P0-3).
+    distributable: unresolved
+    quality_label: trusted_structured
+    last_verified: 2026-10-16
+    status: implemented
+    reason: Nguồn Anh–Việt có cấu trúc lớn nhất tìm được (từ loại → nghĩa → ví dụ Anh–Việt).
+
+  # ------------------------------------------------- đã xem, chưa/không dùng
+  enwiktionary:
+    name: English Wiktionary (dump hoặc kaikki.org)
+    url: https://dumps.wikimedia.org/enwiktionary/
+    category: en_en_lexicon
+    tier: 2
+    access: official_download
+    languages: [en, vi]
+    license: {id: CC-BY-SA-4.0 AND GFDL, commercial_use: yes, redistribution: yes, derivatives: yes, share_alike: yes}
+    distributable: no
+    last_verified: 2026-10-16
+    status: deferred
+    reason: >-
+      Có bảng dịch tiếng Việt theo nghĩa, rất giá trị, nhưng dump ~1 GB nén cần
+      phân tích wikitext; kaikki.org (JSON đã tách) không truy cập được từ mạng
+      hiện tại. Share-alike: dữ liệu dẫn xuất phải theo CC BY-SA.
+  viwiktionary:
+    name: Wiktionary tiếng Việt (mục "Tiếng Anh")
+    url: https://dumps.wikimedia.org/viwiktionary/
+    category: en_vi_dictionary
+    tier: 2
+    access: official_download
+    languages: [en, vi]
+    license: {id: CC-BY-SA-4.0 AND GFDL, commercial_use: yes, redistribution: yes, derivatives: yes, share_alike: yes}
+    distributable: no
+    last_verified: 2026-10-16
+    status: deferred
+    reason: Ứng viên thay FVDP nếu GPL không được chấp nhận; cần bộ phân tích wikitext.
+  opus:
+    name: OPUS (OpenSubtitles, CCMatrix… en–vi)
+    url: https://opus.nlpl.eu/
+    category: parallel_corpus
+    tier: 3
+    access: official_download
+    languages: [en, vi]
+    license: {id: VARIES, commercial_use: unresolved, redistribution: unresolved}
+    distributable: no
+    last_verified: 2026-10-16
+    status: excluded
+    reason: >-
+      Giấy phép khác nhau theo từng tiểu kho (nhiều kho chỉ nghiên cứu); câu
+      căn tự động, nhiễu cao. Chỉ nên đánh giá từng tiểu kho riêng.
+  evbcorpus:
+    name: EVBCorpus
+    url: https://github.com/qhungngo/EVBCorpus
+    category: parallel_corpus
+    tier: 3
+    access: official_download
+    languages: [en, vi]
+    license: {id: UNRESOLVED, commercial_use: unresolved, redistribution: unresolved}
+    distributable: no
+    last_verified: 2026-10-16
+    status: excluded
+    reason: Chưa xác minh được quyền dùng thương mại / phân phối lại.
+  oxford_3000_5000:
+    name: Oxford 3000/5000 (đang có trong tools/vocab_pipeline)
+    url: https://www.oxfordlearnersdictionaries.com/wordlists/oxford3000-5000
+    category: cefr
+    tier: 3
+    access: local_file
+    languages: [en]
+    license: {id: PROPRIETARY, commercial_use: no, redistribution: no}
+    distributable: no
+    last_verified: 2026-10-16
+    status: excluded
+    reason: Danh sách của Oxford University Press, không có giấy phép phân phối lại. Không nhập.
+  cmudict:
+    name: CMU Pronouncing Dictionary
+    url: https://github.com/cmusphinx/cmudict
+    category: pronunciation
+    tier: 1
+    access: official_download
+    languages: [en]
+    license: {id: BSD-2-Clause, commercial_use: yes, redistribution: yes}
+    distributable: no
+    last_verified: 2026-10-16
+    status: excluded
+    reason: Đã có qua ipa-dict en_US (dạng IPA); CMU dùng ARPAbet nên không thêm giá trị.

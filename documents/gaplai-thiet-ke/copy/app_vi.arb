@@ -1,0 +1,3364 @@
+{
+  "@@locale": "vi",
+  "@@x-generated": "Sinh từ copy/copy_source.py. Không sửa tay.",
+  "navToday": "Hôm nay",
+  "@navToday": {
+    "description": "Chung: Nhãn thanh dưới, mục 1",
+    "x-screen": "COMMON",
+    "x-kind": "tab",
+    "x-maxLength": 9
+  },
+  "navVocab": "Sổ từ",
+  "@navVocab": {
+    "description": "Chung: Nhãn thanh dưới, mục 2",
+    "x-screen": "COMMON",
+    "x-kind": "tab",
+    "x-maxLength": 9
+  },
+  "navHistory": "Lịch sử",
+  "@navHistory": {
+    "description": "Chung: Nhãn thanh dưới, mục 3",
+    "x-screen": "COMMON",
+    "x-kind": "tab",
+    "x-maxLength": 9
+  },
+  "fabLabel": "Mở bài",
+  "@fabLabel": {
+    "description": "Chung: Chữ trên nút nổi dạng có chữ, cho tới khi người dùng tự mở bài đầu tiên",
+    "x-screen": "COMMON",
+    "x-kind": "button",
+    "x-maxLength": 10
+  },
+  "fabA11y": "Mở bài mới",
+  "@fabA11y": {
+    "description": "Chung: Nhãn trình đọc màn hình của nút nổi",
+    "x-screen": "COMMON",
+    "x-kind": "a11y"
+  },
+  "commonUndo": "Hoàn tác",
+  "@commonUndo": {
+    "description": "Chung: Nút chữ trên thanh Hoàn tác",
+    "x-screen": "COMMON",
+    "x-kind": "link",
+    "x-maxLength": 10
+  },
+  "commonCancel": "Hủy",
+  "@commonCancel": {
+    "description": "Chung: Nút hủy trong hộp thoại, tấm trượt",
+    "x-screen": "COMMON",
+    "x-kind": "button",
+    "x-maxLength": 10
+  },
+  "commonRetry": "Thử lại",
+  "@commonRetry": {
+    "description": "Chung: Thử lại sau lỗi",
+    "x-screen": "COMMON",
+    "x-kind": "button",
+    "x-maxLength": 12
+  },
+  "commonLater": "Để sau",
+  "@commonLater": {
+    "description": "Chung: Hoãn một việc không bắt buộc",
+    "x-screen": "COMMON",
+    "x-kind": "button",
+    "x-maxLength": 12
+  },
+  "commonSave": "Lưu",
+  "@commonSave": {
+    "description": "Chung: Lưu từ, lưu câu đã sửa",
+    "x-screen": "COMMON",
+    "x-kind": "button",
+    "x-maxLength": 12
+  },
+  "commonOpenSample": "Mở bài mẫu",
+  "@commonOpenSample": {
+    "description": "Chung: Lối mở bài mẫu ở Hôm nay, tấm Mở bài, Sổ từ trống",
+    "x-screen": "COMMON",
+    "x-kind": "link",
+    "x-maxLength": 32
+  },
+  "commonTranslate": "Dịch câu",
+  "@commonTranslate": {
+    "description": "Chung: Nút dịch câu ở bảng tra và mặt sau thẻ",
+    "x-screen": "COMMON",
+    "x-kind": "button",
+    "x-maxLength": 14
+  },
+  "commonContinue": "Đọc tiếp",
+  "@commonContinue": {
+    "description": "Chung: Nút mở lại bài đang đọc, đúng vị trí",
+    "x-screen": "COMMON",
+    "x-kind": "button",
+    "x-maxLength": 14
+  },
+  "commonOffline": "Ngoại tuyến",
+  "@commonOffline": {
+    "description": "Chung: Nhãn nhỏ cạnh ngày ở Hôm nay khi mất mạng",
+    "x-screen": "COMMON",
+    "x-kind": "label",
+    "x-maxLength": 14
+  },
+  "a11yBack": "Quay lại",
+  "@a11yBack": {
+    "description": "Chung: Nút mũi tên quay lại",
+    "x-screen": "COMMON",
+    "x-kind": "a11y"
+  },
+  "a11yClose": "Đóng",
+  "@a11yClose": {
+    "description": "Chung: Nút ✕ (tấm trượt, màn kết thúc Gặp lại), vạch nắm của tấm trượt",
+    "x-screen": "COMMON",
+    "x-kind": "a11y"
+  },
+  "a11ySettings": "Cài đặt",
+  "@a11ySettings": {
+    "description": "Chung: Nút bánh răng ở Hôm nay",
+    "x-screen": "COMMON",
+    "x-kind": "a11y"
+  },
+  "a11yPlay": "Phát âm {word}",
+  "@a11yPlay": {
+    "description": "Chung: Nút phát âm ở bảng tra, mặt sau thẻ, Chi tiết mục từ",
+    "placeholders": {
+      "word": {
+        "type": "String",
+        "example": "negotiate"
+      }
+    },
+    "x-screen": "COMMON",
+    "x-kind": "a11y"
+  },
+  "a11yAudioUnavailable": "Không phát được âm thanh",
+  "@a11yAudioUnavailable": {
+    "description": "Chung: Nút phát âm khi không có gói âm thanh và máy không có giọng đọc",
+    "x-screen": "COMMON",
+    "x-kind": "a11y"
+  },
+  "audioNoVoice": "Máy chưa có giọng đọc tiếng Anh. Cài trong Cài đặt của máy, mục giọng nói.",
+  "@audioNoVoice": {
+    "description": "Chung: Chạm nút phát âm khi không có gói âm thanh cho từ và máy không có giọng tiếng Anh",
+    "x-screen": "COMMON",
+    "x-kind": "toast",
+    "x-maxLength": 90
+  },
+  "a11yMoreArticle": "Tùy chọn bài",
+  "@a11yMoreArticle": {
+    "description": "Chung: Nút ⋯ trên hàng bài ở Lịch sử",
+    "x-screen": "COMMON",
+    "x-kind": "a11y"
+  },
+  "navA11y": "Điều hướng chính",
+  "@navA11y": {
+    "description": "Chung: Nhãn của thanh dưới",
+    "x-screen": "COMMON",
+    "x-kind": "a11y"
+  },
+  "sheetGrowA11y": "Mở rộng hoặc thu gọn bảng tra",
+  "@sheetGrowA11y": {
+    "description": "Chung: Vạch nắm của bảng tra (50% ↔ 90%)",
+    "x-screen": "COMMON",
+    "x-kind": "a11y"
+  },
+  "ob1Headline": "Đọc bài bạn thích.\nNhớ từ bạn gặp.",
+  "@ob1Headline": {
+    "description": "Giới thiệu và xin đồng ý: Tiêu đề lớn, hai dòng",
+    "x-screen": "OB-01",
+    "x-kind": "title",
+    "x-maxLength": 40
+  },
+  "ob1LocalTitle": "Dữ liệu học tập nằm trên máy.",
+  "@ob1LocalTitle": {
+    "description": "Giới thiệu và xin đồng ý: Ý 1, câu đậm",
+    "x-screen": "OB-01",
+    "x-kind": "label",
+    "x-maxLength": 40,
+    "x-legal": true
+  },
+  "ob1LocalBody": "Sổ từ, lịch Gặp lại và bài đã đọc chỉ lưu trên điện thoại này.",
+  "@ob1LocalBody": {
+    "description": "Giới thiệu và xin đồng ý: Ý 1, câu thường (High-fidelity ghi \"không rời điện thoại\", prototype ghi \"chỉ lưu trên điện thoại này\": chọn bản sau vì nói đúng điều xảy ra. \"lịch ôn\" đổi thành \"lịch Gặp lại\" theo #67.)",
+    "x-screen": "OB-01",
+    "x-kind": "body",
+    "x-maxLength": 170,
+    "x-legal": true
+  },
+  "ob1ConsentTitle": "Cho phép gửi sự kiện sử dụng?",
+  "@ob1ConsentTitle": {
+    "description": "Giới thiệu và xin đồng ý: Ý 2, câu đậm",
+    "x-screen": "OB-01",
+    "x-kind": "label",
+    "x-maxLength": 40,
+    "x-legal": true
+  },
+  "ob1ConsentBody": "Ví dụ “đã lưu một từ”, “đã xong một lượt Gặp lại”. Không kèm nội dung bài, câu, từ hay link.",
+  "@ob1ConsentBody": {
+    "description": "Giới thiệu và xin đồng ý: Ý 2, câu thường (High-fidelity còn ghi \"đã xong phiên ôn\" (trái #67).)",
+    "x-screen": "OB-01",
+    "x-kind": "body",
+    "x-maxLength": 170,
+    "x-legal": true
+  },
+  "ob1ConsentNote": "Từ chối vẫn dùng đủ mọi tính năng. Đổi ý bất cứ lúc nào trong Cài đặt.",
+  "@ob1ConsentNote": {
+    "description": "Giới thiệu và xin đồng ý: Ý 3 (Prototype đảo thứ tự hai câu; giữ thứ tự của high-fidelity.)",
+    "x-screen": "OB-01",
+    "x-kind": "body",
+    "x-maxLength": 170,
+    "x-legal": true
+  },
+  "ob1Agree": "Đồng ý gửi sự kiện",
+  "@ob1Agree": {
+    "description": "Giới thiệu và xin đồng ý: Nút trên, cùng kiểu và cỡ với nút từ chối",
+    "x-screen": "OB-01",
+    "x-kind": "button",
+    "x-maxLength": 22,
+    "x-legal": true
+  },
+  "ob1Decline": "Không đồng ý",
+  "@ob1Decline": {
+    "description": "Giới thiệu và xin đồng ý: Nút dưới, cùng kiểu và cỡ với nút đồng ý",
+    "x-screen": "OB-01",
+    "x-kind": "button",
+    "x-maxLength": 22,
+    "x-legal": true
+  },
+  "ob1Policy": "Đọc chính sách quyền riêng tư",
+  "@ob1Policy": {
+    "description": "Giới thiệu và xin đồng ý: Nút chữ dưới hai nút, mở ST-04",
+    "x-screen": "OB-01",
+    "x-kind": "link",
+    "x-maxLength": 32,
+    "x-legal": true
+  },
+  "ob1A11y": "Giới thiệu và xin đồng ý",
+  "@ob1A11y": {
+    "description": "Giới thiệu và xin đồng ý: Tên màn cho trình đọc màn hình",
+    "x-screen": "OB-01",
+    "x-kind": "a11y"
+  },
+  "reconsentTitle": "Chính sách quyền riêng tư đã thay đổi",
+  "@reconsentTitle": {
+    "description": "Giới thiệu và xin đồng ý: Màn đồng ý rút gọn, khi bản chính sách mới đổi loại dữ liệu gửi đi",
+    "x-screen": "OB-01",
+    "x-kind": "title",
+    "x-maxLength": 40,
+    "x-legal": true
+  },
+  "reconsentBody": "Bản {policy} thay đổi những gì ứng dụng gửi đi khi bạn đồng ý:",
+  "@reconsentBody": {
+    "description": "Giới thiệu và xin đồng ý: Câu dẫn trước danh sách thay đổi; danh sách lấy từ phần \"Thay đổi\" của chính sách",
+    "placeholders": {
+      "policy": {
+        "type": "String",
+        "example": "1.1"
+      }
+    },
+    "x-screen": "OB-01",
+    "x-kind": "body",
+    "x-maxLength": 170,
+    "x-legal": true
+  },
+  "reconsentNote": "Bạn chọn lại để tiếp tục. Từ chối vẫn dùng đủ mọi tính năng.",
+  "@reconsentNote": {
+    "description": "Giới thiệu và xin đồng ý: Dưới danh sách; hai nút dùng lại ob1Agree, ob1Decline",
+    "x-screen": "OB-01",
+    "x-kind": "body",
+    "x-maxLength": 170,
+    "x-legal": true
+  },
+  "obStepA11y": "Bước {step} trên 2",
+  "@obStepA11y": {
+    "description": "Giới thiệu và xin đồng ý: Hai chấm chỉ bước ở OB-01, OB-02",
+    "placeholders": {
+      "step": {
+        "type": "int",
+        "example": "1"
+      }
+    },
+    "x-screen": "OB-01",
+    "x-kind": "a11y"
+  },
+  "ob2Skip": "Bỏ qua",
+  "@ob2Skip": {
+    "description": "Hướng dẫn mở bài: Góc trên phải; về Hôm nay ở trạng thái người mới",
+    "x-screen": "OB-02",
+    "x-kind": "link",
+    "x-maxLength": 10
+  },
+  "ob2Title": "Mở bài từ bất kỳ đâu",
+  "@ob2Title": {
+    "description": "Hướng dẫn mở bài: Tiêu đề màn",
+    "x-screen": "OB-02",
+    "x-kind": "title",
+    "x-maxLength": 24
+  },
+  "ob2Body": "Đang đọc trên trình duyệt, Facebook hay Zalo? Bấm Chia sẻ, rồi chọn Gaplai.",
+  "@ob2Body": {
+    "description": "Hướng dẫn mở bài: Câu dẫn dưới tiêu đề (Prototype ghi \"Chrome\"; dùng \"trình duyệt\" của high-fidelity vì đúng cho cả Safari.)",
+    "x-screen": "OB-02",
+    "x-kind": "body",
+    "x-maxLength": 170,
+    "x-emphasis": [
+      "Chia sẻ"
+    ]
+  },
+  "ob2TabAndroid": "Android",
+  "@ob2TabAndroid": {
+    "description": "Hướng dẫn mở bài: Nút chọn minh họa",
+    "x-screen": "OB-02",
+    "x-kind": "tab",
+    "x-maxLength": 9
+  },
+  "ob2TabIos": "iPhone",
+  "@ob2TabIos": {
+    "description": "Hướng dẫn mở bài: Nút chọn minh họa",
+    "x-screen": "OB-02",
+    "x-kind": "tab",
+    "x-maxLength": 9
+  },
+  "ob2Step1": "Bấm Chia sẻ ở ứng dụng bạn đang đọc.",
+  "@ob2Step1": {
+    "description": "Hướng dẫn mở bài: Bước 1, chung hai nền tảng",
+    "x-screen": "OB-02",
+    "x-kind": "body",
+    "x-maxLength": 60,
+    "x-emphasis": [
+      "Bấm Chia sẻ"
+    ]
+  },
+  "ob2AndroidStep2": "Chọn Gaplai. Bài mở ngay ở chế độ đọc.",
+  "@ob2AndroidStep2": {
+    "description": "Hướng dẫn mở bài: Bước 2, Android",
+    "x-screen": "OB-02",
+    "x-kind": "body",
+    "x-maxLength": 60,
+    "x-emphasis": [
+      "Chọn Gaplai."
+    ]
+  },
+  "ob2AndroidStep3": "Chạm một từ để xem nghĩa và lưu.",
+  "@ob2AndroidStep3": {
+    "description": "Hướng dẫn mở bài: Bước 3, Android",
+    "x-screen": "OB-02",
+    "x-kind": "body",
+    "x-maxLength": 60,
+    "x-emphasis": [
+      "Chạm một từ"
+    ]
+  },
+  "ob2IosStep2": "Chọn Gaplai. Bài được thêm vào Đang đọc.",
+  "@ob2IosStep2": {
+    "description": "Hướng dẫn mở bài: Bước 2, iPhone",
+    "x-screen": "OB-02",
+    "x-kind": "body",
+    "x-maxLength": 60,
+    "x-emphasis": [
+      "Chọn Gaplai."
+    ]
+  },
+  "ob2IosStep3": "Mở Gaplai để đọc. Bài chờ ở thẻ Đọc tiếp.",
+  "@ob2IosStep3": {
+    "description": "Hướng dẫn mở bài: Bước 3, iPhone (Prototype ghi \"Mở Gaplai để đọc.\"; thêm nửa sau cho khớp SX-01.)",
+    "x-screen": "OB-02",
+    "x-kind": "body",
+    "x-maxLength": 60,
+    "x-emphasis": [
+      "Mở Gaplai"
+    ]
+  },
+  "ob2AndroidTip": "Bạn cũng có thể chọn chữ rồi chọn “Tra bằng Gaplai”.",
+  "@ob2AndroidTip": {
+    "description": "Hướng dẫn mở bài: Dòng phụ dưới các bước, chỉ Android (Chỉ có ở prototype. High-fidelity chưa vẽ dòng này.)",
+    "x-screen": "OB-02",
+    "x-kind": "hint",
+    "x-maxLength": 120
+  },
+  "ob2Missing": "Không thấy Gaplai trong danh sách?",
+  "@ob2Missing": {
+    "description": "Hướng dẫn mở bài: Nút chữ mở phần trợ giúp (Prototype ghi \"Không thấy ứng dụng\"; dùng tên ứng dụng như high-fidelity.)",
+    "x-screen": "OB-02",
+    "x-kind": "link",
+    "x-maxLength": 36
+  },
+  "ob2MissingIos": "Trong bảng Chia sẻ, kéo hàng ứng dụng sang phải, chọn “Thêm”, rồi bật Gaplai.",
+  "@ob2MissingIos": {
+    "description": "Hướng dẫn mở bài: Trợ giúp, iPhone",
+    "x-screen": "OB-02",
+    "x-kind": "hint",
+    "x-maxLength": 120
+  },
+  "ob2MissingAndroid": "Kéo hàng ứng dụng sang phải hoặc chọn “Thêm”. Với menu chọn chữ, mục có thể nằm trong dấu ⋮.",
+  "@ob2MissingAndroid": {
+    "description": "Hướng dẫn mở bài: Trợ giúp, Android",
+    "x-screen": "OB-02",
+    "x-kind": "hint",
+    "x-maxLength": 120
+  },
+  "ob2TrySample": "Thử với bài mẫu",
+  "@ob2TrySample": {
+    "description": "Hướng dẫn mở bài: Nút chính cuối màn",
+    "x-screen": "OB-02",
+    "x-kind": "button",
+    "x-maxLength": 22
+  },
+  "ob2A11y": "Hướng dẫn mở bài",
+  "@ob2A11y": {
+    "description": "Hướng dẫn mở bài: Tên màn cho trình đọc màn hình",
+    "x-screen": "OB-02",
+    "x-kind": "a11y"
+  },
+  "ob2PlatformA11y": "Chọn loại máy",
+  "@ob2PlatformA11y": {
+    "description": "Hướng dẫn mở bài: Nhóm nút Android, iPhone (Prototype ghi \"Nền tảng\".)",
+    "x-screen": "OB-02",
+    "x-kind": "a11y"
+  },
+  "ob2IllustrationA11y": "Minh họa bảng Chia sẻ",
+  "@ob2IllustrationA11y": {
+    "description": "Hướng dẫn mở bài: Hình minh họa",
+    "x-screen": "OB-02",
+    "x-kind": "a11y"
+  },
+  "homeTitle": "Hôm nay",
+  "@homeTitle": {
+    "description": "Hôm nay: Tiêu đề màn",
+    "x-screen": "HM-01",
+    "x-kind": "title",
+    "x-maxLength": 16
+  },
+  "homeDateWelcomeBack": "{date} · Chào bạn quay lại",
+  "@homeDateWelcomeBack": {
+    "description": "Hôm nay: Dòng ngày khi người dùng mở lại sau từ 3 ngày; không nói đã vắng bao lâu",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Thứ Hai, 19 tháng 10"
+      }
+    },
+    "x-screen": "HM-01",
+    "x-kind": "label",
+    "x-maxLength": 44
+  },
+  "continueOverline": "Đọc tiếp",
+  "@continueOverline": {
+    "description": "Hôm nay: Nhãn chữ hoa trên thẻ Đọc tiếp",
+    "x-screen": "HM-01",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "continueMoreA11y": "Tùy chọn thẻ Đọc tiếp",
+  "@continueMoreA11y": {
+    "description": "Hôm nay: Nút ⋯ trên thẻ",
+    "x-screen": "HM-01",
+    "x-kind": "a11y"
+  },
+  "continueStoppedHere": "Bạn dừng ở đây",
+  "@continueStoppedHere": {
+    "description": "Hôm nay: Nhãn nhỏ trên câu tại vị trí đọc",
+    "x-screen": "HM-01",
+    "x-kind": "label",
+    "x-maxLength": 26
+  },
+  "continueStoppedHereAway": "Lần trước bạn dừng ở đây",
+  "@continueStoppedHereAway": {
+    "description": "Hôm nay: Như trên, khi đang ở trạng thái đón người quay lại (Chỉ có ở high-fidelity.)",
+    "x-screen": "HM-01",
+    "x-kind": "label",
+    "x-maxLength": 26
+  },
+  "continueFirstSentence": "Câu đầu bài",
+  "@continueFirstSentence": {
+    "description": "Hôm nay: Nhãn nhỏ khi bài chưa đọc",
+    "x-screen": "HM-01",
+    "x-kind": "label",
+    "x-maxLength": 26
+  },
+  "continueStart": "Bắt đầu đọc",
+  "@continueStart": {
+    "description": "Hôm nay: Nút trên thẻ khi bài chưa đọc",
+    "x-screen": "HM-01",
+    "x-kind": "button",
+    "x-maxLength": 22
+  },
+  "continueMenuDismiss": "Không đọc tiếp bài này",
+  "@continueMenuDismiss": {
+    "description": "Hôm nay: Mục menu ⋯",
+    "x-screen": "HM-01",
+    "x-kind": "label",
+    "x-maxLength": 30
+  },
+  "continueMenuDismissHint": "Bài rời thẻ Đọc tiếp, vẫn nằm trong Lịch sử",
+  "@continueMenuDismissHint": {
+    "description": "Hôm nay: Dòng phụ của mục trên",
+    "x-screen": "HM-01",
+    "x-kind": "hint",
+    "x-maxLength": 60
+  },
+  "continueMenuHistory": "Xem các bài khác trong Lịch sử",
+  "@continueMenuHistory": {
+    "description": "Hôm nay: Mục menu ⋯ thứ hai",
+    "x-screen": "HM-01",
+    "x-kind": "label",
+    "x-maxLength": 34
+  },
+  "continueDismissedSnack": "Đã bỏ khỏi Đọc tiếp. Bài vẫn ở Lịch sử.",
+  "@continueDismissedSnack": {
+    "description": "Hôm nay: Thanh Hoàn tác sau khi bỏ bài khỏi thẻ",
+    "x-screen": "HM-01",
+    "x-kind": "snack",
+    "x-maxLength": 64
+  },
+  "homeInviteTitle": "Đọc gì hôm nay?",
+  "@homeInviteTitle": {
+    "description": "Hôm nay: Chỗ của thẻ Đọc tiếp khi không có bài thỏa điều kiện",
+    "x-screen": "HM-01",
+    "x-kind": "title",
+    "x-maxLength": 24
+  },
+  "homeInviteBodyFab": "Đang đọc trên trình duyệt hay mạng xã hội? Bấm Chia sẻ, chọn Gaplai. Có link thì bấm nút + để dán.",
+  "@homeInviteBodyFab": {
+    "description": "Hôm nay: Lời mời mở bài, cài đặt Mở bài nhanh là nút nổi (Prototype có câu khác; giữ bản của high-fidelity.)",
+    "x-screen": "HM-01",
+    "x-kind": "body",
+    "x-maxLength": 170,
+    "x-emphasis": [
+      "Chia sẻ"
+    ]
+  },
+  "homeInviteBodyField": "Đang đọc trên trình duyệt hay mạng xã hội? Bấm Chia sẻ, chọn Gaplai. Có link thì dán vào ô Mở bài.",
+  "@homeInviteBodyField": {
+    "description": "Hôm nay: Lời mời mở bài, cài đặt Mở bài nhanh là ô dán link (Viết lại theo giọng của bản nút nổi; prototype ghi \"Dán link ở dưới\".)",
+    "x-screen": "HM-01",
+    "x-kind": "body",
+    "x-maxLength": 170,
+    "x-emphasis": [
+      "Chia sẻ"
+    ]
+  },
+  "homeNewUserLead": "Gặp lại bằng chính câu bạn đã đọc, khoảng 2 phút mỗi ngày.",
+  "@homeNewUserLead": {
+    "description": "Hôm nay: Người mới: câu dưới minh họa \"Từ bạn lưu hôm nay\" (Chỉ có ở high-fidelity.)",
+    "x-screen": "HM-01",
+    "x-kind": "body",
+    "x-maxLength": 170
+  },
+  "homeNewUserCard": "Từ bạn lưu hôm nay, ngày mai bạn sẽ gặp lại.",
+  "@homeNewUserCard": {
+    "description": "Hôm nay: Người mới: câu minh họa chữ có chân, \"lưu\" mang dấu tô; thay khối Gặp lại khi chưa có từ nào",
+    "x-screen": "HM-01",
+    "x-kind": "body",
+    "x-maxLength": 60,
+    "x-emphasis": [
+      "lưu"
+    ]
+  },
+  "homeNewUserHintFab": "Bài của bạn: đang đọc trên trình duyệt, bấm Chia sẻ, chọn Gaplai. Có link thì bấm Mở bài.",
+  "@homeNewUserHintFab": {
+    "description": "Hôm nay: Người mới, dòng hướng dẫn cuối màn, cài đặt nút nổi (Prototype có câu khác; giữ bản của high-fidelity vì nhắc đúng chữ trên nút nổi có chữ.)",
+    "x-screen": "HM-01",
+    "x-kind": "hint",
+    "x-maxLength": 130,
+    "x-emphasis": [
+      "Bài của bạn:",
+      "Mở bài"
+    ]
+  },
+  "homeNewUserHintField": "Bài của bạn: đang đọc trên trình duyệt, bấm Chia sẻ, chọn Gaplai. Có link thì dán vào ô Mở bài.",
+  "@homeNewUserHintField": {
+    "description": "Hôm nay: Như trên, cài đặt ô dán link",
+    "x-screen": "HM-01",
+    "x-kind": "hint",
+    "x-maxLength": 130,
+    "x-emphasis": [
+      "Bài của bạn:"
+    ]
+  },
+  "reviewTitle": "Gặp lại {n} từ",
+  "@reviewTitle": {
+    "description": "Hôm nay: Tiêu đề khối Gặp lại; n là số thẻ của lượt sắp mở, tối đa 20",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "5"
+      }
+    },
+    "x-screen": "HM-01",
+    "x-kind": "title",
+    "x-maxLength": 18
+  },
+  "reviewDuration": "khoảng {minutes} phút",
+  "@reviewDuration": {
+    "description": "Hôm nay: Thời lượng ước tính, bên phải tiêu đề khối (Số phút = số từ × 25 giây, làm tròn lên, tối thiểu 1.)",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    },
+    "x-screen": "HM-01",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "reviewMore": "và {n} từ nữa",
+  "@reviewMore": {
+    "description": "Hôm nay: Sau tối đa 3 viên từ",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "2"
+      }
+    },
+    "x-screen": "HM-01",
+    "x-kind": "label",
+    "x-maxLength": 18
+  },
+  "reviewSources": "từ {n} bài bạn đã đọc",
+  "@reviewSources": {
+    "description": "Hôm nay: Cạnh hàng ô chữ cái của các bài",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "3"
+      }
+    },
+    "x-screen": "HM-01",
+    "x-kind": "label",
+    "x-maxLength": 30
+  },
+  "reviewStart": "Bắt đầu",
+  "@reviewStart": {
+    "description": "Hôm nay: Nút viền dạng gọn của khối Gặp lại",
+    "x-screen": "HM-01",
+    "x-kind": "button",
+    "x-maxLength": 12
+  },
+  "reviewNone": "Hôm nay chưa có từ nào cần gặp lại.",
+  "@reviewNone": {
+    "description": "Hôm nay: Khối Gặp lại thu thành một dòng khi không có thẻ đến hạn",
+    "x-screen": "HM-01",
+    "x-kind": "body",
+    "x-maxLength": 60
+  },
+  "reviewAllDone": "Hôm nay đã gặp lại hết. Từ lưu hôm nay sẽ gặp lại từ ngày mai.",
+  "@reviewAllDone": {
+    "description": "Hôm nay: Như trên, sau khi người dùng đã xong mọi lượt trong ngày (Chỉ có ở prototype.)",
+    "x-screen": "HM-01",
+    "x-kind": "body",
+    "x-maxLength": 80
+  },
+  "homeTimeA11y": "Gặp lại {n} từ, khoảng {minutes} phút",
+  "@homeTimeA11y": {
+    "description": "Hôm nay: Nhãn gộp của khối Gặp lại cho trình đọc màn hình",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "5"
+      },
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    },
+    "x-screen": "HM-01",
+    "x-kind": "a11y"
+  },
+  "openSheetTitle": "Mở bài",
+  "@openSheetTitle": {
+    "description": "Mở bài: Tiêu đề tấm trượt",
+    "x-screen": "LN-01",
+    "x-kind": "title",
+    "x-maxLength": 24
+  },
+  "linkPlaceholder": "Dán link bài báo, blog, truyện",
+  "@linkPlaceholder": {
+    "description": "Mở bài: Chữ mờ trong ô dán link",
+    "x-screen": "LN-01",
+    "x-kind": "hint",
+    "x-maxLength": 34
+  },
+  "linkFieldA11y": "Link bài cần mở",
+  "@linkFieldA11y": {
+    "description": "Mở bài: Nhãn ô dán link",
+    "x-screen": "LN-01",
+    "x-kind": "a11y"
+  },
+  "linkPaste": "Dán",
+  "@linkPaste": {
+    "description": "Mở bài: Nút trong ô khi ô trống",
+    "x-screen": "LN-01",
+    "x-kind": "link",
+    "x-maxLength": 6
+  },
+  "linkOpen": "Mở",
+  "@linkOpen": {
+    "description": "Mở bài: Nút trong ô khi có chữ; nút bên cạnh gợi ý link",
+    "x-screen": "LN-01",
+    "x-kind": "link",
+    "x-maxLength": 6
+  },
+  "linkClear": "Xóa",
+  "@linkClear": {
+    "description": "Mở bài: Nút trong ô khi đang báo lỗi",
+    "x-screen": "LN-01",
+    "x-kind": "link",
+    "x-maxLength": 6
+  },
+  "clipboardLabel": "Link vừa sao chép",
+  "@clipboardLabel": {
+    "description": "Mở bài: Nhãn nhỏ của gợi ý link trong bộ nhớ tạm",
+    "x-screen": "LN-01",
+    "x-kind": "label",
+    "x-maxLength": 24
+  },
+  "openSheetShareHint": "Đang đọc trên trình duyệt? Bấm Chia sẻ, chọn Gaplai. Không cần sao chép link.",
+  "@openSheetShareHint": {
+    "description": "Mở bài: Dòng hướng dẫn trong tấm trượt (Prototype có câu dài hơn; giữ bản của high-fidelity.)",
+    "x-screen": "LN-01",
+    "x-kind": "hint",
+    "x-maxLength": 120,
+    "x-emphasis": [
+      "Chia sẻ"
+    ]
+  },
+  "linkErrorInvalid": "Đây không phải link. Link thường bắt đầu bằng https://",
+  "@linkErrorInvalid": {
+    "description": "Mở bài: Dưới ô, khi chuỗi dán vào không phải link",
+    "x-screen": "LN-01",
+    "x-kind": "error",
+    "x-maxLength": 100
+  },
+  "linkErrorUnsupported": "Chưa hỗ trợ {type}. Hiện chỉ mở được trang web.",
+  "@linkErrorUnsupported": {
+    "description": "Mở bài: Dưới ô, khi link trỏ tới PDF, video, ảnh (type là một trong: PDF, video, ảnh.)",
+    "placeholders": {
+      "type": {
+        "type": "String",
+        "example": "PDF"
+      }
+    },
+    "x-screen": "LN-01",
+    "x-kind": "error",
+    "x-maxLength": 100
+  },
+  "linkErrorOffline": "Không có mạng. Mở lại khi có mạng; bài đã đọc trước đó vẫn đọc được.",
+  "@linkErrorOffline": {
+    "description": "Mở bài: Dưới ô, khi mở link mới lúc mất mạng",
+    "x-screen": "LN-01",
+    "x-kind": "error",
+    "x-maxLength": 100
+  },
+  "shareNoLink": "Không tìm thấy link trong nội dung được chia sẻ.",
+  "@shareNoLink": {
+    "description": "Mở bài: Thông báo khi đoạn chữ được chia sẻ không chứa link (Android)",
+    "x-screen": "LN-01",
+    "x-kind": "error",
+    "x-maxLength": 100
+  },
+  "loadingReader": "Đang mở bài ở chế độ đọc…",
+  "@loadingReader": {
+    "description": "Đang mở bài: Dưới khung xương",
+    "x-screen": "EN-01",
+    "x-kind": "label",
+    "x-maxLength": 34
+  },
+  "loadingReopen": "Đang mở lại bài…",
+  "@loadingReopen": {
+    "description": "Đang mở bài: Khi link đã có trong lịch sử",
+    "x-screen": "EN-01",
+    "x-kind": "label",
+    "x-maxLength": 34
+  },
+  "loadingCancelA11y": "Hủy mở bài",
+  "@loadingCancelA11y": {
+    "description": "Đang mở bài: Nút ✕ góc trên",
+    "x-screen": "EN-01",
+    "x-kind": "a11y"
+  },
+  "slowTitle": "Trang này mở lâu hơn bình thường",
+  "@slowTitle": {
+    "description": "Đang mở bài: Sau 8 giây chưa có bài",
+    "x-screen": "EN-01",
+    "x-kind": "title",
+    "x-maxLength": 40
+  },
+  "slowBody": "Có thể do mạng chậm hoặc trang nặng. Bạn có thể chờ thêm, thử lại, hoặc mở trang gốc.",
+  "@slowBody": {
+    "description": "Đang mở bài: Dưới tiêu đề",
+    "x-screen": "EN-01",
+    "x-kind": "body",
+    "x-maxLength": 170
+  },
+  "slowOpenOriginal": "Mở trang gốc",
+  "@slowOpenOriginal": {
+    "description": "Đang mở bài: Nút phụ, cạnh Thử lại",
+    "x-screen": "EN-01",
+    "x-kind": "button",
+    "x-maxLength": 16
+  },
+  "readerDisplayA11y": "Hiển thị",
+  "@readerDisplayA11y": {
+    "description": "Đọc, chế độ đọc: Nút Aa trên thanh trên",
+    "x-screen": "RD-01",
+    "x-kind": "a11y"
+  },
+  "articleMeta": "{source} · {minutes} phút đọc",
+  "@articleMeta": {
+    "description": "Đọc, chế độ đọc: Dòng nguồn dưới tiêu đề bài; cũng dùng trên thẻ Đọc tiếp (Là thời gian đọc ước tính của cả bài, không phải số phút đã đọc (YC-10.2 cấm số phút đã đọc).)",
+    "placeholders": {
+      "source": {
+        "type": "String",
+        "example": "worknotes.example"
+      },
+      "minutes": {
+        "type": "int",
+        "example": "4"
+      }
+    },
+    "x-screen": "RD-01",
+    "x-kind": "label",
+    "x-maxLength": 40
+  },
+  "sampleSourceName": "Bài mẫu",
+  "@sampleSourceName": {
+    "description": "Đọc, chế độ đọc: Tên nguồn của bài mẫu, thay cho tên miền",
+    "x-screen": "RD-01",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "coachTapWord": "Chạm vào một từ để xem nghĩa, rồi bấm Lưu.",
+  "@coachTapWord": {
+    "description": "Đọc, chế độ đọc: Gợi ý tại chỗ trên bài mẫu, chỉ hiện một lần",
+    "x-screen": "RD-01",
+    "x-kind": "hint",
+    "x-maxLength": 50
+  },
+  "coachDismiss": "Chạm bất kỳ đâu để ẩn",
+  "@coachDismiss": {
+    "description": "Đọc, chế độ đọc: Dòng nhỏ trong gợi ý",
+    "x-screen": "RD-01",
+    "x-kind": "hint",
+    "x-maxLength": 30
+  },
+  "imageOffline": "Ảnh không tải được khi mất mạng",
+  "@imageOffline": {
+    "description": "Đọc, chế độ đọc: Trong khung ảnh giữ chỗ",
+    "x-screen": "RD-01",
+    "x-kind": "label",
+    "x-maxLength": 40
+  },
+  "embedHidden": "{kind} trong bài không hiển thị ở chế độ đọc",
+  "@embedHidden": {
+    "description": "Đọc, chế độ đọc: Dòng thay cho video, khung nhúng, biểu mẫu; kèm nút Mở trang gốc (kind là một trong: Video, Nội dung nhúng, Biểu mẫu.)",
+    "placeholders": {
+      "kind": {
+        "type": "String",
+        "example": "Video"
+      }
+    },
+    "x-screen": "RD-01",
+    "x-kind": "label",
+    "x-maxLength": 60
+  },
+  "embedOpenOriginal": "Mở trang gốc",
+  "@embedOpenOriginal": {
+    "description": "Đọc, chế độ đọc: Nút chữ sau dòng trên",
+    "x-screen": "RD-01",
+    "x-kind": "link",
+    "x-maxLength": 32
+  },
+  "srParagraphHint": "Chạm hai lần để chọn từ cần tra.",
+  "@srParagraphHint": {
+    "description": "Đọc, chế độ đọc: Gợi ý trợ năng (hint) của mỗi đoạn văn khi bật TalkBack, VoiceOver",
+    "x-screen": "RD-01",
+    "x-kind": "a11y"
+  },
+  "srLookupAction": "Tra từ trong đoạn này",
+  "@srLookupAction": {
+    "description": "Đọc, chế độ đọc: Tên thao tác mặc định và thao tác tùy chỉnh của đoạn văn (Android: onTapHint và menu thao tác TalkBack; iOS: custom action trong rotor)",
+    "x-screen": "RD-01",
+    "x-kind": "a11y"
+  },
+  "srParagraphSaved": "Đoạn này có {n} từ đã lưu.",
+  "@srParagraphSaved": {
+    "description": "Đọc, chế độ đọc: Đọc sau nội dung đoạn khi đoạn có từ đang được tô",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "2"
+      }
+    },
+    "x-screen": "RD-01",
+    "x-kind": "a11y"
+  },
+  "codeBlockA11y": "Khối mã",
+  "@codeBlockA11y": {
+    "description": "Đọc, chế độ đọc: Khung khối mã cuộn ngang; không tra từ trong khung",
+    "x-screen": "RD-01",
+    "x-kind": "a11y"
+  },
+  "finTitle": "Xong bài",
+  "@finTitle": {
+    "description": "Khối Xong bài: Tiêu đề khối khi bài đã đọc xong",
+    "x-screen": "FIN",
+    "x-kind": "title",
+    "x-maxLength": 24
+  },
+  "finTitleEnd": "Hết bài",
+  "@finTitleEnd": {
+    "description": "Khối Xong bài: Tiêu đề khối khi tới cuối mà chưa đủ 90%",
+    "x-screen": "FIN",
+    "x-kind": "title",
+    "x-maxLength": 24
+  },
+  "finMarkDone": "Đánh dấu đã đọc xong",
+  "@finMarkDone": {
+    "description": "Khối Xong bài: Nút trong khối Hết bài (HS-02 dùng bản ngắn \"Đánh dấu đã xong\" vì nút chỉ rộng nửa màn.)",
+    "x-screen": "FIN",
+    "x-kind": "button",
+    "x-maxLength": 22
+  },
+  "finMet": "Trong bài này bạn gặp lại {n} từ đã lưu:",
+  "@finMet": {
+    "description": "Khối Xong bài: Trước các viên từ đã lưu xuất hiện trong bài",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "3"
+      }
+    },
+    "x-screen": "FIN",
+    "x-kind": "body",
+    "x-maxLength": 50
+  },
+  "finNew": "Lưu thêm {n} từ mới:",
+  "@finNew": {
+    "description": "Khối Xong bài: Trước các viên từ vừa lưu trong lần đọc này",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "1"
+      }
+    },
+    "x-screen": "FIN",
+    "x-kind": "body",
+    "x-maxLength": 30
+  },
+  "finReview": "Gặp lại {n} từ · {minutes} phút",
+  "@finReview": {
+    "description": "Khối Xong bài: Nút chính khi có thẻ đến hạn",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "5"
+      },
+      "minutes": {
+        "type": "int",
+        "example": "2"
+      }
+    },
+    "x-screen": "FIN",
+    "x-kind": "button",
+    "x-maxLength": 28
+  },
+  "finOpenNew": "Mở bài mới",
+  "@finOpenNew": {
+    "description": "Khối Xong bài: Nút phụ; thành nút chính khi không có thẻ đến hạn",
+    "x-screen": "FIN",
+    "x-kind": "button",
+    "x-maxLength": 22
+  },
+  "finHome": "Về Hôm nay",
+  "@finHome": {
+    "description": "Khối Xong bài: Nút phụ khi không có thẻ đến hạn",
+    "x-screen": "FIN",
+    "x-kind": "button",
+    "x-maxLength": 22
+  },
+  "originalSource": "{domain} · Trang gốc",
+  "@originalSource": {
+    "description": "Đọc trang gốc: Thanh trên",
+    "placeholders": {
+      "domain": {
+        "type": "String",
+        "example": "news.example"
+      }
+    },
+    "x-screen": "RD-02",
+    "x-kind": "label",
+    "x-maxLength": 40
+  },
+  "originalBanner": "Trang này không mở được ở chế độ đọc. Chọn chữ để tra; từ đã lưu chưa được tô ở đây.",
+  "@originalBanner": {
+    "description": "Đọc trang gốc: Dải thông báo đầu trang (Prototype có câu dài hơn bắt đầu bằng \"Đang xem trang gốc.\"; giữ bản của high-fidelity.)",
+    "x-screen": "RD-02",
+    "x-kind": "body",
+    "x-maxLength": 170
+  },
+  "originalBannerCloseA11y": "Đóng thông báo",
+  "@originalBannerCloseA11y": {
+    "description": "Đọc trang gốc: Nút ✕ của dải thông báo",
+    "x-screen": "RD-02",
+    "x-kind": "a11y"
+  },
+  "originalExternalA11y": "Mở trong trình duyệt",
+  "@originalExternalA11y": {
+    "description": "Đọc trang gốc: Nút ↗ trên thanh trên",
+    "x-screen": "RD-02",
+    "x-kind": "a11y"
+  },
+  "displayTitle": "Hiển thị",
+  "@displayTitle": {
+    "description": "Hiển thị: Tiêu đề tấm trượt",
+    "x-screen": "RD-03",
+    "x-kind": "title",
+    "x-maxLength": 24
+  },
+  "displayDone": "Xong",
+  "@displayDone": {
+    "description": "Hiển thị: Nút chữ góc trên phải",
+    "x-screen": "RD-03",
+    "x-kind": "link",
+    "x-maxLength": 8
+  },
+  "displayFontSize": "Cỡ chữ · {size}",
+  "@displayFontSize": {
+    "description": "Hiển thị: Nhãn thanh trượt cỡ chữ (Prototype ghi \"Cỡ chữ: 18\"; dùng dấu chấm giữa như high-fidelity.)",
+    "placeholders": {
+      "size": {
+        "type": "int",
+        "example": "18"
+      }
+    },
+    "x-screen": "RD-03",
+    "x-kind": "label",
+    "x-maxLength": 20
+  },
+  "displaySmallerA11y": "Chữ nhỏ hơn",
+  "@displaySmallerA11y": {
+    "description": "Hiển thị: Đầu trái thanh trượt",
+    "x-screen": "RD-03",
+    "x-kind": "a11y"
+  },
+  "displayLargerA11y": "Chữ lớn hơn",
+  "@displayLargerA11y": {
+    "description": "Hiển thị: Đầu phải thanh trượt",
+    "x-screen": "RD-03",
+    "x-kind": "a11y"
+  },
+  "displayFont": "Kiểu chữ",
+  "@displayFont": {
+    "description": "Hiển thị: Nhãn nhóm",
+    "x-screen": "RD-03",
+    "x-kind": "label",
+    "x-maxLength": 28
+  },
+  "fontSerif": "Có chân · Literata",
+  "@fontSerif": {
+    "description": "Hiển thị: Lựa chọn 1 (mặc định) (Prototype ghi \"Có chân (Literata)\".)",
+    "x-screen": "RD-03",
+    "x-kind": "label",
+    "x-maxLength": 24
+  },
+  "fontSans": "Không chân · Be Vietnam Pro",
+  "@fontSans": {
+    "description": "Hiển thị: Lựa chọn 2 (Prototype chỉ ghi \"Không chân\".)",
+    "x-screen": "RD-03",
+    "x-kind": "label",
+    "x-maxLength": 28
+  },
+  "displayBg": "Nền đọc",
+  "@displayBg": {
+    "description": "Hiển thị: Nhãn nhóm",
+    "x-screen": "RD-03",
+    "x-kind": "label",
+    "x-maxLength": 28
+  },
+  "bgSystem": "Theo máy",
+  "@bgSystem": {
+    "description": "Hiển thị: Lựa chọn nền 1 (mặc định)",
+    "x-screen": "RD-03",
+    "x-kind": "label",
+    "x-maxLength": 10
+  },
+  "bgLight": "Trắng",
+  "@bgLight": {
+    "description": "Hiển thị: Lựa chọn nền 2 (Prototype thiếu lựa chọn này; đã thêm.)",
+    "x-screen": "RD-03",
+    "x-kind": "label",
+    "x-maxLength": 10
+  },
+  "bgSepia": "Kem",
+  "@bgSepia": {
+    "description": "Hiển thị: Lựa chọn nền 3",
+    "x-screen": "RD-03",
+    "x-kind": "label",
+    "x-maxLength": 10
+  },
+  "bgDark": "Tối",
+  "@bgDark": {
+    "description": "Hiển thị: Lựa chọn nền 4",
+    "x-screen": "RD-03",
+    "x-kind": "label",
+    "x-maxLength": 10
+  },
+  "srSavedChip": "{word}, đã lưu",
+  "@srSavedChip": {
+    "description": "Bảng tra: Nhãn viên từ đã lưu trong danh sách chọn từ",
+    "placeholders": {
+      "word": {
+        "type": "String",
+        "example": "negotiate"
+      }
+    },
+    "x-screen": "LK-01",
+    "x-kind": "a11y"
+  },
+  "srBackToWords": "Chọn từ khác",
+  "@srBackToWords": {
+    "description": "Bảng tra: Nút chữ ở đầu bảng tra khi mở từ danh sách chọn từ",
+    "x-screen": "LK-01",
+    "x-kind": "link",
+    "x-maxLength": 16
+  },
+  "lookupA11y": "Bảng tra: {word}",
+  "@lookupA11y": {
+    "description": "Bảng tra: Tên tấm trượt cho trình đọc màn hình",
+    "placeholders": {
+      "word": {
+        "type": "String",
+        "example": "negotiate"
+      }
+    },
+    "x-screen": "LK-01",
+    "x-kind": "a11y"
+  },
+  "lookupSensesA11y": "Chọn nghĩa để lưu",
+  "@lookupSensesA11y": {
+    "description": "Bảng tra: Nhóm các nghĩa (radio)",
+    "x-screen": "LK-01",
+    "x-kind": "a11y"
+  },
+  "lookupSave": "Lưu",
+  "@lookupSave": {
+    "description": "Bảng tra: Nút chính của bảng tra",
+    "x-screen": "LK-01",
+    "x-kind": "button",
+    "x-maxLength": 10
+  },
+  "lookupSaved": "Đã lưu",
+  "@lookupSaved": {
+    "description": "Bảng tra: Sau khi lưu; chạm lần nữa để bỏ lưu",
+    "x-screen": "LK-01",
+    "x-kind": "button",
+    "x-maxLength": 10
+  },
+  "lookupSavedA11yHint": "Đã lưu. Chạm lần nữa để bỏ lưu.",
+  "@lookupSavedA11yHint": {
+    "description": "Bảng tra: Gợi ý trợ năng của nút Đã lưu",
+    "x-screen": "LK-01",
+    "x-kind": "a11y"
+  },
+  "lookupHideTranslation": "Ẩn bản dịch",
+  "@lookupHideTranslation": {
+    "description": "Bảng tra: Thay nút Dịch câu sau khi đã dịch",
+    "x-screen": "LK-01",
+    "x-kind": "button",
+    "x-maxLength": 14
+  },
+  "lookupTranslating": "Đang dịch câu…",
+  "@lookupTranslating": {
+    "description": "Bảng tra: Trong khung bản dịch",
+    "x-screen": "LK-01",
+    "x-kind": "label",
+    "x-maxLength": 24
+  },
+  "lookupModelLoading": "Đang tải bộ dịch câu…",
+  "@lookupModelLoading": {
+    "description": "Bảng tra: Trong khung bản dịch khi bộ dịch đang tải nền; kèm vạch tiến trình (Prototype ghi \"mô hình dịch\"; giao diện dùng \"bộ dịch câu\" như LK-03 và Cài đặt.)",
+    "x-screen": "LK-01",
+    "x-kind": "label",
+    "x-maxLength": 34
+  },
+  "lookupMlKitCredit": "Dịch trên máy bằng ML Kit",
+  "@lookupMlKitCredit": {
+    "description": "Bảng tra: Dòng nhỏ dưới bản dịch; dùng cả ở mặt sau thẻ",
+    "x-screen": "LK-01",
+    "x-kind": "label",
+    "x-maxLength": 30,
+    "x-legal": true
+  },
+  "lookupJustSaved": "Sẽ gặp lại từ ngày mai",
+  "@lookupJustSaved": {
+    "description": "Bảng tra: Dòng có dấu tích ngay sau khi lưu",
+    "x-screen": "LK-01",
+    "x-kind": "label",
+    "x-maxLength": 30
+  },
+  "lookupSavedAgo": "Đã lưu {ago}",
+  "@lookupSavedAgo": {
+    "description": "Bảng tra: Từ đã lưu từ trước, mở lại bảng tra (High-fidelity ghi \"Đã lưu 6 ngày trước · gặp lại sau 2 ngày\": lịch gặp lại không được hiện ở bảng tra (YC-8.7 chỉ cho ba chỗ). Theo prototype.)",
+    "placeholders": {
+      "ago": {
+        "type": "String",
+        "example": "6 ngày trước"
+      }
+    },
+    "x-screen": "LK-01",
+    "x-kind": "label",
+    "x-maxLength": 30
+  },
+  "lookupSavedAgoSentences": "Đã lưu {ago} · {n} câu gốc",
+  "@lookupSavedAgoSentences": {
+    "description": "Bảng tra: Như trên khi mục có từ 2 câu gốc",
+    "placeholders": {
+      "ago": {
+        "type": "String",
+        "example": "6 ngày trước"
+      },
+      "n": {
+        "type": "int",
+        "example": "2"
+      }
+    },
+    "x-screen": "LK-01",
+    "x-kind": "label",
+    "x-maxLength": 36
+  },
+  "lookupOtherSentence": "Đã có trong sổ từ với câu khác. Lưu sẽ thêm câu này.",
+  "@lookupOtherSentence": {
+    "description": "Bảng tra: Từ đã lưu ở bài khác, chưa lưu câu này",
+    "x-screen": "LK-01",
+    "x-kind": "label",
+    "x-maxLength": 60
+  },
+  "lookupMultiRoot": "“{form}” có {count} từ gốc. Chọn đúng từ trước khi lưu.",
+  "@lookupMultiRoot": {
+    "description": "Bảng tra: Đầu bảng tra khi một dạng ứng với nhiều từ gốc (count viết bằng chữ: hai, ba.)",
+    "placeholders": {
+      "form": {
+        "type": "String",
+        "example": "saw"
+      },
+      "count": {
+        "type": "String",
+        "example": "hai"
+      }
+    },
+    "x-screen": "LK-01",
+    "x-kind": "body",
+    "x-maxLength": 60
+  },
+  "lookupNotInDict": "Chưa có trong từ điển.",
+  "@lookupNotInDict": {
+    "description": "Bảng tra: Câu đậm khi từ không có trong gói từ điển",
+    "x-screen": "LK-01",
+    "x-kind": "label",
+    "x-maxLength": 30
+  },
+  "lookupNotInDictHint": "Dịch cả câu để hiểu nghĩa trong ngữ cảnh.",
+  "@lookupNotInDictHint": {
+    "description": "Bảng tra: Dòng dưới; nút Dịch câu thành nút chính (Prototype ghi \"Thử dịch cả câu để hiểu nghĩa.\".)",
+    "x-screen": "LK-01",
+    "x-kind": "body",
+    "x-maxLength": 60
+  },
+  "lookupProperNoun": "Có thể là tên riêng.",
+  "@lookupProperNoun": {
+    "description": "Bảng tra: Câu đậm khi từ viết hoa giữa câu và không có trong từ điển",
+    "x-screen": "LK-01",
+    "x-kind": "label",
+    "x-maxLength": 30
+  },
+  "lookupPhrase": "Cụm từ: “{phrase}”",
+  "@lookupPhrase": {
+    "description": "Bảng tra: Đầu bảng tra khi tra một cụm",
+    "placeholders": {
+      "phrase": {
+        "type": "String",
+        "example": "roll out"
+      }
+    },
+    "x-screen": "LK-01",
+    "x-kind": "label",
+    "x-maxLength": 40
+  },
+  "lookupPhraseMissing": "Chưa có cụm này trong từ điển. Dịch đoạn đã chọn để hiểu nghĩa.",
+  "@lookupPhraseMissing": {
+    "description": "Bảng tra: Khi kéo chọn nhiều từ mà không có mục cụm từ",
+    "x-screen": "LK-01",
+    "x-kind": "body",
+    "x-maxLength": 170
+  },
+  "lookupTranslateSelection": "Dịch đoạn này",
+  "@lookupTranslateSelection": {
+    "description": "Bảng tra: Nút chính trong trường hợp trên",
+    "x-screen": "LK-01",
+    "x-kind": "button",
+    "x-maxLength": 16
+  },
+  "lookupOpenLink": "Mở liên kết",
+  "@lookupOpenLink": {
+    "description": "Bảng tra: Khi từ nằm trong liên kết; biểu tượng ↗ vẽ riêng (Prototype gắn ký tự ↗ vào chữ; tách ra thành biểu tượng.)",
+    "x-screen": "LK-01",
+    "x-kind": "link",
+    "x-maxLength": 16
+  },
+  "lookupTranslateError": "Chưa dịch được câu này. Tra từ và Lưu vẫn dùng bình thường.",
+  "@lookupTranslateError": {
+    "description": "Bảng tra: Trong khung bản dịch, kèm nút Thử lại",
+    "x-screen": "LK-01",
+    "x-kind": "error",
+    "x-maxLength": 100
+  },
+  "lookupTranslateOffline": "Chưa có bộ dịch câu và đang mất mạng. Có mạng thì bấm Dịch câu lần nữa. Tra từ và Lưu vẫn dùng được.",
+  "@lookupTranslateOffline": {
+    "description": "Bảng tra: Khi chưa có bộ dịch và mất mạng (Prototype chưa nói cách khắc phục như YC-3.4 yêu cầu; đổi \"mô hình dịch\" thành \"bộ dịch câu\".)",
+    "x-screen": "LK-01",
+    "x-kind": "error",
+    "x-maxLength": 100
+  },
+  "lk2ChooseWord": "Chọn từ cần tra",
+  "@lk2ChooseWord": {
+    "description": "Tra nhanh từ ứng dụng khác: Nhãn trên hàng viên chữ khi đoạn chọn có nhiều từ; dùng lại ở bảng tra mở bằng trình đọc màn hình",
+    "x-screen": "LK-02",
+    "x-kind": "label",
+    "x-maxLength": 24
+  },
+  "lk2SentenceNote": "Đoạn bạn chọn sẽ được lưu làm câu gốc.",
+  "@lk2SentenceNote": {
+    "description": "Tra nhanh từ ứng dụng khác: Dòng nhỏ trên hai nút",
+    "x-screen": "LK-02",
+    "x-kind": "hint",
+    "x-maxLength": 50
+  },
+  "lk2Source": "Tra từ ứng dụng khác",
+  "@lk2Source": {
+    "description": "Tra nhanh từ ứng dụng khác: Tên nguồn của câu gốc lưu từ menu chọn chữ; dùng ở Gặp lại và Chi tiết mục từ",
+    "x-screen": "LK-02",
+    "x-kind": "label",
+    "x-maxLength": 28
+  },
+  "dlTitle": "Tải bộ dịch câu?",
+  "@dlTitle": {
+    "description": "Tải bộ dịch câu: Tiêu đề hộp thoại (Prototype ghi \"Tải mô hình dịch?\".)",
+    "x-screen": "LK-03",
+    "x-kind": "title",
+    "x-maxLength": 24
+  },
+  "dlBody": "Dịch câu chạy ngay trên máy, không gửi câu đi đâu. Cần tải một lần.",
+  "@dlBody": {
+    "description": "Tải bộ dịch câu: Câu giải thích (Prototype gộp cả dung lượng vào câu; high-fidelity tách thành hai dòng thông tin.)",
+    "x-screen": "LK-03",
+    "x-kind": "body",
+    "x-maxLength": 170
+  },
+  "dlSizeLabel": "Dung lượng",
+  "@dlSizeLabel": {
+    "description": "Tải bộ dịch câu: Dòng thông tin 1, bên trái",
+    "x-screen": "LK-03",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "dlSizeValue": "khoảng {mb} MB",
+  "@dlSizeValue": {
+    "description": "Tải bộ dịch câu: Dòng thông tin 1, bên phải",
+    "placeholders": {
+      "mb": {
+        "type": "int",
+        "example": "30"
+      }
+    },
+    "x-screen": "LK-03",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "dlNetworkLabel": "Mạng hiện tại",
+  "@dlNetworkLabel": {
+    "description": "Tải bộ dịch câu: Dòng thông tin 2, bên trái",
+    "x-screen": "LK-03",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "dlNetworkMobile": "Dữ liệu di động",
+  "@dlNetworkMobile": {
+    "description": "Tải bộ dịch câu: Dòng thông tin 2, bên phải",
+    "x-screen": "LK-03",
+    "x-kind": "label",
+    "x-maxLength": 18
+  },
+  "dlWifiNote": "Khi có Wi-Fi, Gaplai tự tải mà không hỏi.",
+  "@dlWifiNote": {
+    "description": "Tải bộ dịch câu: Dòng nhỏ dưới thông tin",
+    "x-screen": "LK-03",
+    "x-kind": "hint",
+    "x-maxLength": 120
+  },
+  "dlNow": "Tải bằng {network}",
+  "@dlNow": {
+    "description": "Tải bộ dịch câu: Nút chính (network là 3G, 4G hoặc 5G; không biết loại mạng thì dùng dlNowGeneric.)",
+    "placeholders": {
+      "network": {
+        "type": "String",
+        "example": "4G"
+      }
+    },
+    "x-screen": "LK-03",
+    "x-kind": "button",
+    "x-maxLength": 14
+  },
+  "dlNowGeneric": "Tải ngay",
+  "@dlNowGeneric": {
+    "description": "Tải bộ dịch câu: Nút chính khi không biết loại mạng",
+    "x-screen": "LK-03",
+    "x-kind": "button",
+    "x-maxLength": 14
+  },
+  "rvExitA11y": "Thoát lượt Gặp lại",
+  "@rvExitA11y": {
+    "description": "Gặp lại: Nút ✕; thoát ngay, giữ kết quả (Prototype ghi \"Thoát phiên ôn\" (trái #67).)",
+    "x-screen": "RV-01",
+    "x-kind": "a11y"
+  },
+  "rvMoreA11y": "Tùy chọn lượt Gặp lại",
+  "@rvMoreA11y": {
+    "description": "Gặp lại: Nút ⋯",
+    "x-screen": "RV-01",
+    "x-kind": "a11y"
+  },
+  "rvMenuCardType": "Kiểu thẻ",
+  "@rvMenuCardType": {
+    "description": "Gặp lại: Tiêu đề menu ⋯ (Prototype chỉ mô phỏng menu bằng một thông báo.)",
+    "x-screen": "RV-01",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "rvMenuBySentence": "Theo câu",
+  "@rvMenuBySentence": {
+    "description": "Gặp lại: Lựa chọn 1, mặc định",
+    "x-screen": "RV-01",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "rvMenuByWord": "Theo từ",
+  "@rvMenuByWord": {
+    "description": "Gặp lại: Lựa chọn 2",
+    "x-screen": "RV-01",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "rvRemaining": "Còn {n} từ",
+  "@rvRemaining": {
+    "description": "Gặp lại: Bộ đếm ở thanh trên, tính cả từ quay lại do Chưa nhớ",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "4"
+      }
+    },
+    "x-screen": "RV-01",
+    "x-kind": "label",
+    "x-maxLength": 12
+  },
+  "rvFrontSource": "{title} · {ago}",
+  "@rvFrontSource": {
+    "description": "Gặp lại: Mặt trước: tên bài và lúc lưu",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Remote work, five years on"
+      },
+      "ago": {
+        "type": "String",
+        "example": "6 ngày trước"
+      }
+    },
+    "x-screen": "RV-01",
+    "x-kind": "label",
+    "x-maxLength": 60
+  },
+  "rvAgainPrefix": "Gặp lại trong lượt",
+  "@rvAgainPrefix": {
+    "description": "Gặp lại: Đứng trước tên bài trên mặt trước, khi thẻ quay lại do Chưa nhớ",
+    "x-screen": "RV-01",
+    "x-kind": "label",
+    "x-maxLength": 20
+  },
+  "rvBackSource": "{source} · {title}",
+  "@rvBackSource": {
+    "description": "Gặp lại: Mặt sau: nguồn và tên bài, chạm để mở bài (High-fidelity chưa vẽ dòng này ở mặt sau; YC-5.3 yêu cầu link về bài gốc.)",
+    "placeholders": {
+      "source": {
+        "type": "String",
+        "example": "worknotes.example"
+      },
+      "title": {
+        "type": "String",
+        "example": "Remote work, five years on"
+      }
+    },
+    "x-screen": "RV-01",
+    "x-kind": "link",
+    "x-maxLength": 60
+  },
+  "rvDictExample": "Ví dụ từ từ điển",
+  "@rvDictExample": {
+    "description": "Gặp lại: Nhãn nhỏ trên mặt trước khi mục không có câu gốc (lưu một từ từ ứng dụng khác)",
+    "x-screen": "RV-01",
+    "x-kind": "label",
+    "x-maxLength": 24
+  },
+  "rvFrontHint": "Nghĩ thử nghĩa trước khi lật. Đoán sai cũng giúp nhớ lâu hơn.",
+  "@rvFrontHint": {
+    "description": "Gặp lại: Mặt trước, dòng nhắc",
+    "x-screen": "RV-01",
+    "x-kind": "hint",
+    "x-maxLength": 70
+  },
+  "rvFlip": "Lật thẻ",
+  "@rvFlip": {
+    "description": "Gặp lại: Nút đầy ngang khi chưa lật",
+    "x-screen": "RV-01",
+    "x-kind": "button",
+    "x-maxLength": 14
+  },
+  "rvForgot": "Chưa nhớ",
+  "@rvForgot": {
+    "description": "Gặp lại: Nút trái sau khi lật; cùng độ nặng với Nhớ",
+    "x-screen": "RV-01",
+    "x-kind": "button",
+    "x-maxLength": 12
+  },
+  "rvForgotHint": "Quay lại cuối lượt",
+  "@rvForgotHint": {
+    "description": "Gặp lại: Dòng nhỏ dưới nút Chưa nhớ",
+    "x-screen": "RV-01",
+    "x-kind": "label",
+    "x-maxLength": 22
+  },
+  "rvRemembered": "Nhớ",
+  "@rvRemembered": {
+    "description": "Gặp lại: Nút phải sau khi lật",
+    "x-screen": "RV-01",
+    "x-kind": "button",
+    "x-maxLength": 12
+  },
+  "rvRememberedHint": "Gặp lại sau {days} ngày",
+  "@rvRememberedHint": {
+    "description": "Gặp lại: Dòng nhỏ dưới nút Nhớ",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "3"
+      }
+    },
+    "x-screen": "RV-01",
+    "x-kind": "label",
+    "x-maxLength": 22
+  },
+  "rvSnackRemembered": "Đã chấm: Nhớ · gặp lại sau {days} ngày",
+  "@rvSnackRemembered": {
+    "description": "Gặp lại: Thanh Hoàn tác sau khi chấm Nhớ",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "3"
+      }
+    },
+    "x-screen": "RV-01",
+    "x-kind": "snack",
+    "x-maxLength": 64
+  },
+  "rvSnackForgot": "Đã chấm: Chưa nhớ · từ này quay lại cuối lượt",
+  "@rvSnackForgot": {
+    "description": "Gặp lại: Thanh Hoàn tác sau khi chấm Chưa nhớ",
+    "x-screen": "RV-01",
+    "x-kind": "snack",
+    "x-maxLength": 64
+  },
+  "rvExitToast": "Đã lưu kết quả {n} từ đã chấm.",
+  "@rvExitToast": {
+    "description": "Gặp lại: Ở Hôm nay sau khi thoát giữa lượt",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "3"
+      }
+    },
+    "x-screen": "RV-01",
+    "x-kind": "toast",
+    "x-maxLength": 56
+  },
+  "rvDoneTitle": "Bạn nhớ {remembered} trên {total} từ",
+  "@rvDoneTitle": {
+    "description": "Kết thúc lượt Gặp lại: Tiêu đề màn kết thúc",
+    "placeholders": {
+      "remembered": {
+        "type": "int",
+        "example": "4"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    },
+    "x-screen": "RV-02",
+    "x-kind": "title",
+    "x-maxLength": 28
+  },
+  "rvDoneStreak": "{word} đã nhớ {n} lần liền. Từ này đang thành của bạn.",
+  "@rvDoneStreak": {
+    "description": "Kết thúc lượt Gặp lại: Câu dẫn khi có mục nhớ liên tiếp từ 2 lần",
+    "placeholders": {
+      "word": {
+        "type": "String",
+        "example": "negotiate"
+      },
+      "n": {
+        "type": "int",
+        "example": "3"
+      }
+    },
+    "x-screen": "RV-02",
+    "x-kind": "body",
+    "x-maxLength": 80,
+    "x-emphasis": [
+      "{word}"
+    ]
+  },
+  "rvDoneAllRemembered": "Mỗi lần nhớ lại, từ ở lại với bạn lâu hơn.",
+  "@rvDoneAllRemembered": {
+    "description": "Kết thúc lượt Gặp lại: Câu dẫn khi không có mục nào nổi bật nhưng có mục Nhớ",
+    "x-screen": "RV-02",
+    "x-kind": "body",
+    "x-maxLength": 60
+  },
+  "rvDoneNoneRemembered": "Đoán sai cũng giúp nhớ. Những từ này sẽ gặp lại bạn ngày mai.",
+  "@rvDoneNoneRemembered": {
+    "description": "Kết thúc lượt Gặp lại: Câu dẫn khi mọi mục là Chưa nhớ",
+    "x-screen": "RV-02",
+    "x-kind": "body",
+    "x-maxLength": 70
+  },
+  "rvDoneForgotChip": "{word} · gặp lại ngày mai",
+  "@rvDoneForgotChip": {
+    "description": "Kết thúc lượt Gặp lại: Viên chữ của mục Chưa nhớ",
+    "placeholders": {
+      "word": {
+        "type": "String",
+        "example": "hesitate"
+      }
+    },
+    "x-screen": "RV-02",
+    "x-kind": "label",
+    "x-maxLength": 30
+  },
+  "rvDoneReadHeader": "Đọc tiếp để gặp chúng trong bài",
+  "@rvDoneReadHeader": {
+    "description": "Kết thúc lượt Gặp lại: Tiêu đề nhỏ trên hàng bài",
+    "x-screen": "RV-02",
+    "x-kind": "label",
+    "x-maxLength": 36
+  },
+  "rvDoneHome": "Về Hôm nay",
+  "@rvDoneHome": {
+    "description": "Kết thúc lượt Gặp lại: Nút phụ",
+    "x-screen": "RV-02",
+    "x-kind": "button",
+    "x-maxLength": 22
+  },
+  "rvDoneMore": "Gặp lại thêm một lượt",
+  "@rvDoneMore": {
+    "description": "Kết thúc lượt Gặp lại: Nút chữ khi vẫn còn thẻ đến hạn",
+    "x-screen": "RV-02",
+    "x-kind": "button",
+    "x-maxLength": 24
+  },
+  "vocabTitle": "Sổ từ",
+  "@vocabTitle": {
+    "description": "Sổ từ: Tiêu đề màn",
+    "x-screen": "VB-01",
+    "x-kind": "title",
+    "x-maxLength": 16
+  },
+  "vocabCount": "{n} mục đã lưu",
+  "@vocabCount": {
+    "description": "Sổ từ: Dưới tiêu đề; ẩn khi sổ từ trống",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "24"
+      }
+    },
+    "x-screen": "VB-01",
+    "x-kind": "label",
+    "x-maxLength": 22
+  },
+  "vocabSortNewest": "Mới nhất",
+  "@vocabSortNewest": {
+    "description": "Sổ từ: Cách sắp xếp mặc định; chữ của nút sắp xếp",
+    "x-screen": "VB-01",
+    "x-kind": "label",
+    "x-maxLength": 12
+  },
+  "vocabSortAz": "A–Z",
+  "@vocabSortAz": {
+    "description": "Sổ từ: Cách sắp xếp thứ hai",
+    "x-screen": "VB-01",
+    "x-kind": "label",
+    "x-maxLength": 12
+  },
+  "vocabSortA11y": "Sắp xếp: {sort}",
+  "@vocabSortA11y": {
+    "description": "Sổ từ: Nút sắp xếp dạng menu (high-fidelity)",
+    "placeholders": {
+      "sort": {
+        "type": "String",
+        "example": "Mới nhất"
+      }
+    },
+    "x-screen": "VB-01",
+    "x-kind": "a11y"
+  },
+  "vocabSortGroupA11y": "Sắp xếp",
+  "@vocabSortGroupA11y": {
+    "description": "Sổ từ: Nhóm hai nút sắp xếp (prototype)",
+    "x-screen": "VB-01",
+    "x-kind": "a11y"
+  },
+  "vocabSearch": "Tìm trong sổ từ",
+  "@vocabSearch": {
+    "description": "Sổ từ: Chữ mờ trong ô tìm; cũng là nhãn trợ năng (Prototype ghi \"Tìm từ\".)",
+    "x-screen": "VB-01",
+    "x-kind": "hint",
+    "x-maxLength": 24
+  },
+  "groupToday": "Hôm nay",
+  "@groupToday": {
+    "description": "Sổ từ: Tiêu đề nhóm (Sổ từ và Lịch sử)",
+    "x-screen": "VB-01",
+    "x-kind": "label",
+    "x-maxLength": 14
+  },
+  "groupYesterday": "Hôm qua",
+  "@groupYesterday": {
+    "description": "Sổ từ: Tiêu đề nhóm, chỉ ở Lịch sử",
+    "x-screen": "VB-01",
+    "x-kind": "label",
+    "x-maxLength": 14
+  },
+  "groupThisWeek": "Tuần này",
+  "@groupThisWeek": {
+    "description": "Sổ từ: Tiêu đề nhóm (High-fidelity HS-01 ghi \"Tuần trước\"; dùng \"Tuần này\" như prototype và YC-8.3 để các nhóm không chồng nhau.)",
+    "x-screen": "VB-01",
+    "x-kind": "label",
+    "x-maxLength": 14
+  },
+  "groupEarlier": "Trước đó",
+  "@groupEarlier": {
+    "description": "Sổ từ: Tiêu đề nhóm cuối",
+    "x-screen": "VB-01",
+    "x-kind": "label",
+    "x-maxLength": 14
+  },
+  "vocabRowMeta": "{gloss} · {n} câu",
+  "@vocabRowMeta": {
+    "description": "Sổ từ: Dòng phụ của mỗi mục",
+    "placeholders": {
+      "gloss": {
+        "type": "String",
+        "example": "thương lượng, đàm phán"
+      },
+      "n": {
+        "type": "int",
+        "example": "2"
+      }
+    },
+    "x-screen": "VB-01",
+    "x-kind": "label",
+    "x-maxLength": 44
+  },
+  "vocabPhraseTag": "cụm",
+  "@vocabPhraseTag": {
+    "description": "Sổ từ: Nhãn nhỏ cạnh mục là cụm từ",
+    "x-screen": "VB-01",
+    "x-kind": "label",
+    "x-maxLength": 6
+  },
+  "vocabNoResult": "Không thấy “{q}”",
+  "@vocabNoResult": {
+    "description": "Sổ từ: Khi tìm không ra",
+    "placeholders": {
+      "q": {
+        "type": "String",
+        "example": "negotiatd"
+      }
+    },
+    "x-screen": "VB-01",
+    "x-kind": "title",
+    "x-maxLength": 34
+  },
+  "vocabNoResultHint": "Thử từ gốc, ví dụ “negotiate” thay cho “negotiated”.",
+  "@vocabNoResultHint": {
+    "description": "Sổ từ: Dưới dòng trên",
+    "x-screen": "VB-01",
+    "x-kind": "body",
+    "x-maxLength": 70
+  },
+  "vocabEmptyCard": "Gặp một từ đáng nhớ? Chạm vào nó, rồi bấm Lưu.",
+  "@vocabEmptyCard": {
+    "description": "Sổ từ: Sổ từ trống: câu minh họa chữ có chân, \"Lưu\" mang dấu tô",
+    "x-screen": "VB-01",
+    "x-kind": "body",
+    "x-maxLength": 60,
+    "x-emphasis": [
+      "Lưu"
+    ]
+  },
+  "vocabEmptyTitle": "Chưa có mục nào",
+  "@vocabEmptyTitle": {
+    "description": "Sổ từ: Sổ từ trống: tiêu đề (Prototype ghi \"Chưa có từ nào\"; dùng \"mục\" như bộ đếm \"24 mục đã lưu\".)",
+    "x-screen": "VB-01",
+    "x-kind": "title",
+    "x-maxLength": 24
+  },
+  "vocabEmptyBody": "Từ sẽ nằm ở đây cùng câu bạn đã đọc. Ngày mai bạn sẽ gặp lại nó.",
+  "@vocabEmptyBody": {
+    "description": "Sổ từ: Sổ từ trống: câu dưới tiêu đề (Prototype có câu khác; giữ bản của high-fidelity vì câu minh họa đã nói cách lưu.)",
+    "x-screen": "VB-01",
+    "x-kind": "body",
+    "x-maxLength": 170
+  },
+  "entryDelete": "Xóa mục",
+  "@entryDelete": {
+    "description": "Chi tiết mục từ: Nút chữ màu xóa góc trên phải; có Hoàn tác",
+    "x-screen": "VB-02",
+    "x-kind": "link",
+    "x-maxLength": 10
+  },
+  "entryIpaPos": "{ipa} · {pos}",
+  "@entryIpaPos": {
+    "description": "Chi tiết mục từ: Dòng dưới từ: IPA và từ loại viết thường; cũng dùng ở mặt sau thẻ",
+    "placeholders": {
+      "ipa": {
+        "type": "String",
+        "example": "/nɪˈɡoʊʃieɪt/"
+      },
+      "pos": {
+        "type": "String",
+        "example": "động từ"
+      }
+    },
+    "x-screen": "VB-02",
+    "x-kind": "format"
+  },
+  "entryDueToday": "Có trong lượt Gặp lại hôm nay",
+  "@entryDueToday": {
+    "description": "Chi tiết mục từ: Viên thông tin khi mục đã đến hạn; không bao giờ ghi \"quá hạn\"",
+    "x-screen": "VB-02",
+    "x-kind": "label",
+    "x-maxLength": 32
+  },
+  "entryTomorrow": "Gặp lại ngày mai",
+  "@entryTomorrow": {
+    "description": "Chi tiết mục từ: Viên thông tin khi còn 1 ngày",
+    "x-screen": "VB-02",
+    "x-kind": "label",
+    "x-maxLength": 32
+  },
+  "entryInDays": "Gặp lại sau {days} ngày",
+  "@entryInDays": {
+    "description": "Chi tiết mục từ: Viên thông tin khi còn từ 2 ngày",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "2"
+      }
+    },
+    "x-screen": "VB-02",
+    "x-kind": "label",
+    "x-maxLength": 32
+  },
+  "entrySentenceCount": "{n} câu gốc",
+  "@entrySentenceCount": {
+    "description": "Chi tiết mục từ: Viên thông tin",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "2"
+      }
+    },
+    "x-screen": "VB-02",
+    "x-kind": "label",
+    "x-maxLength": 14
+  },
+  "entrySentencesHeader": "Câu gốc",
+  "@entrySentencesHeader": {
+    "description": "Chi tiết mục từ: Tiêu đề nhóm câu (Prototype ghi \"Câu gốc (2)\"; số đã có ở viên thông tin.)",
+    "x-screen": "VB-02",
+    "x-kind": "label",
+    "x-maxLength": 20
+  },
+  "entryChosenSense": "Nghĩa đã chọn: {sense}",
+  "@entryChosenSense": {
+    "description": "Chi tiết mục từ: Dưới mỗi câu gốc",
+    "placeholders": {
+      "sense": {
+        "type": "String",
+        "example": "thương lượng, đàm phán"
+      }
+    },
+    "x-screen": "VB-02",
+    "x-kind": "label",
+    "x-maxLength": 60
+  },
+  "entryOpenArticle": "Mở bài",
+  "@entryOpenArticle": {
+    "description": "Chi tiết mục từ: Nút chữ dưới mỗi câu gốc có nguồn",
+    "x-screen": "VB-02",
+    "x-kind": "link",
+    "x-maxLength": 10
+  },
+  "entryEditSentence": "Sửa câu",
+  "@entryEditSentence": {
+    "description": "Chi tiết mục từ: Nút chữ, mở VB-03",
+    "x-screen": "VB-02",
+    "x-kind": "link",
+    "x-maxLength": 10
+  },
+  "entryDeleteSentence": "Xóa câu",
+  "@entryDeleteSentence": {
+    "description": "Chi tiết mục từ: Nút chữ màu xóa; có Hoàn tác",
+    "x-screen": "VB-02",
+    "x-kind": "link",
+    "x-maxLength": 10
+  },
+  "entryDeletedSnack": "Đã xóa “{word}” khỏi sổ từ.",
+  "@entryDeletedSnack": {
+    "description": "Chi tiết mục từ: Thanh Hoàn tác sau khi xóa mục (hoặc xóa câu gốc cuối cùng) (Prototype ghi \"Đã xóa … và lịch ôn của từ này\" (chữ \"ôn\" trái #67).)",
+    "placeholders": {
+      "word": {
+        "type": "String",
+        "example": "negotiate"
+      }
+    },
+    "x-screen": "VB-02",
+    "x-kind": "snack",
+    "x-maxLength": 64
+  },
+  "sentenceDeletedSnack": "Đã xóa câu gốc.",
+  "@sentenceDeletedSnack": {
+    "description": "Chi tiết mục từ: Thanh Hoàn tác sau khi xóa một câu",
+    "x-screen": "VB-02",
+    "x-kind": "snack",
+    "x-maxLength": 64
+  },
+  "editTitle": "Sửa câu gốc",
+  "@editTitle": {
+    "description": "Sửa câu gốc: Tiêu đề tấm trượt",
+    "x-screen": "VB-03",
+    "x-kind": "title",
+    "x-maxLength": 24
+  },
+  "editHint": "Kéo hai đầu để chọn đúng câu sẽ hiện trên thẻ Gặp lại.",
+  "@editHint": {
+    "description": "Sửa câu gốc: Dưới tiêu đề (High-fidelity ghi \"câu bạn muốn ôn\" (trái #67).)",
+    "x-screen": "VB-03",
+    "x-kind": "hint",
+    "x-maxLength": 70
+  },
+  "editTooLong": "Câu mới dài {n} từ. Câu quá dài sẽ khó nhớ; nên giữ dưới 30 từ.",
+  "@editTooLong": {
+    "description": "Sửa câu gốc: Khi câu sau khi sửa dài hơn 30 từ (High-fidelity ghi \"khó ôn\" (trái #67).)",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "34"
+      }
+    },
+    "x-screen": "VB-03",
+    "x-kind": "hint",
+    "x-maxLength": 80
+  },
+  "editStartA11y": "Kéo để chỉnh đầu câu",
+  "@editStartA11y": {
+    "description": "Sửa câu gốc: Tay nắm đầu câu",
+    "x-screen": "VB-03",
+    "x-kind": "a11y"
+  },
+  "editEndA11y": "Kéo để chỉnh cuối câu",
+  "@editEndA11y": {
+    "description": "Sửa câu gốc: Tay nắm cuối câu",
+    "x-screen": "VB-03",
+    "x-kind": "a11y"
+  },
+  "historyTitle": "Lịch sử",
+  "@historyTitle": {
+    "description": "Lịch sử: Tiêu đề màn",
+    "x-screen": "HS-01",
+    "x-kind": "title",
+    "x-maxLength": 16
+  },
+  "historyCount": "{n} bài đã mở",
+  "@historyCount": {
+    "description": "Lịch sử: Dưới tiêu đề",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "12"
+      }
+    },
+    "x-screen": "HS-01",
+    "x-kind": "label",
+    "x-maxLength": 22
+  },
+  "historySearchA11y": "Tìm theo tiêu đề hoặc nguồn",
+  "@historySearchA11y": {
+    "description": "Lịch sử: Nút kính lúp; cũng là chữ mờ trong ô tìm",
+    "x-screen": "HS-01",
+    "x-kind": "a11y"
+  },
+  "historyFilterA11y": "Lọc theo trạng thái",
+  "@historyFilterA11y": {
+    "description": "Lịch sử: Nhóm ba bộ lọc (Prototype ghi \"Lọc\".)",
+    "x-screen": "HS-01",
+    "x-kind": "a11y"
+  },
+  "filterAll": "Tất cả",
+  "@filterAll": {
+    "description": "Lịch sử: Bộ lọc mặc định, không kèm số",
+    "x-screen": "HS-01",
+    "x-kind": "label",
+    "x-maxLength": 14
+  },
+  "filterReading": "Đang đọc",
+  "@filterReading": {
+    "description": "Lịch sử: Bộ lọc",
+    "x-screen": "HS-01",
+    "x-kind": "label",
+    "x-maxLength": 14
+  },
+  "filterDone": "Đã đọc xong",
+  "@filterDone": {
+    "description": "Lịch sử: Bộ lọc; cũng là nhãn trạng thái trên hàng bài",
+    "x-screen": "HS-01",
+    "x-kind": "label",
+    "x-maxLength": 14
+  },
+  "historyRowMeta": "{domain} · {n} từ đã lưu",
+  "@historyRowMeta": {
+    "description": "Lịch sử: Dòng phụ của hàng bài; bỏ phần sau khi chưa lưu từ nào",
+    "placeholders": {
+      "domain": {
+        "type": "String",
+        "example": "worknotes.example"
+      },
+      "n": {
+        "type": "int",
+        "example": "3"
+      }
+    },
+    "x-screen": "HS-01",
+    "x-kind": "label",
+    "x-maxLength": 44
+  },
+  "historyPercent": "{percent}%",
+  "@historyPercent": {
+    "description": "Lịch sử: Tiến độ ở cuối hàng; Lịch sử và Chi tiết bài là hai nơi duy nhất có phần trăm",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "40"
+      }
+    },
+    "x-screen": "HS-01",
+    "x-kind": "format"
+  },
+  "historyPercentEstimate": "khoảng {percent}%",
+  "@historyPercentEstimate": {
+    "description": "Lịch sử: Tiến độ của bài đọc ở trang gốc, là ước lượng",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "55"
+      }
+    },
+    "x-screen": "HS-01",
+    "x-kind": "format"
+  },
+  "historyFooter": "Bài đọc tới cuối sẽ chuyển sang Đã đọc xong.",
+  "@historyFooter": {
+    "description": "Lịch sử: Dòng cuối danh sách",
+    "x-screen": "HS-01",
+    "x-kind": "hint",
+    "x-maxLength": 60
+  },
+  "historyEmptyTitle": "Chưa có bài nào",
+  "@historyEmptyTitle": {
+    "description": "Lịch sử: Lịch sử trống",
+    "x-screen": "HS-01",
+    "x-kind": "title",
+    "x-maxLength": 24
+  },
+  "historyEmptyBody": "Bài bạn mở bằng nút Chia sẻ hoặc dán link sẽ nằm ở đây, kèm vị trí đang đọc.",
+  "@historyEmptyBody": {
+    "description": "Lịch sử: Lịch sử trống",
+    "x-screen": "HS-01",
+    "x-kind": "body",
+    "x-maxLength": 170
+  },
+  "historyEmptyDoneTitle": "Chưa đọc xong bài nào",
+  "@historyEmptyDoneTitle": {
+    "description": "Lịch sử: Bộ lọc Đã đọc xong không có bài",
+    "x-screen": "HS-01",
+    "x-kind": "title",
+    "x-maxLength": 24
+  },
+  "historyEmptyDoneBody": "Bài chuyển sang đây khi bạn đọc tới cuối.",
+  "@historyEmptyDoneBody": {
+    "description": "Lịch sử: Như trên",
+    "x-screen": "HS-01",
+    "x-kind": "body",
+    "x-maxLength": 170
+  },
+  "historyEmptyReadingTitle": "Không có bài đang đọc",
+  "@historyEmptyReadingTitle": {
+    "description": "Lịch sử: Bộ lọc Đang đọc không có bài",
+    "x-screen": "HS-01",
+    "x-kind": "title",
+    "x-maxLength": 24
+  },
+  "historyEmptyReadingBody": "Mọi bài đều đã đọc xong.",
+  "@historyEmptyReadingBody": {
+    "description": "Lịch sử: Như trên",
+    "x-screen": "HS-01",
+    "x-kind": "body",
+    "x-maxLength": 170
+  },
+  "historyMoreA11y": "Tùy chọn Lịch sử",
+  "@historyMoreA11y": {
+    "description": "Lịch sử: Nút ⋯ trên thanh tiêu đề Lịch sử",
+    "x-screen": "HS-01",
+    "x-kind": "a11y"
+  },
+  "historyClearAll": "Xóa toàn bộ lịch sử",
+  "@historyClearAll": {
+    "description": "Lịch sử: Mục menu ⋯, chữ màu xóa",
+    "x-screen": "HS-01",
+    "x-kind": "link",
+    "x-maxLength": 24
+  },
+  "historyClearAllHint": "Từ đã lưu vẫn giữ",
+  "@historyClearAllHint": {
+    "description": "Lịch sử: Dòng phụ của mục trên",
+    "x-screen": "HS-01",
+    "x-kind": "hint",
+    "x-maxLength": 24
+  },
+  "historyClearedSnack": "Đã xóa {n} bài khỏi lịch sử. Từ đã lưu vẫn giữ.",
+  "@historyClearedSnack": {
+    "description": "Lịch sử: Thanh Hoàn tác sau khi xóa toàn bộ lịch sử",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "12"
+      }
+    },
+    "x-screen": "HS-01",
+    "x-kind": "snack",
+    "x-maxLength": 64
+  },
+  "historyRemovedSnack": "Đã xóa bài khỏi lịch sử. Từ đã lưu vẫn giữ.",
+  "@historyRemovedSnack": {
+    "description": "Lịch sử: Thanh Hoàn tác sau khi xóa một bài",
+    "x-screen": "HS-01",
+    "x-kind": "snack",
+    "x-maxLength": 64
+  },
+  "articleOpenedLine": "Đọc gần nhất {when} · mở lần đầu {date}",
+  "@articleOpenedLine": {
+    "description": "Chi tiết bài: Dưới tiêu đề bài",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "example": "hôm nay"
+      },
+      "date": {
+        "type": "String",
+        "example": "10/10"
+      }
+    },
+    "x-screen": "HS-02",
+    "x-kind": "label",
+    "x-maxLength": 50
+  },
+  "articleSavedHeader": "Đã lưu từ bài này · {n}",
+  "@articleSavedHeader": {
+    "description": "Chi tiết bài: Tiêu đề nhóm viên từ (Prototype ghi \"Đã lưu từ bài này (3)\".)",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "3"
+      }
+    },
+    "x-screen": "HS-02",
+    "x-kind": "label",
+    "x-maxLength": 30
+  },
+  "articleSavedNone": "Chưa lưu từ nào từ bài này.",
+  "@articleSavedNone": {
+    "description": "Chi tiết bài: Khi bài chưa có mục đã lưu",
+    "x-screen": "HS-02",
+    "x-kind": "body",
+    "x-maxLength": 40
+  },
+  "articleMarkDone": "Đánh dấu đã xong",
+  "@articleMarkDone": {
+    "description": "Chi tiết bài: Nút nửa màn, bài đang đọc (Bản ngắn của finMarkDone vì nút chỉ rộng nửa màn.)",
+    "x-screen": "HS-02",
+    "x-kind": "button",
+    "x-maxLength": 16
+  },
+  "articleMarkReading": "Chuyển về Đang đọc",
+  "@articleMarkReading": {
+    "description": "Chi tiết bài: Nút nửa màn, bài đã đọc xong",
+    "x-screen": "HS-02",
+    "x-kind": "button",
+    "x-maxLength": 18
+  },
+  "articleReopen": "Mở lại",
+  "@articleReopen": {
+    "description": "Chi tiết bài: Nút chính khi bài đã đọc xong",
+    "x-screen": "HS-02",
+    "x-kind": "button",
+    "x-maxLength": 14
+  },
+  "articleRemove": "Xóa khỏi lịch sử",
+  "@articleRemove": {
+    "description": "Chi tiết bài: Nút chữ màu xóa; có Hoàn tác",
+    "x-screen": "HS-02",
+    "x-kind": "link",
+    "x-maxLength": 20
+  },
+  "articleRemoveNote": "từ đã lưu vẫn giữ",
+  "@articleRemoveNote": {
+    "description": "Chi tiết bài: Phần phụ cùng dòng với nút trên",
+    "x-screen": "HS-02",
+    "x-kind": "label",
+    "x-maxLength": 20
+  },
+  "articleReopenOffline": "Không có mạng. Bài chưa lưu trên máy nên chưa mở được.",
+  "@articleReopenOffline": {
+    "description": "Chi tiết bài: Mở bài có nội dung lưu tạm đã bị xóa khi mất mạng",
+    "x-screen": "HS-02",
+    "x-kind": "error",
+    "x-maxLength": 100
+  },
+  "settingsTitle": "Cài đặt",
+  "@settingsTitle": {
+    "description": "Cài đặt: Tiêu đề màn",
+    "x-screen": "ST-01",
+    "x-kind": "title",
+    "x-maxLength": 16
+  },
+  "settingsGroupRead": "Đọc",
+  "@settingsGroupRead": {
+    "description": "Cài đặt: Tiêu đề nhóm",
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "settingsGroupUi": "Giao diện",
+  "@settingsGroupUi": {
+    "description": "Cài đặt: Tiêu đề nhóm",
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "settingsGroupData": "Dữ liệu",
+  "@settingsGroupData": {
+    "description": "Cài đặt: Tiêu đề nhóm",
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "settingsGroupInfo": "Thông tin",
+  "@settingsGroupInfo": {
+    "description": "Cài đặt: Tiêu đề nhóm",
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "settingsDisplay": "Hiển thị bài đọc",
+  "@settingsDisplay": {
+    "description": "Cài đặt: Hàng, mở RD-03",
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 28
+  },
+  "settingsDisplayValue": "{font} · {size}",
+  "@settingsDisplayValue": {
+    "description": "Cài đặt: Giá trị bên phải hàng trên, nền Theo máy",
+    "placeholders": {
+      "font": {
+        "type": "String",
+        "example": "Literata"
+      },
+      "size": {
+        "type": "int",
+        "example": "18"
+      }
+    },
+    "x-screen": "ST-01",
+    "x-kind": "format"
+  },
+  "settingsDisplayValueBg": "{font} · {size} · nền {bg}",
+  "@settingsDisplayValueBg": {
+    "description": "Cài đặt: Như trên khi chọn nền khác Theo máy; bg là tên nền viết thường",
+    "placeholders": {
+      "font": {
+        "type": "String",
+        "example": "Literata"
+      },
+      "size": {
+        "type": "int",
+        "example": "18"
+      },
+      "bg": {
+        "type": "String",
+        "example": "kem"
+      }
+    },
+    "x-screen": "ST-01",
+    "x-kind": "format"
+  },
+  "settingsModel": "Bộ dịch câu",
+  "@settingsModel": {
+    "description": "Cài đặt: Hàng (Prototype ghi \"Mô hình dịch Anh–Việt\".)",
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 28
+  },
+  "settingsModelReady": "Đã tải · {mb} MB",
+  "@settingsModelReady": {
+    "description": "Cài đặt: Giá trị khi đã có bộ dịch",
+    "placeholders": {
+      "mb": {
+        "type": "int",
+        "example": "31"
+      }
+    },
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 22
+  },
+  "settingsModelMissing": "Chưa tải · tự tải khi có Wi-Fi",
+  "@settingsModelMissing": {
+    "description": "Cài đặt: Giá trị khi chưa có",
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 32
+  },
+  "settingsModelLoading": "Đang tải · {percent}%",
+  "@settingsModelLoading": {
+    "description": "Cài đặt: Giá trị khi đang tải nền",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "40"
+      }
+    },
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 22
+  },
+  "settingsQuickOpen": "Mở bài nhanh",
+  "@settingsQuickOpen": {
+    "description": "Cài đặt: Hàng, mở ST-05",
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 28
+  },
+  "settingsQuickOpenFab": "Nút nổi",
+  "@settingsQuickOpenFab": {
+    "description": "Cài đặt: Giá trị (Prototype ghi \"Nút nổi + trên mọi tab\".)",
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 14
+  },
+  "settingsQuickOpenField": "Ô dán link",
+  "@settingsQuickOpenField": {
+    "description": "Cài đặt: Giá trị (Prototype ghi \"Ô dán link trên Hôm nay\".)",
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 14
+  },
+  "settingsPrivacy": "Quyền riêng tư",
+  "@settingsPrivacy": {
+    "description": "Cài đặt: Hàng, mở ST-02 (Prototype ghi \"Quyền riêng tư và dữ liệu\".)",
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 28,
+    "x-legal": true
+  },
+  "settingsPrivacyOn": "Đang gửi sự kiện",
+  "@settingsPrivacyOn": {
+    "description": "Cài đặt: Giá trị",
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 22,
+    "x-legal": true
+  },
+  "settingsPrivacyOff": "Không gửi sự kiện",
+  "@settingsPrivacyOff": {
+    "description": "Cài đặt: Giá trị",
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 22,
+    "x-legal": true
+  },
+  "settingsExport": "Xuất sổ từ (CSV)",
+  "@settingsExport": {
+    "description": "Cài đặt: Hàng; mở bảng chia sẻ của hệ thống",
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 28
+  },
+  "settingsExportValue": "{n} mục",
+  "@settingsExportValue": {
+    "description": "Cài đặt: Giá trị (Prototype ghi \"24 mục · dùng khi đổi máy\".)",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "24"
+      }
+    },
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 12
+  },
+  "settingsExportEmpty": "Sổ từ chưa có mục nào để xuất.",
+  "@settingsExportEmpty": {
+    "description": "Cài đặt: Bấm Xuất khi sổ từ trống",
+    "x-screen": "ST-01",
+    "x-kind": "toast",
+    "x-maxLength": 56
+  },
+  "settingsExportError": "Chưa xuất được sổ từ. Thử lại sau.",
+  "@settingsExportError": {
+    "description": "Cài đặt: Tạo tệp thất bại",
+    "x-screen": "ST-01",
+    "x-kind": "toast",
+    "x-maxLength": 56
+  },
+  "settingsAbout": "Giới thiệu và nguồn dữ liệu",
+  "@settingsAbout": {
+    "description": "Cài đặt: Hàng, mở ST-03",
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 30
+  },
+  "settingsPolicy": "Chính sách quyền riêng tư",
+  "@settingsPolicy": {
+    "description": "Cài đặt: Hàng, mở ST-04",
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 30,
+    "x-legal": true
+  },
+  "settingsWipe": "Xóa toàn bộ dữ liệu",
+  "@settingsWipe": {
+    "description": "Cài đặt: Hàng màu xóa ở nhóm riêng, mở DL-01",
+    "x-screen": "ST-01",
+    "x-kind": "link",
+    "x-maxLength": 24
+  },
+  "settingsVersion": "Gaplai {version} · bản thử nghiệm",
+  "@settingsVersion": {
+    "description": "Cài đặt: Dòng cuối màn",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "0.1"
+      }
+    },
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 34
+  },
+  "quickOpenTitle": "Mở bài nhanh",
+  "@quickOpenTitle": {
+    "description": "Cài đặt: Tiêu đề tấm trượt",
+    "x-screen": "ST-01",
+    "x-kind": "title",
+    "x-maxLength": 24
+  },
+  "quickOpenIntro": "Chọn cách mở bài bằng link khi không dùng nút Chia sẻ.",
+  "@quickOpenIntro": {
+    "description": "Cài đặt: Câu dẫn",
+    "x-screen": "ST-01",
+    "x-kind": "body",
+    "x-maxLength": 170
+  },
+  "quickOpenFab": "Nút nổi +",
+  "@quickOpenFab": {
+    "description": "Cài đặt: Lựa chọn 1",
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 24
+  },
+  "quickOpenFabDesc": "Mặc định. Hôm nay gọn hơn; mở bài được từ Sổ từ và Lịch sử.",
+  "@quickOpenFabDesc": {
+    "description": "Cài đặt: Mô tả lựa chọn 1",
+    "x-screen": "ST-01",
+    "x-kind": "hint",
+    "x-maxLength": 120
+  },
+  "quickOpenField": "Ô dán link trên Hôm nay",
+  "@quickOpenField": {
+    "description": "Cài đặt: Lựa chọn 2",
+    "x-screen": "ST-01",
+    "x-kind": "label",
+    "x-maxLength": 26
+  },
+  "quickOpenFieldDesc": "Không có nút nổi. Ô dán link luôn nằm trên màn Hôm nay.",
+  "@quickOpenFieldDesc": {
+    "description": "Cài đặt: Mô tả lựa chọn 2",
+    "x-screen": "ST-01",
+    "x-kind": "hint",
+    "x-maxLength": 120
+  },
+  "privacyTitle": "Quyền riêng tư",
+  "@privacyTitle": {
+    "description": "Quyền riêng tư: Tiêu đề màn (Prototype ghi \"Quyền riêng tư và dữ liệu\".)",
+    "x-screen": "ST-02",
+    "x-kind": "title",
+    "x-maxLength": 24,
+    "x-legal": true
+  },
+  "privacyToggle": "Gửi sự kiện sử dụng",
+  "@privacyToggle": {
+    "description": "Quyền riêng tư: Hàng công tắc",
+    "x-screen": "ST-02",
+    "x-kind": "label",
+    "x-maxLength": 28,
+    "x-legal": true
+  },
+  "privacyToggleBody": "Giúp cải thiện ứng dụng. Không kèm nội dung bài, câu, từ hay link.",
+  "@privacyToggleBody": {
+    "description": "Quyền riêng tư: Dòng phụ của công tắc (Prototype ghi \"Ví dụ “đã lưu một từ”. …\"; giữ bản của high-fidelity vì nói mục đích.)",
+    "x-screen": "ST-02",
+    "x-kind": "body",
+    "x-maxLength": 170,
+    "x-legal": true
+  },
+  "privacyConsentOn": "Bạn đồng ý ngày {date} · chính sách bản {policy}",
+  "@privacyConsentOn": {
+    "description": "Quyền riêng tư: Dưới công tắc khi đang đồng ý",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "14/10/2026"
+      },
+      "policy": {
+        "type": "String",
+        "example": "1.0"
+      }
+    },
+    "x-screen": "ST-02",
+    "x-kind": "label",
+    "x-maxLength": 56,
+    "x-legal": true
+  },
+  "privacyConsentOff": "Bạn chưa đồng ý · chính sách bản {policy}",
+  "@privacyConsentOff": {
+    "description": "Quyền riêng tư: Như trên khi đã từ chối từ đầu",
+    "placeholders": {
+      "policy": {
+        "type": "String",
+        "example": "1.0"
+      }
+    },
+    "x-screen": "ST-02",
+    "x-kind": "label",
+    "x-maxLength": 56,
+    "x-legal": true
+  },
+  "privacyConsentWithdrawn": "Bạn rút đồng ý ngày {date}",
+  "@privacyConsentWithdrawn": {
+    "description": "Quyền riêng tư: Như trên khi đã rút lại",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "20/10/2026"
+      }
+    },
+    "x-screen": "ST-02",
+    "x-kind": "label",
+    "x-maxLength": 56,
+    "x-legal": true
+  },
+  "privacyWhereHeader": "Dữ liệu của bạn ở đâu",
+  "@privacyWhereHeader": {
+    "description": "Quyền riêng tư: Tiêu đề nhóm (Prototype ghi \"Dữ liệu của bạn nằm ở đâu\".)",
+    "x-screen": "ST-02",
+    "x-kind": "label",
+    "x-maxLength": 28,
+    "x-legal": true
+  },
+  "privacyOnDevice": "Trên máy này",
+  "@privacyOnDevice": {
+    "description": "Quyền riêng tư: Hàng 1, câu đậm",
+    "x-screen": "ST-02",
+    "x-kind": "label",
+    "x-maxLength": 24,
+    "x-legal": true
+  },
+  "privacyOnDeviceBody": "Sổ từ, lịch Gặp lại, lịch sử đọc, lịch sử tra từ, bài lưu tạm",
+  "@privacyOnDeviceBody": {
+    "description": "Quyền riêng tư: Hàng 1, câu thường (Thêm \"lịch sử tra từ\" vì ứng dụng có ghi (YC-2.12) mà hai bản thiết kế đều thiếu; \"lịch ôn\" đổi theo #67.)",
+    "x-screen": "ST-02",
+    "x-kind": "body",
+    "x-maxLength": 170,
+    "x-legal": true
+  },
+  "privacySent": "Gửi đi khi bạn đồng ý",
+  "@privacySent": {
+    "description": "Quyền riêng tư: Hàng 2, câu đậm",
+    "x-screen": "ST-02",
+    "x-kind": "label",
+    "x-maxLength": 28,
+    "x-legal": true
+  },
+  "privacySentBody": "Sự kiện sử dụng, ví dụ “đã xong một lượt Gặp lại”",
+  "@privacySentBody": {
+    "description": "Quyền riêng tư: Hàng 2, câu thường",
+    "x-screen": "ST-02",
+    "x-kind": "body",
+    "x-maxLength": 170,
+    "x-legal": true
+  },
+  "privacyNever": "Không bao giờ gửi",
+  "@privacyNever": {
+    "description": "Quyền riêng tư: Hàng 3, câu đậm",
+    "x-screen": "ST-02",
+    "x-kind": "label",
+    "x-maxLength": 24,
+    "x-legal": true
+  },
+  "privacyNeverBody": "Nội dung bài, câu, từ đã lưu, link",
+  "@privacyNeverBody": {
+    "description": "Quyền riêng tư: Hàng 3, câu thường",
+    "x-screen": "ST-02",
+    "x-kind": "body",
+    "x-maxLength": 170,
+    "x-legal": true
+  },
+  "privacyLossTitle": "Đổi máy hoặc cài lại sẽ mất dữ liệu.",
+  "@privacyLossTitle": {
+    "description": "Quyền riêng tư: Khối cảnh báo, câu đậm",
+    "x-screen": "ST-02",
+    "x-kind": "label",
+    "x-maxLength": 40,
+    "x-legal": true
+  },
+  "privacyLossBody": "Bản này chưa có đồng bộ. Xuất sổ từ để giữ một bản.",
+  "@privacyLossBody": {
+    "description": "Quyền riêng tư: Khối cảnh báo, câu thường; nút Xuất sổ từ ngay dưới (Prototype ghi \"Hãy xuất sổ từ\".)",
+    "x-screen": "ST-02",
+    "x-kind": "body",
+    "x-maxLength": 170,
+    "x-legal": true
+  },
+  "privacyOnToast": "Đã bật gửi sự kiện sử dụng.",
+  "@privacyOnToast": {
+    "description": "Quyền riêng tư: Sau khi bật công tắc",
+    "x-screen": "ST-02",
+    "x-kind": "toast",
+    "x-maxLength": 56,
+    "x-legal": true
+  },
+  "privacyOffToast": "Đã dừng gửi. Sự kiện chưa gửi đã được xóa.",
+  "@privacyOffToast": {
+    "description": "Quyền riêng tư: Sau khi tắt công tắc (Prototype ghi \"Đã dừng gửi; sự kiện chưa gửi đã bị xóa\".)",
+    "x-screen": "ST-02",
+    "x-kind": "toast",
+    "x-maxLength": 56,
+    "x-legal": true
+  },
+  "aboutTitle": "Giới thiệu",
+  "@aboutTitle": {
+    "description": "Giới thiệu và nguồn dữ liệu: Tiêu đề màn (Prototype ghi \"Giới thiệu và nguồn dữ liệu\" ở thanh trên.)",
+    "x-screen": "ST-03",
+    "x-kind": "title",
+    "x-maxLength": 24
+  },
+  "aboutVersion": "Phiên bản {version} · bản thử nghiệm",
+  "@aboutVersion": {
+    "description": "Giới thiệu và nguồn dữ liệu: Dưới tên ứng dụng",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "0.1"
+      }
+    },
+    "x-screen": "ST-03",
+    "x-kind": "label",
+    "x-maxLength": 34
+  },
+  "aboutTagline": "Đọc bài bạn thích, nhớ từ bạn gặp. Mọi dữ liệu học tập nằm trên máy của bạn.",
+  "@aboutTagline": {
+    "description": "Giới thiệu và nguồn dữ liệu: Câu giới thiệu",
+    "x-screen": "ST-03",
+    "x-kind": "body",
+    "x-maxLength": 170
+  },
+  "aboutSourcesHeader": "Nguồn dữ liệu và giấy phép",
+  "@aboutSourcesHeader": {
+    "description": "Giới thiệu và nguồn dữ liệu: Tiêu đề nhóm",
+    "x-screen": "ST-03",
+    "x-kind": "label",
+    "x-maxLength": 30,
+    "x-legal": true
+  },
+  "aboutDict": "Từ điển Anh–Việt",
+  "@aboutDict": {
+    "description": "Giới thiệu và nguồn dữ liệu: Hàng 1",
+    "x-screen": "ST-03",
+    "x-kind": "label",
+    "x-maxLength": 24,
+    "x-legal": true
+  },
+  "aboutDictValue": "{sources}",
+  "@aboutDictValue": {
+    "description": "Giới thiệu và nguồn dữ liệu: Hàng 1, giá trị; điền khi chốt nguồn (D1) (Chờ D1. High-fidelity ghi tạm \"Wiktionary và các nguồn mở\" kèm nhãn CC BY-SA 4.0.)",
+    "placeholders": {
+      "sources": {
+        "type": "String",
+        "example": "Wiktionary và các nguồn mở"
+      }
+    },
+    "x-screen": "ST-03",
+    "x-kind": "label",
+    "x-maxLength": 28,
+    "x-legal": true
+  },
+  "aboutAudio": "Phát âm",
+  "@aboutAudio": {
+    "description": "Giới thiệu và nguồn dữ liệu: Hàng 2",
+    "x-screen": "ST-03",
+    "x-kind": "label",
+    "x-maxLength": 24,
+    "x-legal": true
+  },
+  "aboutAudioValue": "Giọng tổng hợp Anh–Mỹ",
+  "@aboutAudioValue": {
+    "description": "Giới thiệu và nguồn dữ liệu: Hàng 2, giá trị",
+    "x-screen": "ST-03",
+    "x-kind": "label",
+    "x-maxLength": 32,
+    "x-legal": true
+  },
+  "aboutTranslate": "Dịch câu",
+  "@aboutTranslate": {
+    "description": "Giới thiệu và nguồn dữ liệu: Hàng 3",
+    "x-screen": "ST-03",
+    "x-kind": "label",
+    "x-maxLength": 24,
+    "x-legal": true
+  },
+  "aboutTranslateValue": "ML Kit của Google, chạy trên máy",
+  "@aboutTranslateValue": {
+    "description": "Giới thiệu và nguồn dữ liệu: Hàng 3, giá trị",
+    "x-screen": "ST-03",
+    "x-kind": "label",
+    "x-maxLength": 36,
+    "x-legal": true
+  },
+  "aboutCoreList": "Danh sách từ cốt lõi",
+  "@aboutCoreList": {
+    "description": "Giới thiệu và nguồn dữ liệu: Hàng 4",
+    "x-screen": "ST-03",
+    "x-kind": "label",
+    "x-maxLength": 24,
+    "x-legal": true
+  },
+  "aboutCoreListValue": "New General Service List",
+  "@aboutCoreListValue": {
+    "description": "Giới thiệu và nguồn dữ liệu: Hàng 4, giá trị; nhãn giấy phép CC BY-SA 4.0",
+    "x-screen": "ST-03",
+    "x-kind": "label",
+    "x-maxLength": 36,
+    "x-legal": true
+  },
+  "aboutSample": "Bài mẫu",
+  "@aboutSample": {
+    "description": "Giới thiệu và nguồn dữ liệu: Hàng 5",
+    "x-screen": "ST-03",
+    "x-kind": "label",
+    "x-maxLength": 24,
+    "x-legal": true
+  },
+  "aboutSampleValue": "VOA Learning English · Phạm vi công cộng",
+  "@aboutSampleValue": {
+    "description": "Giới thiệu và nguồn dữ liệu: Hàng 5, giá trị (Prototype ghi \"nội dung minh họa\".)",
+    "x-screen": "ST-03",
+    "x-kind": "label",
+    "x-maxLength": 44,
+    "x-legal": true
+  },
+  "aboutFonts": "Phông chữ",
+  "@aboutFonts": {
+    "description": "Giới thiệu và nguồn dữ liệu: Hàng 6",
+    "x-screen": "ST-03",
+    "x-kind": "label",
+    "x-maxLength": 24,
+    "x-legal": true
+  },
+  "aboutFontsValue": "Be Vietnam Pro, Literata, Noto Sans, JetBrains Mono",
+  "@aboutFontsValue": {
+    "description": "Giới thiệu và nguồn dữ liệu: Hàng 6, giá trị; nhãn giấy phép OFL (High-fidelity thiếu JetBrains Mono (phông khối mã, #59).)",
+    "x-screen": "ST-03",
+    "x-kind": "label",
+    "x-maxLength": 56,
+    "x-legal": true
+  },
+  "policyTitle": "Chính sách quyền riêng tư",
+  "@policyTitle": {
+    "description": "Chính sách quyền riêng tư: Tiêu đề màn",
+    "x-screen": "ST-04",
+    "x-kind": "title",
+    "x-maxLength": 30,
+    "x-legal": true
+  },
+  "policyDraftNote": "Bản {policy} · bản nháp chờ luật sư xem",
+  "@policyDraftNote": {
+    "description": "Chính sách quyền riêng tư: Chỉ ở thiết kế và bản thử nội bộ; thay bằng policyVersion trước khi phát hành cho nhóm thử",
+    "placeholders": {
+      "policy": {
+        "type": "String",
+        "example": "1.0"
+      }
+    },
+    "x-screen": "ST-04",
+    "x-kind": "label",
+    "x-maxLength": 44,
+    "x-legal": true
+  },
+  "policyVersion": "Bản {policy} · có hiệu lực từ {date}",
+  "@policyVersion": {
+    "description": "Chính sách quyền riêng tư: Dưới tiêu đề (Dòng của bản phát hành. Ngày có hiệu lực điền khi luật sư duyệt (D3).)",
+    "placeholders": {
+      "policy": {
+        "type": "String",
+        "example": "1.0"
+      },
+      "date": {
+        "type": "String",
+        "example": "…"
+      }
+    },
+    "x-screen": "ST-04",
+    "x-kind": "label",
+    "x-maxLength": 44,
+    "x-legal": true
+  },
+  "policySummaryHeader": "Tóm tắt",
+  "@policySummaryHeader": {
+    "description": "Chính sách quyền riêng tư: Tiêu đề khối tóm tắt",
+    "x-screen": "ST-04",
+    "x-kind": "label",
+    "x-maxLength": 28,
+    "x-legal": true
+  },
+  "policySummary1": "Sổ từ, lịch Gặp lại và bài đã đọc chỉ nằm trên máy của bạn.",
+  "@policySummary1": {
+    "description": "Chính sách quyền riêng tư: Tóm tắt, ý 1 (\"lịch ôn\" đổi theo #67.)",
+    "x-screen": "ST-04",
+    "x-kind": "legal",
+    "x-legal": true
+  },
+  "policySummary2": "Chúng tôi chỉ nhận sự kiện sử dụng khi bạn đồng ý, không kèm nội dung.",
+  "@policySummary2": {
+    "description": "Chính sách quyền riêng tư: Tóm tắt, ý 2",
+    "x-screen": "ST-04",
+    "x-kind": "legal",
+    "x-legal": true
+  },
+  "policySummary3": "Bạn rút đồng ý hoặc xóa toàn bộ dữ liệu được bất cứ lúc nào.",
+  "@policySummary3": {
+    "description": "Chính sách quyền riêng tư: Tóm tắt, ý 3",
+    "x-screen": "ST-04",
+    "x-kind": "legal",
+    "x-legal": true
+  },
+  "policyS1Title": "1. Dữ liệu được thu thập",
+  "@policyS1Title": {
+    "description": "Chính sách quyền riêng tư: Tiêu đề mục",
+    "x-screen": "ST-04",
+    "x-kind": "label",
+    "x-maxLength": 28,
+    "x-legal": true
+  },
+  "policyS1Body": "Khi bạn đồng ý, ứng dụng gửi các sự kiện như mở bài, lưu một mục, xong một lượt Gặp lại, kèm mã cài đặt ngẫu nhiên, nền tảng và phiên bản ứng dụng.",
+  "@policyS1Body": {
+    "description": "Chính sách quyền riêng tư: Nội dung mục 1",
+    "x-screen": "ST-04",
+    "x-kind": "legal",
+    "x-legal": true
+  },
+  "policyS2Title": "2. Dữ liệu không bao giờ rời máy",
+  "@policyS2Title": {
+    "description": "Chính sách quyền riêng tư: Tiêu đề mục",
+    "x-screen": "ST-04",
+    "x-kind": "label",
+    "x-maxLength": 40,
+    "x-legal": true
+  },
+  "policyS2Body": "Nội dung bài, câu, từ bạn lưu và link không được gửi đi dưới bất kỳ hình thức nào, kể cả trong báo cáo lỗi.",
+  "@policyS2Body": {
+    "description": "Chính sách quyền riêng tư: Nội dung mục 2",
+    "x-screen": "ST-04",
+    "x-kind": "legal",
+    "x-legal": true
+  },
+  "policyS3Title": "3. Quyền của bạn",
+  "@policyS3Title": {
+    "description": "Chính sách quyền riêng tư: Tiêu đề mục",
+    "x-screen": "ST-04",
+    "x-kind": "label",
+    "x-maxLength": 28,
+    "x-legal": true
+  },
+  "policyS3Body": "Bạn có thể rút lại sự đồng ý trong Cài đặt; ứng dụng dừng gửi ngay và xóa các sự kiện chưa gửi.",
+  "@policyS3Body": {
+    "description": "Chính sách quyền riêng tư: Nội dung mục 3",
+    "x-screen": "ST-04",
+    "x-kind": "legal",
+    "x-legal": true
+  },
+  "wipeTitle": "Xóa toàn bộ dữ liệu?",
+  "@wipeTitle": {
+    "description": "Xóa toàn bộ dữ liệu: Tiêu đề bước 1",
+    "x-screen": "DL-01",
+    "x-kind": "title",
+    "x-maxLength": 28
+  },
+  "wipeIntro": "Những thứ sau sẽ bị xóa khỏi máy này:",
+  "@wipeIntro": {
+    "description": "Xóa toàn bộ dữ liệu: Câu dẫn danh sách",
+    "x-screen": "DL-01",
+    "x-kind": "body",
+    "x-maxLength": 170
+  },
+  "wipeItemVocab": "{n} mục trong sổ từ và lịch Gặp lại",
+  "@wipeItemVocab": {
+    "description": "Xóa toàn bộ dữ liệu: Danh sách, ý 1 (\"lịch ôn\" đổi theo #67.)",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "24"
+      }
+    },
+    "x-screen": "DL-01",
+    "x-kind": "label",
+    "x-maxLength": 44
+  },
+  "wipeItemHistory": "{n} bài trong lịch sử, bài lưu tạm",
+  "@wipeItemHistory": {
+    "description": "Xóa toàn bộ dữ liệu: Danh sách, ý 2",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "12"
+      }
+    },
+    "x-screen": "DL-01",
+    "x-kind": "label",
+    "x-maxLength": 44
+  },
+  "wipeItemLookups": "Lịch sử tra từ",
+  "@wipeItemLookups": {
+    "description": "Xóa toàn bộ dữ liệu: Danh sách, ý 3",
+    "x-screen": "DL-01",
+    "x-kind": "label",
+    "x-maxLength": 44
+  },
+  "wipeKeepsConsent": "Lựa chọn về gửi sự kiện vẫn giữ nguyên.",
+  "@wipeKeepsConsent": {
+    "description": "Xóa toàn bộ dữ liệu: Dòng phụ dưới danh sách",
+    "x-screen": "DL-01",
+    "x-kind": "body",
+    "x-maxLength": 170,
+    "x-legal": true
+  },
+  "wipeNoUndo": "Không hoàn tác được.",
+  "@wipeNoUndo": {
+    "description": "Xóa toàn bộ dữ liệu: Câu đậm màu xóa",
+    "x-screen": "DL-01",
+    "x-kind": "label",
+    "x-maxLength": 24
+  },
+  "wipeExportHint": "Nên xuất sổ từ trước.",
+  "@wipeExportHint": {
+    "description": "Xóa toàn bộ dữ liệu: Câu thường sau câu trên",
+    "x-screen": "DL-01",
+    "x-kind": "body",
+    "x-maxLength": 170
+  },
+  "wipeExportFirst": "Xuất sổ từ trước",
+  "@wipeExportFirst": {
+    "description": "Xóa toàn bộ dữ liệu: Nút viền",
+    "x-screen": "DL-01",
+    "x-kind": "button",
+    "x-maxLength": 22
+  },
+  "wipeContinue": "Tiếp tục",
+  "@wipeContinue": {
+    "description": "Xóa toàn bộ dữ liệu: Nút đặc màu xóa, sang bước 2",
+    "x-screen": "DL-01",
+    "x-kind": "button",
+    "x-maxLength": 22
+  },
+  "wipeStep": "Bước {step} trên 2",
+  "@wipeStep": {
+    "description": "Xóa toàn bộ dữ liệu: Dòng nhỏ cuối hộp thoại",
+    "placeholders": {
+      "step": {
+        "type": "int",
+        "example": "1"
+      }
+    },
+    "x-screen": "DL-01",
+    "x-kind": "label",
+    "x-maxLength": 14
+  },
+  "wipeConfirmTitle": "Xác nhận lần cuối",
+  "@wipeConfirmTitle": {
+    "description": "Xóa toàn bộ dữ liệu: Tiêu đề bước 2",
+    "x-screen": "DL-01",
+    "x-kind": "title",
+    "x-maxLength": 24
+  },
+  "wipeConfirmBody": "Bạn chắc chắn muốn xóa toàn bộ dữ liệu học tập trên máy này?",
+  "@wipeConfirmBody": {
+    "description": "Xóa toàn bộ dữ liệu: Câu hỏi bước 2",
+    "x-screen": "DL-01",
+    "x-kind": "body",
+    "x-maxLength": 170
+  },
+  "wipeConfirm": "Xóa toàn bộ",
+  "@wipeConfirm": {
+    "description": "Xóa toàn bộ dữ liệu: Nút đặc màu xóa bước 2",
+    "x-screen": "DL-01",
+    "x-kind": "button",
+    "x-maxLength": 22
+  },
+  "wipeDoneToast": "Đã xóa toàn bộ dữ liệu. Bài mẫu đã quay lại.",
+  "@wipeDoneToast": {
+    "description": "Xóa toàn bộ dữ liệu: Ở Hôm nay sau khi xóa",
+    "x-screen": "DL-01",
+    "x-kind": "toast",
+    "x-maxLength": 56
+  },
+  "csvFileName": "{appLower}-so-tu-{date}.csv",
+  "@csvFileName": {
+    "description": "Tệp xuất sổ từ: Tên tệp xuất; không dấu để mọi máy mở được",
+    "placeholders": {
+      "appLower": {
+        "type": "String",
+        "example": "gaplai"
+      },
+      "date": {
+        "type": "String",
+        "example": "2026-10-14"
+      }
+    },
+    "x-screen": "CSV",
+    "x-kind": "file"
+  },
+  "csvColLemma": "Từ gốc hoặc cụm từ",
+  "@csvColLemma": {
+    "description": "Tệp xuất sổ từ: Cột 1",
+    "x-screen": "CSV",
+    "x-kind": "file"
+  },
+  "csvColForm": "Từ trong bài",
+  "@csvColForm": {
+    "description": "Tệp xuất sổ từ: Cột 2",
+    "x-screen": "CSV",
+    "x-kind": "file"
+  },
+  "csvColSense": "Nghĩa đã chọn",
+  "@csvColSense": {
+    "description": "Tệp xuất sổ từ: Cột 3",
+    "x-screen": "CSV",
+    "x-kind": "file"
+  },
+  "csvColSentence": "Câu gốc",
+  "@csvColSentence": {
+    "description": "Tệp xuất sổ từ: Cột 4",
+    "x-screen": "CSV",
+    "x-kind": "file"
+  },
+  "csvColTitle": "Tiêu đề bài",
+  "@csvColTitle": {
+    "description": "Tệp xuất sổ từ: Cột 5; trống khi lưu từ ứng dụng khác",
+    "x-screen": "CSV",
+    "x-kind": "file"
+  },
+  "csvColLink": "Link bài",
+  "@csvColLink": {
+    "description": "Tệp xuất sổ từ: Cột 6; trống khi lưu từ ứng dụng khác",
+    "x-screen": "CSV",
+    "x-kind": "file"
+  },
+  "csvColDate": "Ngày lưu",
+  "@csvColDate": {
+    "description": "Tệp xuất sổ từ: Cột 7, dạng YYYY-MM-DD",
+    "x-screen": "CSV",
+    "x-kind": "file"
+  },
+  "fmtDateLong": "EEEE, d 'tháng' M",
+  "@fmtDateLong": {
+    "description": "Mẫu định dạng: Ngày ở Hôm nay; mẫu của gói intl, locale vi (Ra \"Thứ Tư, 14 tháng 10\".)",
+    "x-screen": "FMT",
+    "x-kind": "format"
+  },
+  "fmtDateShort": "dd/MM",
+  "@fmtDateShort": {
+    "description": "Mẫu định dạng: Ngày trong năm nay (mở lần đầu) (Khác năm thì dùng dd/MM/yyyy.)",
+    "x-screen": "FMT",
+    "x-kind": "format"
+  },
+  "relToday": "hôm nay",
+  "@relToday": {
+    "description": "Mẫu định dạng: Thời điểm tương đối, cùng ngày",
+    "x-screen": "FMT",
+    "x-kind": "format"
+  },
+  "relYesterday": "hôm qua",
+  "@relYesterday": {
+    "description": "Mẫu định dạng: Thời điểm tương đối, hôm trước",
+    "x-screen": "FMT",
+    "x-kind": "format"
+  },
+  "relDaysAgo": "{n} ngày trước",
+  "@relDaysAgo": {
+    "description": "Mẫu định dạng: Từ 2 đến 30 ngày",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "6"
+      }
+    },
+    "x-screen": "FMT",
+    "x-kind": "format"
+  },
+  "relMonthsAgo": "{n} tháng trước",
+  "@relMonthsAgo": {
+    "description": "Mẫu định dạng: Từ 31 ngày; n = số ngày chia 30, làm tròn xuống (Prototype ghi số ngày cho mọi khoảng; \"62 ngày trước\" khó đọc.)",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "2"
+      }
+    },
+    "x-screen": "FMT",
+    "x-kind": "format"
+  },
+  "metaSep": " · ",
+  "@metaSep": {
+    "description": "Mẫu định dạng: Dấu ngăn giữa các phần thông tin trên một dòng",
+    "x-screen": "FMT",
+    "x-kind": "format"
+  },
+  "formPast": "{form}: quá khứ của {lemma}",
+  "@formPast": {
+    "description": "Mẫu định dạng: Dòng dạng từ ở bảng tra và mặt sau thẻ",
+    "placeholders": {
+      "form": {
+        "type": "String",
+        "example": "negotiated"
+      },
+      "lemma": {
+        "type": "String",
+        "example": "negotiate"
+      }
+    },
+    "x-screen": "FMT",
+    "x-kind": "format"
+  },
+  "formPastParticiple": "{form}: quá khứ phân từ của {lemma}",
+  "@formPastParticiple": {
+    "description": "Mẫu định dạng: Như trên",
+    "placeholders": {
+      "form": {
+        "type": "String",
+        "example": "replaced"
+      },
+      "lemma": {
+        "type": "String",
+        "example": "replace"
+      }
+    },
+    "x-screen": "FMT",
+    "x-kind": "format"
+  },
+  "formPlural": "{form}: số nhiều của {lemma}",
+  "@formPlural": {
+    "description": "Mẫu định dạng: Như trên",
+    "placeholders": {
+      "form": {
+        "type": "String",
+        "example": "children"
+      },
+      "lemma": {
+        "type": "String",
+        "example": "child"
+      }
+    },
+    "x-screen": "FMT",
+    "x-kind": "format"
+  },
+  "formIng": "{form}: dạng -ing của {lemma}",
+  "@formIng": {
+    "description": "Mẫu định dạng: Như trên",
+    "placeholders": {
+      "form": {
+        "type": "String",
+        "example": "nesting"
+      },
+      "lemma": {
+        "type": "String",
+        "example": "nest"
+      }
+    },
+    "x-screen": "FMT",
+    "x-kind": "format"
+  },
+  "formThirdPerson": "{form}: ngôi thứ ba số ít của {lemma}",
+  "@formThirdPerson": {
+    "description": "Mẫu định dạng: Như trên",
+    "placeholders": {
+      "form": {
+        "type": "String",
+        "example": "throws"
+      },
+      "lemma": {
+        "type": "String",
+        "example": "throw"
+      }
+    },
+    "x-screen": "FMT",
+    "x-kind": "format"
+  },
+  "formComparative": "{form}: so sánh hơn của {lemma}",
+  "@formComparative": {
+    "description": "Mẫu định dạng: Như trên",
+    "placeholders": {
+      "form": {
+        "type": "String",
+        "example": "better"
+      },
+      "lemma": {
+        "type": "String",
+        "example": "good"
+      }
+    },
+    "x-screen": "FMT",
+    "x-kind": "format"
+  },
+  "formSuperlative": "{form}: so sánh nhất của {lemma}",
+  "@formSuperlative": {
+    "description": "Mẫu định dạng: Như trên",
+    "placeholders": {
+      "form": {
+        "type": "String",
+        "example": "best"
+      },
+      "lemma": {
+        "type": "String",
+        "example": "good"
+      }
+    },
+    "x-screen": "FMT",
+    "x-kind": "format"
+  },
+  "posNoun": "Danh từ",
+  "@posNoun": {
+    "description": "Mẫu định dạng: Nhãn nhóm nghĩa trong bảng tra (viết hoa bằng CSS); viết thường khi đứng sau IPA",
+    "x-screen": "FMT",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "posVerb": "Động từ",
+  "@posVerb": {
+    "description": "Mẫu định dạng: Nhãn nhóm nghĩa trong bảng tra (viết hoa bằng CSS); viết thường khi đứng sau IPA",
+    "x-screen": "FMT",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "posAdj": "Tính từ",
+  "@posAdj": {
+    "description": "Mẫu định dạng: Nhãn nhóm nghĩa trong bảng tra (viết hoa bằng CSS); viết thường khi đứng sau IPA",
+    "x-screen": "FMT",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "posAdv": "Trạng từ",
+  "@posAdv": {
+    "description": "Mẫu định dạng: Nhãn nhóm nghĩa trong bảng tra (viết hoa bằng CSS); viết thường khi đứng sau IPA",
+    "x-screen": "FMT",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "posPhrasalVerb": "Cụm động từ",
+  "@posPhrasalVerb": {
+    "description": "Mẫu định dạng: Nhãn nhóm nghĩa trong bảng tra (viết hoa bằng CSS); viết thường khi đứng sau IPA",
+    "x-screen": "FMT",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "posIdiom": "Thành ngữ",
+  "@posIdiom": {
+    "description": "Mẫu định dạng: Nhãn nhóm nghĩa trong bảng tra (viết hoa bằng CSS); viết thường khi đứng sau IPA",
+    "x-screen": "FMT",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "posPrep": "Giới từ",
+  "@posPrep": {
+    "description": "Mẫu định dạng: Nhãn nhóm nghĩa trong bảng tra (viết hoa bằng CSS); viết thường khi đứng sau IPA",
+    "x-screen": "FMT",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "posConj": "Liên từ",
+  "@posConj": {
+    "description": "Mẫu định dạng: Nhãn nhóm nghĩa trong bảng tra (viết hoa bằng CSS); viết thường khi đứng sau IPA",
+    "x-screen": "FMT",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "posPron": "Đại từ",
+  "@posPron": {
+    "description": "Mẫu định dạng: Nhãn nhóm nghĩa trong bảng tra (viết hoa bằng CSS); viết thường khi đứng sau IPA",
+    "x-screen": "FMT",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "posInterj": "Thán từ",
+  "@posInterj": {
+    "description": "Mẫu định dạng: Nhãn nhóm nghĩa trong bảng tra (viết hoa bằng CSS); viết thường khi đứng sau IPA",
+    "x-screen": "FMT",
+    "x-kind": "label",
+    "x-maxLength": 16
+  },
+  "posDet": "Từ hạn định",
+  "@posDet": {
+    "description": "Mẫu định dạng: Nhãn nhóm nghĩa trong bảng tra (viết hoa bằng CSS); viết thường khi đứng sau IPA",
+    "x-screen": "FMT",
+    "x-kind": "label",
+    "x-maxLength": 16
+  }
+}

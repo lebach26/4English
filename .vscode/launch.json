@@ -1,0 +1,81 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug Develop",
+            "request": "launch",
+            "type": "dart",
+            "program": "app/lib/main.dart",
+            "toolArgs": [
+                "--flavor",
+                "develop",
+                "--dart-define",
+                "FLAVOR=develop"
+            ]
+        },
+        {
+            "name": "Debug Production",
+            "request": "launch",
+            "type": "dart",
+            "program": "app/lib/main.dart",
+            "toolArgs": [
+                "--flavor",
+                "production",
+                "--dart-define",
+                "FLAVOR=production"
+            ]
+        },
+        {
+            "name": "Profile Develop",
+            "request": "launch",
+            "type": "dart",
+            "program": "app/lib/main.dart",
+            "flutterMode": "profile",
+            "toolArgs": [
+                "--flavor",
+                "develop",
+                "--dart-define",
+                "FLAVOR=develop"
+            ]
+        },
+        {
+            "name": "Profile Production",
+            "request": "launch",
+            "type": "dart",
+            "program": "app/lib/main.dart",
+            "flutterMode": "profile",
+            "toolArgs": [
+                "--flavor",
+                "production",
+                "--dart-define",
+                "FLAVOR=production"
+            ]
+        },
+        {
+            "name": "Release Develop",
+            "request": "launch",
+            "type": "dart",
+            "program": "app/lib/main.dart",
+            "toolArgs": [
+                "--flavor",
+                "develop",
+                "--release",
+                "--dart-define",
+                "FLAVOR=develop"
+            ]
+        },
+        {
+            "name": "Release Production",
+            "request": "launch",
+            "type": "dart",
+            "program": "app/lib/main.dart",
+            "toolArgs": [
+                "--flavor",
+                "production",
+                "--release",
+                "--dart-define",
+                "FLAVOR=production"
+            ]
+        }
+    ]
+}

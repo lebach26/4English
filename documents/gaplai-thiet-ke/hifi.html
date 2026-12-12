@@ -1,0 +1,1240 @@
+<title>Gaplai hi-fi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Sans:wght@400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Bố cục: trang tài liệu cùng hệ Blueprint; màn được nhóm theo luồng, mỗi màn là canvas 390 × 844 co giãn theo khung. Token --a-* là token ứng dụng, sinh từ tokens/build_tokens.py */
+:root{
+  --bg:#FFFFFF; --surface:#F7F6F3; --ink:#222222; --ink-2:#6B6B6B; --rule:#E6E3DD;
+  --accent:#BD4235; --on-accent:#FFFFFF; --accent-soft:#FCECE9; --mark:#2C6BD8;
+  --tag-xn:#E4F1EE; --tag-nd:#EEEDEA; --tag-dx:#FFF1C2; --tag-th:#E3EEFF;
+  --font-ui:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-read:"Literata",Georgia,"Times New Roman",serif;
+  --font-ipa:"Noto Sans","Segoe UI",Arial,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#1C1C1E; --surface:#2A2A2C; --ink:#E8E6E3; --ink-2:#A3A19D; --rule:#3A3A3C; --accent:#F08A7E; --on-accent:#1C1C1E; --accent-soft:#3D2522; --mark:#5B93F0; --tag-xn:#1F3B37; --tag-nd:#333336; --tag-dx:#4A3A12; --tag-th:#1E3357; color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#1C1C1E; --surface:#2A2A2C; --ink:#E8E6E3; --ink-2:#A3A19D; --rule:#3A3A3C; --accent:#F08A7E; --on-accent:#1C1C1E; --accent-soft:#3D2522; --mark:#5B93F0; --tag-xn:#1F3B37; --tag-nd:#333336; --tag-dx:#4A3A12; --tag-th:#1E3357; color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:1.6}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1320px;margin:0 auto;padding-block:0 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.hero{padding:36px 0 8px;max-width:840px}
+.hero h1{font-size:clamp(28px,4vw,38px);line-height:1.18;font-weight:700;letter-spacing:-0.01em;margin:0 0 12px;text-wrap:balance}
+.hero .lede{font-size:17.5px;color:var(--ink-2);margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-2)}
+.meta strong{color:var(--ink);font-weight:600}
+h2{font-size:25px;line-height:1.25;font-weight:600;margin:64px 0 10px;text-wrap:balance}
+h3{font-size:17.5px;font-weight:600;margin:0 0 4px;line-height:1.35}
+p{margin:0 0 14px}
+.prose{max-width:780px}
+.muted{color:var(--ink-2)}
+.tag{display:inline-block;font-size:12.5px;line-height:1.5;font-weight:500;padding:1px 8px;border-radius:6px;white-space:nowrap;vertical-align:1px;color:var(--ink)}
+.tag.xn{background:var(--tag-xn)}.tag.nd{background:var(--tag-nd)}.tag.dx{background:var(--tag-dx)}.tag.th{background:var(--tag-th)}
+.tbl{overflow-x:auto;margin:6px 0 22px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--rule)}
+thead th{font-size:13px;font-weight:600;color:var(--ink-2);border-bottom:1.5px solid var(--ink-2)}
+td:first-child{font-weight:500}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{background:var(--surface);border-radius:12px;padding:16px 18px;margin:8px 0 22px;font-size:15px;max-width:800px}
+.note p:last-child,.note ul:last-child{margin-bottom:0}
+.controls{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);margin:28px 0 0;font-size:14px}
+.controls span{color:var(--ink-2)}
+.controls button,.controls a{font:inherit;font-size:14px;font-weight:500;min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.controls button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.controls .jump{display:flex;flex-wrap:wrap;gap:6px}
+.controls .jump a{min-height:32px;padding:4px 12px;font-size:13px}
+
+.grp-h{margin:56px 0 4px}
+.grp-h h2{margin:0 0 6px}
+.screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:44px 36px;margin-top:22px;justify-items:center}
+.scr{width:100%;max-width:390px;min-width:0}
+.scr .cap{margin-top:14px}
+.scr .cap .id{font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.scr .cap .st{display:inline-block;font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px;margin-left:6px;background:var(--accent-soft);color:var(--accent);vertical-align:1px}
+.legend{list-style:none;padding:0;margin:10px 0 0;font-size:14px;counter-reset:n}
+.legend li{display:flex;gap:10px;margin-bottom:8px;line-height:1.45}
+.legend li::before{counter-increment:n;content:counter(n);flex:none;width:22px;height:22px;border-radius:50%;background:var(--mark);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;margin-top:1px}
+.hide-cm .legend li::before{background:var(--ink-2)}
+.phone{position:relative;width:100%;aspect-ratio:390/844;border-radius:11.8%/5.45%;overflow:hidden;box-shadow:0 0 0 1px var(--rule),0 18px 40px rgba(0,0,0,.10);background:#000}
+.canvas{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0}
+.cm{position:absolute;z-index:60;width:24px;height:24px;border-radius:50%;background:#2C6BD8;color:#fff;font:600 12.5px/24px var(--font-ui);text-align:center;box-shadow:0 0 0 2.5px #fff;pointer-events:none}
+.hide-cm .cm{display:none}
+
+/* =============== ỨNG DỤNG =============== */
+/* === TOKENS 0.2 — sinh tự động từ tokens/build_tokens.py, không sửa tay === */
+.app{
+  --a-bg:#FFFFFF;
+  --a-surface:#F7F6F3;
+  --a-raised:#FFFFFF;
+  --a-code:#F1EFEA;
+  --a-ink:#222222;
+  --a-ink-2:#6B6B6B;
+  --a-ink-3:#9A9893;
+  --a-rule:#ECE9E3;
+  --a-accent:#BD4235;
+  --a-on-accent:#FFFFFF;
+  --a-accent-soft:#FCECE9;
+  --a-hl:#FFF1C2;
+  --a-hl-press:#FFE08A;
+  --a-hl-line:#B7791F;
+  --a-ok:#2E7D4F;
+  --a-on-ok:#FFFFFF;
+  --a-ok-soft:#E6F2EA;
+  --a-danger:#8E2A1F;
+  --a-on-danger:#FFFFFF;
+  --a-snack:#2B2B2D;
+  --a-on-snack:#F2F1EE;
+  --a-info-hl:#E3EEFF;
+  --a-info-line:#2F6BD9;
+  --a-scrim:rgba(20,15,10,.10);
+  --a-scrim2:rgba(20,15,10,.32);
+  --a-e1:0 -1px 0 var(--a-rule), 0 -8px 24px rgba(20,15,10,.06);
+  --a-e2:0 6px 20px rgba(20,15,10,.14), 0 1px 3px rgba(20,15,10,.08);
+  --r-mark:3px;
+  --r-sm:10px;
+  --r-control:12px;
+  --r-inner:16px;
+  --r-card:20px;
+  --r-large:24px;
+  --r-pill:999px;
+  --m-press:100ms;
+  --m-fast:150ms;
+  --m-base:200ms;
+  --m-sheet-in:260ms;
+  --m-sheet-out:200ms;
+  --m-push-in:280ms;
+  --m-push-out:220ms;
+  --m-tab:150ms;
+  --m-flip-half:120ms;
+  --m-card-advance:200ms;
+  --m-snack-in:180ms;
+  --m-snack-out:120ms;
+  --m-save-mark:220ms;
+  --m-progress:120ms;
+  --m-reduced:120ms;
+  --ease-standard:cubic-bezier(0.2,0,0,1);
+  --ease-decelerate:cubic-bezier(0.05,0.7,0.1,1);
+  --ease-accelerate:cubic-bezier(0.3,0,0.8,0.15);
+  --ease-linear:cubic-bezier(0,0,1,1);
+}
+.dark .app{
+  --a-bg:#1C1C1E;
+  --a-surface:#2A2A2C;
+  --a-raised:#343436;
+  --a-code:#242426;
+  --a-ink:#E8E6E3;
+  --a-ink-2:#A3A19D;
+  --a-ink-3:#7C7A76;
+  --a-rule:#38383B;
+  --a-accent:#F08A7E;
+  --a-on-accent:#1C1C1E;
+  --a-accent-soft:#3D2522;
+  --a-hl:#4A3A12;
+  --a-hl-press:#6B5419;
+  --a-hl-line:#E0A93B;
+  --a-ok:#5DBB7E;
+  --a-on-ok:#1C1C1E;
+  --a-ok-soft:#1E3326;
+  --a-danger:#FFB4AB;
+  --a-on-danger:#1C1C1E;
+  --a-snack:#E8E6E3;
+  --a-on-snack:#1C1C1E;
+  --a-info-hl:#1E3357;
+  --a-info-line:#6EA8FF;
+  --a-scrim:rgba(0,0,0,.30);
+  --a-scrim2:rgba(0,0,0,.55);
+  --a-e1:0 -1px 0 var(--a-rule);
+  --a-e2:0 6px 20px rgba(0,0,0,.45);
+}
+.app.kem,.dark .app.kem{
+  --a-bg:#F6EEDC;
+  --a-surface:#EDE2C9;
+  --a-raised:#F6EEDC;
+  --a-code:#EDE2C9;
+  --a-ink:#3B2F25;
+  --a-ink-2:#6E5D4B;
+  --a-ink-3:#8C7B66;
+  --a-rule:#DCCFB2;
+  --a-accent:#AD3B2F;
+  --a-on-accent:#FFFFFF;
+  --a-accent-soft:#F5DCD2;
+  --a-hl:#F7D98C;
+  --a-hl-press:#F0C65A;
+  --a-hl-line:#9A6414;
+  --a-ok:#2E7D4F;
+  --a-on-ok:#FFFFFF;
+  --a-ok-soft:#E3EAD6;
+  --a-danger:#8E2A1F;
+  --a-on-danger:#FFFFFF;
+  --a-snack:#3B2F25;
+  --a-on-snack:#F6EEDC;
+  --a-info-hl:#E3EEFF;
+  --a-info-line:#2F6BD9;
+  --a-scrim:rgba(40,25,10,.10);
+  --a-scrim2:rgba(40,25,10,.32);
+}
+/* === HẾT TOKENS === */
+.app{position:absolute;inset:0;background:var(--a-bg);color:var(--a-ink);font-family:var(--font-ui);font-size:15px;line-height:1.5;display:flex;flex-direction:column;overflow:hidden}
+.sb{height:47px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 8px 34px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--a-ink)}
+.sb .r{display:flex;gap:6px;align-items:center}
+.sb svg{height:12px}
+.hb{height:30px;flex:none;display:grid;place-items:center}
+.hb i{width:134px;height:5px;border-radius:3px;background:var(--a-ink)}
+.ico{width:24px;height:24px;flex:none}
+.ico.s{width:18px;height:18px}
+.ico.xs{width:15px;height:15px}
+.ib{width:44px;height:44px;display:grid;place-items:center;color:var(--a-ink);border-radius:50%;flex:none}
+.btn{font-family:var(--font-ui);font-size:15px;font-weight:600;height:50px;padding:0 16px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid transparent;line-height:1;white-space:nowrap}
+.btn.pri{background:var(--a-accent);color:var(--a-on-accent)}
+.btn.sec{border-color:var(--a-accent);color:var(--a-accent)}
+.btn.neu{background:var(--a-surface);color:var(--a-ink)}
+.btn.ter{color:var(--a-accent);padding:0 8px;height:44px}
+.btn.del{color:var(--a-danger);padding:0 8px;height:44px;font-size:14px}
+.btn.dangerf{background:var(--a-danger);color:var(--a-on-danger)}
+.btn.ok{background:var(--a-ok);color:var(--a-on-ok)}
+.btn.okq{background:var(--a-ok-soft);color:var(--a-ink)}
+.btn.okq svg{color:var(--a-ok)}
+.btn.neu svg{color:var(--a-ink-2)}
+.btn.sm{height:40px;font-size:14px;padding:0 12px;border-radius:10px}
+.btn svg{width:18px;height:18px}
+mark.hl{background:var(--a-hl);color:inherit;border-bottom:2px solid var(--a-hl-line);border-radius:3px;padding:0 2px}
+mark.hl.on{background:var(--a-hl-press)}
+.cur{background:var(--a-accent-soft);border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lnk{text-decoration:underline;text-decoration-color:var(--a-ink-2);text-decoration-thickness:1px;text-underline-offset:3px}
+.read{font-family:var(--font-read);font-optical-sizing:auto}
+.ipa{font-family:var(--font-ipa);color:var(--a-ink-2)}
+.play{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--a-accent);color:var(--a-accent);display:grid;place-items:center;flex:none}
+.play svg{width:16px;height:16px}
+.over{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--a-ink-2)}
+.fav{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none;color:#fff}
+.favs{display:flex}
+.favs .fav{width:24px;height:24px;border-radius:7px;font-size:12px;box-shadow:0 0 0 2px var(--a-surface)}
+.favs .fav+.fav{margin-left:-8px}
+.appico{border-radius:22.5%;background:#BD4235;display:grid;place-items:center;flex:none;overflow:hidden}
+
+/* chung */
+.lt{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:0}
+.hm-h{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 0 20px}
+.hm-d{font-size:14px;color:var(--a-ink-2);padding:2px 20px 16px}
+.sec{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 8px}
+.sec b{font-size:16px}
+.sec span{color:var(--a-accent);font-weight:600;font-size:14px}
+.btn.sec{justify-content:center;padding:0 16px}
+.btn.sec.sm{padding:0 12px}
+.ar{display:flex;gap:12px;align-items:flex-start;padding:12px 20px}
+.ar + .ar{border-top:1px solid var(--a-rule)}
+.ar .m{flex:1;min-width:0}
+.ar .t{font-weight:600;font-size:16px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ar .s{font-size:13px;color:var(--a-ink-2);margin:4px 0 8px}
+.ar .mo{color:var(--a-ink-2);margin:-8px -8px 0 0}
+.pb{display:flex;align-items:center;gap:8px}
+.pbar{flex:1;height:4px;border-radius:2px;background:var(--a-rule);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--a-accent);border-radius:2px}
+.pct{font-size:13px;color:var(--a-ink-2);font-variant-numeric:tabular-nums;min-width:30px;text-align:right}
+.fab{position:absolute;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:var(--a-accent);color:var(--a-on-accent);display:grid;place-items:center;box-shadow:var(--a-e2);z-index:4}
+.fab.ext{width:auto;padding:0 20px 0 16px;border-radius:999px;display:flex;gap:8px;font-weight:600;font-size:16px}
+.fab svg{width:26px;height:26px}
+.nav{flex:none;height:58px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--a-rule);background:var(--a-bg)}
+.nav div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:500;color:var(--a-ink-2)}
+.nav div.on{color:var(--a-accent);font-weight:600}
+.nav svg{width:24px;height:24px}
+.topbar{flex:none;height:48px;display:flex;align-items:center;padding:0 8px;gap:2px}
+.topbar .t{flex:1;min-width:0;text-align:center;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .t.m{font-size:14px;font-weight:500;color:var(--a-ink-2)}
+.body{flex:1;min-height:0;position:relative;overflow:hidden}
+.scrim{position:absolute;inset:0;background:var(--a-scrim);z-index:5}
+.scrim.d{background:var(--a-scrim2)}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;background:var(--a-surface);border-radius:24px 24px 0 0;box-shadow:var(--a-e1)}
+.grab{height:22px;display:grid;place-items:center}
+.grab i{width:36px;height:5px;border-radius:3px;background:var(--a-rule)}
+.dark .grab i{background:#4A4A4D}
+.shb{padding:2px 20px 0}
+.sh-t{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sh-t b{font-size:20px}
+.sacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 20px 8px}
+.sacts.one{grid-template-columns:1fr}
+.field{display:flex;align-items:center;gap:8px;height:52px;border-radius:12px;background:var(--a-bg);border:1.5px solid var(--a-rule);padding:0 8px 0 12px;color:var(--a-ink-2);font-size:15px}
+.field.f{border-color:var(--a-accent)}
+.field span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field.on-s{background:var(--a-surface);border-color:transparent}
+.field .btn,.field .ib{flex:none}
+
+/* OB */
+.ob{flex:1;display:flex;flex-direction:column;padding:16px 24px 8px;min-height:0}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px}
+.ob h1{font-size:30px;line-height:1.2;letter-spacing:-.015em;margin:24px 0 16px;font-weight:700}
+.demo{background:var(--a-surface);border-radius:20px;padding:16px 16px 16px;margin-bottom:20px}
+.demo .read{font-size:18px;line-height:1.55}
+.demo .bub{margin-top:12px;display:flex;align-items:center;gap:8px;font-size:14px}
+.pts{display:grid;gap:12px;margin:0 0 auto;font-size:14px;line-height:1.45}
+.pts div{display:flex;gap:12px}
+.pts svg{width:20px;height:20px;flex:none;color:var(--a-accent);margin-top:1px}
+.pts span{color:var(--a-ink-2)}
+.pts b{color:var(--a-ink);font-weight:600}
+.ob .acts{display:grid;gap:8px;padding-top:16px}
+.dots{display:flex;gap:8px;justify-content:center}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--a-rule)}
+.dots i.on{background:var(--a-ink)}
+.obtop{display:flex;justify-content:space-between;align-items:center;height:40px}
+.obtop .sk{color:var(--a-ink-2);font-weight:500;font-size:15px}
+.lead{font-size:16px;color:var(--a-ink-2);margin:0 0 16px}
+.segc{display:grid;grid-template-columns:1fr 1fr;background:var(--a-surface);border-radius:12px;padding:4px;margin-bottom:16px}
+.segc span{text-align:center;padding:8px 0;font-size:14px;font-weight:500;border-radius:10px;color:var(--a-ink-2)}
+.segc span.on{background:var(--a-bg);color:var(--a-ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.shareill{background:var(--a-surface);border-radius:20px;padding:12px 12px 16px}
+.shareill .lp{display:flex;align-items:center;gap:8px;background:var(--a-bg);border-radius:12px;padding:12px 12px;font-size:13px;color:var(--a-ink-2)}
+.shareill .lp b{color:var(--a-ink);font-weight:600;display:block;font-size:14px}
+.apps{display:flex;justify-content:space-between;margin-top:16px;padding:0 4px}
+.apps div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:var(--a-ink-2);width:62px;text-align:center}
+.apps i{width:52px;height:52px;border-radius:12px;background:var(--a-rule);display:block}
+.apps .me{color:var(--a-ink);font-weight:600}
+.apps .me .appico{box-shadow:0 0 0 3px var(--a-bg),0 0 0 5.5px var(--a-accent)}
+.steps{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;font-size:14px}
+.steps li{display:flex;gap:12px;align-items:flex-start;color:var(--a-ink-2)}
+.steps li b{color:var(--a-ink)}
+.steps .n{width:24px;height:24px;border-radius:50%;background:var(--a-ink);color:var(--a-bg);font-size:13px;font-weight:700;display:grid;place-items:center;flex:none}
+.linkq{font-size:14px;color:var(--a-accent);font-weight:600;margin-top:16px;display:flex;align-items:center;gap:4px}
+
+/* HM */
+.rv{margin:0 16px 8px;border-radius:20px;background:var(--a-surface);padding:16px 16px 16px}
+.rv .t{display:flex;justify-content:space-between;align-items:baseline}
+.rv .t b{font-size:18px}
+.rv .t span{font-size:14px;color:var(--a-ink-2);font-variant-numeric:tabular-nums}
+.rv .sub{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--a-ink-2);margin:8px 0 12px}
+.stack{display:flex;gap:8px;margin-bottom:16px}
+.stack i{flex:1;height:6px;border-radius:3px;background:var(--a-accent)}
+.hero2{margin:2px 16px 4px;border-radius:20px;background:var(--a-surface);padding:20px 20px 16px}
+.hero2 .read{font-size:22px;line-height:1.45;margin:8px 0 12px}
+.hero2 p{font-size:14px;color:var(--a-ink-2);margin:0}
+.tips{display:grid;gap:12px;padding:8px 20px}
+.tips div{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--a-ink-2);line-height:1.45}
+.tips svg{color:var(--a-ink);margin-top:1px}
+.tips b{color:var(--a-ink);font-weight:600}
+
+/* Reader */
+.rprog{height:3px;background:var(--a-rule);flex:none}
+.rprog i{display:block;height:100%;background:var(--a-accent)}
+.art{padding:20px 20px 0;position:relative}
+.art h1{font-family:var(--font-read);font-size:26px;line-height:1.28;font-weight:600;margin:0 0 8px;letter-spacing:-.005em}
+.art .src{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--a-ink-2);margin-bottom:20px}
+.art .src .fav{width:22px;height:22px;border-radius:6px;font-size:12px}
+.art p{font-family:var(--font-read);font-size:18px;line-height:1.62;margin:0 0 .8em}
+.art pre{font-family:var(--font-mono);font-size:13px;line-height:1.5;background:var(--a-code);border-radius:10px;padding:12px 12px;margin:0 0 .9em;white-space:pre;overflow:hidden}
+.wh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.wh .w{font-size:24px;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.wh .ipa{font-size:14px;margin-top:4px}
+.form{font-size:13px;color:var(--a-ink-2);margin-top:8px}
+.senses{margin-top:12px}
+.sense{display:flex;gap:12px;align-items:flex-start;padding:12px 12px;border-radius:12px;margin:0 -12px}
+.sense.on{background:var(--a-raised)}
+.dot{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--a-ink-2);flex:none;margin-top:1px;display:grid;place-items:center}
+.sense.on .dot{background:var(--a-accent);border-color:var(--a-accent)}
+.sense.on .dot::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--a-on-accent)}
+.sense .v{font-size:16px;line-height:1.4}
+.sense .ex{font-family:var(--font-read);font-style:italic;font-size:14px;color:var(--a-ink-2);margin-top:2px}
+.trans{background:var(--a-raised);border-radius:12px;padding:12px 12px;margin-top:12px;font-size:15px;line-height:1.5}
+.trans small{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--a-ink-2);margin-top:8px}
+.saved{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--a-ink-2);margin-top:12px}
+.saved svg{color:var(--a-ok)}
+.notice{display:flex;gap:8px;align-items:flex-start;background:var(--a-raised);border-radius:12px;padding:12px 12px;font-size:14px;line-height:1.45;margin-top:12px}
+.notice svg{color:var(--a-ink-2);margin-top:1px}
+.rootb{padding:12px 0}
+.rootb + .rootb{border-top:1px solid var(--a-rule)}
+.rootb .h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rootb .w{font-size:20px;font-weight:600}
+.coachw{background:var(--a-accent-soft);border-radius:3px;box-shadow:0 0 0 2px var(--a-accent)}
+.coach{position:absolute;z-index:7;background:var(--a-ink);color:var(--a-bg);font-size:14px;line-height:1.4;border-radius:12px;padding:12px 12px;max-width:250px;box-shadow:var(--a-e2)}
+.coach::before{content:"";position:absolute;top:-6px;left:26px;width:12px;height:12px;background:var(--a-ink);transform:rotate(45deg)}
+.coach b{display:block;font-size:13px;opacity:.75;font-weight:500;margin-top:4px}
+
+/* skeleton */
+.skl{display:block;height:14px;border-radius:7px;background:var(--a-surface);margin:0 0 12px;position:relative;overflow:hidden}
+@media (prefers-reduced-motion:no-preference){.skl::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:shim 1.6s infinite}.dark .skl::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent)}}
+@keyframes shim{to{transform:translateX(100%)}}
+.indet{height:3px;background:var(--a-rule);position:relative;overflow:hidden;flex:none}
+.indet i{position:absolute;top:0;bottom:0;left:20%;width:35%;background:var(--a-accent);border-radius:2px}
+
+/* RV */
+.rvt{flex:none;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+.rvt .c{font-size:14px;color:var(--a-ink-2);font-weight:500;font-variant-numeric:tabular-nums}
+.rvp{display:flex;gap:4px;padding:0 20px;flex:none}
+.rvp i{flex:1;height:4px;border-radius:2px;background:var(--a-rule)}
+.rvp i.d{background:var(--a-accent)}
+.rvb{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 16px;min-height:0}
+.deck{position:relative}
+.deck::before,.deck::after{content:"";position:absolute;left:14px;right:14px;bottom:-8px;height:30px;border-radius:0 0 20px 20px;background:var(--a-surface);opacity:.6}
+.deck::after{left:28px;right:28px;bottom:-16px;opacity:.35}
+.card{position:relative;z-index:1;background:var(--a-surface);border-radius:24px;padding:24px 20px;min-height:400px;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--a-rule)}
+.card .lab{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--a-ink-2);margin-bottom:auto}
+.card .lab .fav{width:20px;height:20px;border-radius:6px;font-size:10px}
+.card .q{font-family:var(--font-read);font-size:22px;line-height:1.5;margin:24px 0}
+.card .hint{font-size:14px;color:var(--a-ink-2);display:flex;align-items:center;gap:8px}
+.back .w{font-size:28px;font-weight:700;letter-spacing:-.015em;line-height:1.1}
+.back .mean{font-size:20px;line-height:1.35;margin:16px 0 12px;font-weight:500}
+.back .ctx{font-family:var(--font-read);font-size:16px;line-height:1.55;color:var(--a-ink-2);border-top:1px solid var(--a-rule);padding-top:12px}
+.back .tl{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;color:var(--a-ink-2)}
+.back .tl b{color:var(--a-accent);font-weight:600}
+.grade{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px 16px 8px}
+.grade .g{display:flex;flex-direction:column;align-items:center;gap:8px}
+.grade .g .btn{width:100%}
+.grade .g small{font-size:12px;color:var(--a-ink-2)}
+.flipbar{flex:none;padding:20px 16px 8px}
+.done{flex:1;display:flex;flex-direction:column;padding:0 24px;min-height:0}
+.done .ok{width:84px;height:84px;border-radius:50%;background:var(--a-ok-soft);color:var(--a-ok);display:grid;place-items:center;margin:32px 0 20px}
+.done .ok svg{width:40px;height:40px}
+.done h1{font-size:24px;font-weight:700;letter-spacing:-.015em;margin:0 0 8px;line-height:1.2}
+.done .lead{margin-bottom:24px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px}
+.stats div{background:var(--a-surface);border-radius:16px;padding:12px 12px}
+.stats b{display:block;font-size:28px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.stats span{font-size:13px;color:var(--a-ink-2);line-height:1.3;display:block}
+.stats .g b{color:var(--a-ok)}
+
+/* VB, HS */
+.srch{margin:0 16px 8px}
+.gh{padding:12px 20px 8px}
+.vr{display:flex;gap:12px;align-items:center;padding:12px 20px}
+.vr + .vr{border-top:1px solid var(--a-rule)}
+.vr .m{flex:1;min-width:0}
+.vr .w{font-weight:600;font-size:16px;display:flex;align-items:center;gap:8px}
+.vr .w small{font-size:12px;font-weight:600;color:var(--a-ink-2);border:1px solid var(--a-rule);border-radius:6px;padding:0 8px;line-height:18px}
+.vr .mm{font-size:14px;color:var(--a-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.due{font-size:12px;font-weight:600;color:var(--a-accent);background:var(--a-accent-soft);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.nx{font-size:13px;color:var(--a-ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.vbh{padding:4px 20px 16px}
+.vbh .w{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;background:var(--a-surface);border-radius:999px;padding:8px 12px;color:var(--a-ink)}
+.chip svg{color:var(--a-ink-2)}
+.chip.ok{background:var(--a-ok-soft)}
+.chip.ok svg{color:var(--a-ok)}
+.sc{margin:0 16px 12px;background:var(--a-surface);border-radius:20px;padding:16px 16px 8px}
+.sc .read{font-size:17px;line-height:1.55}
+.sc .mean{font-size:14px;margin:8px 0 0}
+.sc .mean span{color:var(--a-ink-2)}
+.sc .srow{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--a-rule)}
+.sc .srow .fav{width:26px;height:26px;border-radius:7px;font-size:12px}
+.sc .srow .m{flex:1;min-width:0;font-size:13px;color:var(--a-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc .acts{display:flex;gap:2px;margin:4px -8px 0}
+.sc .acts .btn{height:40px;font-size:14px}
+.pills{display:flex;gap:8px;padding:0 20px 8px}
+.pills span{font-size:14px;font-weight:500;border-radius:999px;padding:8px 12px;background:var(--a-surface);color:var(--a-ink)}
+.pills span.on{background:var(--a-ink);color:var(--a-bg)}
+.pills em{font-style:normal;opacity:.6;margin-left:4px;font-variant-numeric:tabular-nums}
+.wchip{display:inline-flex;align-items:center;font-size:14px;font-weight:500;border-radius:999px;padding:8px 12px;border:1.5px solid var(--a-hl-line);background:var(--a-hl)}
+
+/* ST */
+.ggrp{margin:0 16px 16px;background:var(--a-surface);border-radius:20px;overflow:hidden}
+.grow{display:flex;align-items:center;gap:12px;padding:0 12px 0 16px;min-height:56px}
+.grow + .grow{border-top:1px solid var(--a-rule)}
+.grow .ico{color:var(--a-ink-2)}
+.grow .m{flex:1;min-width:0;font-size:15px}
+.grow .v{font-size:14px;color:var(--a-ink-2);white-space:nowrap}
+.grow .ch{color:var(--a-ink-3);width:18px;height:18px}
+.grow.del,.grow.del .ico{color:var(--a-danger);font-weight:500}
+.gl{padding:0 32px 8px}
+.sw{width:51px;height:31px;border-radius:16px;background:var(--a-rule);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:var(--a-ok)}
+.sw.on::after{left:22px}
+.where{display:grid;gap:0}
+.where .r{display:flex;gap:12px;padding:12px 16px;align-items:flex-start}
+.where .r + .r{border-top:1px solid var(--a-rule)}
+.where .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--a-bg)}
+.where b{display:block;font-size:15px;font-weight:600}
+.where span{font-size:14px;color:var(--a-ink-2);line-height:1.4}
+.lic{font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px;background:var(--a-bg);color:var(--a-ink-2);white-space:nowrap;border:1px solid var(--a-rule)}
+.doc{padding:4px 24px 0;font-size:15px;line-height:1.65}
+.doc h4{font-size:16px;margin:20px 0 8px}
+.doc p{margin:0 0 8px;color:var(--a-ink)}
+
+/* dialog */
+.dlg{position:absolute;left:22px;right:22px;top:50%;transform:translateY(-50%);z-index:8;background:var(--a-bg);border-radius:24px;padding:24px 20px 16px;box-shadow:var(--a-e2)}
+.dlg .ic{width:48px;height:48px;border-radius:12px;background:var(--a-surface);color:var(--a-danger);display:grid;place-items:center;margin-bottom:12px}
+.dlg h3{font-size:20px;margin:0 0 8px;font-weight:700}
+.dlg p{font-size:14px;color:var(--a-ink-2);margin:0 0 8px}
+.dlg ul{margin:0 0 12px;padding-left:16px;font-size:14px}
+.dlg li{margin-bottom:4px}
+.dlg .acts{display:grid;gap:8px;margin-top:8px}
+.dlg .step{font-size:12px;color:var(--a-ink-2);text-align:center;margin-top:8px}
+
+/* web mocks: màu cố định vì là ứng dụng khác */
+.web{background:#FFFFFF;color:#1B1B1F;flex:1;min-height:0;position:relative;overflow:hidden}
+.web .hd{height:52px;background:#14213D;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-family:Georgia,serif;font-weight:700;letter-spacing:.06em;font-size:14px}
+.web .hd i{width:20px;height:2px;background:#fff;box-shadow:0 6px 0 #fff,0 -6px 0 #fff;display:block}
+.web .ad{margin:12px 16px;height:60px;border-radius:6px;background:#EFEFEF;display:grid;place-items:center;font:11px/1 Arial,sans-serif;color:#999;letter-spacing:.08em}
+.web h2{font-family:Georgia,serif;font-size:24px;line-height:1.25;margin:6px 16px 10px;font-weight:700}
+.web p{font-family:Georgia,serif;font-size:16px;line-height:1.6;margin:0 16px 12px}
+.web .by{font:12.5px Arial,sans-serif;color:#666;margin:0 16px 14px}
+.selw{background:rgba(44,107,216,.28);position:relative}
+.selw::before,.selw::after{content:"";position:absolute;width:12px;height:12px;border-radius:50% 50% 50% 0;background:#2C6BD8;bottom:-12px}
+.selw::before{left:-8px;transform:rotate(-45deg)}
+.selw::after{right:-8px;transform:rotate(-45deg) scaleX(-1)}
+.menu{position:absolute;z-index:3;display:flex;background:#2B2B2D;color:#fff;border-radius:10px;font:500 13.5px var(--font-ui);box-shadow:0 6px 18px rgba(0,0,0,.25);overflow:hidden}
+.menu span{padding:10px 13px}
+.menu span+span{border-left:1px solid rgba(255,255,255,.15)}
+.menu span.me{font-weight:700;color:#FFD2CB}
+.safari{flex:1;display:flex;flex-direction:column;background:#F2F2F7;color:#1C1C1E;min-height:0}
+.safari .pg{flex:1;background:#fff;padding:18px;font-family:Georgia,serif}
+.safari .pg h2{font-size:22px;line-height:1.3;margin:0 0 10px}
+.safari .ln{height:10px;border-radius:5px;background:#E9E9EE;margin:10px 0}
+.safari .url{margin:6px 12px 12px;background:#fff;border-radius:12px;padding:10px 14px;font:14px var(--font-ui);color:#3C3C43;text-align:center}
+.xsheet{position:absolute;left:0;right:0;bottom:0;z-index:6;background:var(--a-bg);color:var(--a-ink);border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18)}
+.xsheet .nb{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--a-rule);font-size:16px}
+.xsheet .nb b{font-weight:600}
+.xsheet .nb span{color:var(--a-accent);font-weight:600}
+.ota{flex:1;min-height:0;background:#FAF7F2;color:#2A2622;position:relative;overflow:hidden}
+.ota .hd{height:48px;display:flex;align-items:center;gap:10px;padding:0 16px;font:600 15px var(--font-ui);border-bottom:1px solid #E8E2D8;color:#2A2622}
+.ota p{font-family:Georgia,serif;font-size:17px;line-height:1.65;margin:16px 20px 0}
+.float{position:absolute;left:10px;right:10px;bottom:10px;z-index:6;background:var(--a-bg);color:var(--a-ink);border-radius:24px;box-shadow:var(--a-e2);padding:8px 0 12px}
+.wrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.wrow span{font-size:14px;border-radius:999px;padding:8px 12px;background:var(--a-surface);color:var(--a-ink)}
+.wrow span.on{background:var(--a-accent-soft);color:var(--a-accent);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--a-accent)}
+.slider{display:flex;align-items:center;gap:12px;margin:8px 0 16px}
+.slider .tr{flex:1;height:4px;border-radius:2px;background:var(--a-rule);position:relative}
+.slider .tr i{position:absolute;left:0;top:0;bottom:0;width:30%;background:var(--a-accent);border-radius:2px}
+.slider .tr b{position:absolute;left:30%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.fopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 16px}
+.fopts div{background:var(--a-bg);border-radius:12px;padding:12px 12px;border:1.5px solid var(--a-rule)}
+.fopts div.on{border-color:var(--a-accent);box-shadow:inset 0 0 0 .5px var(--a-accent)}
+.fopts .aa{font-size:30px;line-height:1.1}
+.fopts span{display:block;font-size:13px;color:var(--a-ink-2);margin-top:4px}
+.bgs{display:flex;gap:16px;margin:8px 0 8px}
+.bgs div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:var(--a-ink-2)}
+.bgs i{width:46px;height:46px;border-radius:50%;display:block;border:1px solid var(--a-rule)}
+.bgs .on i{box-shadow:0 0 0 2px var(--a-surface),0 0 0 4px var(--a-accent)}
+.bgs .on{color:var(--a-ink);font-weight:600}
+.rng{background:var(--a-accent-soft);border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hd1,.hd2{display:inline-block;width:14px;height:14px;border-radius:50% 50% 50% 0;background:var(--a-accent);vertical-align:-14px;margin:0 -7px}
+.hd1{transform:rotate(-45deg)}
+.hd2{transform:rotate(-45deg) scaleX(-1)}
+/* 0.4: đề xuất đọc tiếp, Gặp lại, xong bài */
+.cont{margin:0 16px 12px;border-radius:20px;background:var(--a-surface);padding:12px 16px 16px}
+.cont .hd{display:flex;justify-content:space-between;align-items:center;margin:0 -8px 8px 0}
+.cont .hd .ib{color:var(--a-ink-2);width:40px;height:40px}
+.cont .ti{display:flex;gap:12px;align-items:center}
+.cont .ti .fav{width:34px;height:34px;border-radius:10px;font-size:13px}
+.cont .ti b{display:block;font-size:17px;line-height:1.3;font-weight:600}
+.cont .ti div span{font-size:13px;color:var(--a-ink-2)}
+.cont .q{font-size:17px;line-height:1.55;margin:12px 0;padding-left:12px;border-left:3px solid var(--a-hl-line)}
+.cont .q small{display:block;font-family:var(--font-ui);font-size:12px;color:var(--a-ink-2);margin-bottom:4px}
+.cont .pbar{height:3px;margin-bottom:12px;flex:none}
+.meet{margin:0 16px 8px;border-radius:20px;border:1px solid var(--a-rule);padding:16px 16px 16px}
+.meet .t{display:flex;justify-content:space-between;align-items:baseline}
+.meet .t b{font-size:17px}
+.meet .t span{font-size:13px;color:var(--a-ink-2)}
+.ws{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.meet .ws{margin:12px 0}
+.ws .more{font-size:13px;color:var(--a-ink-2)}
+.meet .sub{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--a-ink-2);margin-bottom:12px}
+.meet .favs .fav{box-shadow:0 0 0 2px var(--a-bg)}
+.meet .btn{height:44px}
+.fin{margin:20px 0 0;padding:20px 0 0;border-top:1px solid var(--a-rule)}
+.fin .okc{width:44px;height:44px;border-radius:50%;background:var(--a-ok-soft);color:var(--a-ok);display:grid;place-items:center;margin-bottom:12px}
+.fin h3{font-size:24px;font-weight:700;margin:0 0 8px;letter-spacing:-.01em}
+.fin p{font-family:var(--font-ui);font-size:14px;line-height:1.45;color:var(--a-ink-2);margin:0 0 8px}
+.fin .ws{margin:0 0 12px}
+.fin .acts{display:grid;gap:8px;margin-top:16px}
+.done .ws{margin:-8px 0 8px}
+
+/* 0.6: trạng thái bổ sung */
+.offp{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-size:12px;font-weight:600;color:var(--a-ink);background:var(--a-surface);border-radius:999px;padding:2px 8px;vertical-align:1px}
+.sline{display:flex;gap:8px;align-items:flex-start;padding:4px 20px 0;font-size:14px;line-height:1.45;color:var(--a-ink-2)}
+.sline svg{color:var(--a-ok);margin-top:2px}
+.field.err{border-color:var(--a-danger);color:var(--a-ink)}
+.help{font-size:13px;line-height:1.4;margin:8px 4px 0;color:var(--a-ink-2)}
+.help.err{color:var(--a-danger);display:flex;gap:8px;align-items:flex-start}
+.help.err svg{margin-top:1px}
+.trans.err{display:flex;gap:8px;align-items:flex-start;color:var(--a-ink)}
+.trans.err svg{color:var(--a-danger);margin-top:2px}
+.trans.err b{margin-left:auto;color:var(--a-accent);font-weight:600;white-space:nowrap}
+.snack{position:absolute;left:12px;right:12px;z-index:8;display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 4px 4px 16px;border-radius:12px;background:var(--a-snack);color:var(--a-on-snack);font-size:14px;line-height:1.4;box-shadow:var(--a-e2)}
+.snack span{flex:1}
+.snack b{padding:12px;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.emp{display:flex;flex-direction:column;padding:24px 20px}
+.emp p{font-size:15px;color:var(--a-ink-2);margin:0 0 20px}
+.slowb{margin:72px 24px 0;display:flex;flex-direction:column;align-items:flex-start}
+.slowb .ic{width:48px;height:48px;border-radius:16px;background:var(--a-surface);color:var(--a-ink-2);display:grid;place-items:center;margin-bottom:16px}
+.slowb h3{font-size:20px;font-weight:600;margin:0 0 8px;line-height:1.3}
+.slowb p{font-size:15px;color:var(--a-ink-2);margin:0 0 24px}
+.slowb .acts{display:grid;gap:8px;width:100%}
+/* 0.8: menu bật lên, tấm chọn, khung tải, chọn từ, trình đọc màn hình, cỡ chữ 200% */
+.pop{position:absolute;z-index:8;background:var(--a-raised);border-radius:16px;box-shadow:var(--a-e2);padding:8px 0;width:252px}
+.pop .pt{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--a-ink-2);padding:8px 16px 4px}
+.pop .pi{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 16px;font-size:15px;line-height:1.35}
+.pop .pi .m{flex:1;min-width:0}
+.pop .pi small{display:block;font-size:13px;color:var(--a-ink-2)}
+.pop .pi.del{color:var(--a-danger)}
+.rad{width:22px;height:22px;border-radius:50%;border:2px solid var(--a-ink-3);flex:none;display:grid;place-items:center}
+.rad.on{border-color:var(--a-accent)}
+.rad.on::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--a-accent)}
+.mrow{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;border-top:1px solid var(--a-rule)}
+.mrow .m{flex:1;min-width:0;font-size:16px;line-height:1.35}
+.mrow small{display:block;font-size:13px;color:var(--a-ink-2);margin-top:2px}
+.mrow .ico{color:var(--a-ink-3)}
+.qo{display:flex;gap:16px;align-items:flex-start;padding:12px 0}
+.qo + .qo{border-top:1px solid var(--a-rule)}
+.qo .rad{margin-top:1px}
+.qo b{display:block;font-weight:600;font-size:16px;line-height:1.35}
+.qo small{display:block;font-size:14px;color:var(--a-ink-2);line-height:1.45;margin-top:2px}
+.clipr{display:flex;gap:12px;align-items:center;background:var(--a-surface);border-radius:12px;padding:8px 8px 8px 12px;margin-top:8px}
+.clipr .m{flex:1;min-width:0}
+.clipr small{display:block;font-size:13px;color:var(--a-ink-2)}
+.clipr span{display:block;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clipr .btn{display:flex}
+.trans.ld .lb{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--a-ink-2)}
+.trans.ld > i{display:block;height:10px;border-radius:5px;background:var(--a-rule);margin-top:12px}
+.trans.ld > i + i{margin-top:8px}
+.trans .pb{margin-top:12px}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--a-rule);border-top-color:var(--a-accent);flex:none}
+.chg{display:grid;gap:8px;margin:0 0 20px;background:var(--a-surface);border-radius:16px;padding:12px 16px}
+.chg div{display:flex;gap:12px;font-size:14px;line-height:1.45}
+.chg svg{width:20px;height:20px;flex:none;color:var(--a-accent);margin-top:1px}
+.et{font-size:20px;font-weight:600;margin:0 0 8px;line-height:1.3}
+.dlg .acts.two{grid-template-columns:1fr 1fr}
+.card .wf{display:flex;flex-direction:column;align-items:center;gap:16px;margin:0 0 auto}
+.card .wf .w{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1;text-align:center}
+.back .srcl{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--a-ink-2)}
+.back .srcl{align-items:flex-start}
+.back .srcl svg{margin-top:2px}
+.back .srcl span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.wpick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.wpick span{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;background:var(--a-raised);font-size:15px;color:var(--a-ink)}
+.wpick span.sv{background:var(--a-hl);box-shadow:inset 0 -2px 0 var(--a-hl-line)}
+.wpick span small{font-size:11px;font-weight:600;color:var(--a-ink-2)}
+.bk{display:inline-flex;align-items:center;gap:4px;height:44px;margin:-6px 0 0 -6px;color:var(--a-accent);font-weight:600;font-size:15px}
+.cq{font-size:16px;line-height:1.55;margin-top:16px;padding-left:12px;border-left:3px solid var(--a-hl-line)}
+.cq .pk{background:var(--a-hl-press);border-radius:3px;padding:0 2px}
+.srf{outline:3px solid var(--a-ink);outline-offset:3px;border-radius:6px}
+.srcap{position:absolute;left:10px;right:10px;bottom:10px;z-index:9;background:rgba(18,18,20,.88);color:#fff;border-radius:12px;padding:10px 14px;font:13px/1.45 var(--font-ui)}
+.srcap b{font-weight:600}
+/* cỡ chữ hệ thống 200%: chữ phóng bằng scaleText(); ở đây chỉ đổi bố cục */
+.t200 .btn{height:auto;min-height:50px;padding-top:10px;padding-bottom:10px;white-space:normal;text-align:center}
+.t200 .btn.ter{min-height:44px}
+.t200 .topbar,.t200 .rvt{height:auto;min-height:48px}
+.t200 .nav{height:auto;padding:6px 0 4px}
+.t200 .field{height:auto;min-height:52px;padding-top:8px;padding-bottom:8px}
+.t200 .sacts,.t200 .grade,.t200 .dlg .acts.two{grid-template-columns:1fr}
+.t200 .grade .g:last-child{order:-1}
+.t200 .meet .t{flex-direction:column;align-items:flex-start;gap:2px}
+.t200 .cont .ti b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.t200 .cont .q{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.t200 .sheet{display:flex;flex-direction:column}
+.t200 .sheet .shb{flex:1;min-height:0;overflow:hidden;position:relative}
+.t200 .sheet .shb::after,.t200 .card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28px;background:linear-gradient(rgba(255,255,255,0),var(--a-surface));pointer-events:none}
+.t200 .rvb{justify-content:flex-start;padding-top:12px}
+.t200 .deck{flex:1;min-height:0;display:flex}
+.t200 .deck::before,.t200 .deck::after{display:none}
+.t200 .card{flex:1;min-height:0;overflow:hidden}
+.t200 .grow{display:grid;grid-template-columns:24px 1fr 18px;column-gap:12px;row-gap:2px;padding-top:12px;padding-bottom:12px}
+.t200 .grow .ico{grid-column:1;grid-row:1/span 2;align-self:center}
+.t200 .grow .m{grid-column:2;grid-row:1}
+.t200 .grow .v{grid-column:2;grid-row:2;white-space:normal}
+.t200 .grow .ch{grid-column:3;grid-row:1/span 2;align-self:center}
+.t200 .grow.del{grid-template-columns:24px 1fr}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <h1>High-fidelity toàn bộ màn hình Bản 0</h1>
+  <p class="lede">Đủ 23 màn hình và lớp phủ của Phase 2 cùng tấm trượt Mở bài, mỗi màn ở trạng thái chính và các trạng thái quan trọng, thêm 7 khung tiếp cận: tổng 58 khung, ở chất lượng gần sản phẩm thật. Trang bắt đầu bằng phần tự review: những gì đã được làm tốt hơn so với bản trước, và những gì cố ý không làm.</p>
+  <div class="meta">
+    <span><strong>Phiên bản</strong> 0.8, 14/10/2026</span>
+    <span><strong>Trạng thái</strong> đã duyệt hướng; chờ thử với người dùng</span>
+    <span><strong>Căn cứ</strong> requirements.md 1.0, Hệ thống thiết kế 0.3.1, Bảng chữ 0.2, Bảng sự kiện 0.2</span>
+  </div>
+  <div class="note"><p><b>Thay đổi gần đây</b></p><ul style="margin:0;padding-left:20px">
+    <li><b>0.8 (hoàn thiện để bàn giao):</b> thêm 20 khung. Trạng thái: xin đồng ý lại, menu thẻ Đọc tiếp, Hôm nay với ô dán link, đang dịch, đang tải bộ dịch, cụm chưa có trong từ điển, menu Kiểu thẻ, thẻ theo từ, Sổ từ tìm không thấy, menu và trạng thái trống của Lịch sử, chọn Mở bài nhanh, bước 2 xóa dữ liệu. Nhóm mới Tiếp cận: 3 khung trình đọc màn hình, 4 khung cỡ chữ 200%. Chi tiết mục từ bỏ "Nhớ N lần" (#82); mặt sau thẻ có nguồn bài; Lịch sử có nút ⋯ (#84); bước 1 xóa dữ liệu nói rõ lựa chọn gửi sự kiện giữ nguyên.</li>
+    <li><b>0.7 (Bảng chữ):</b> mọi chữ khớp Bảng chữ 0.1. Bỏ chữ "ôn", "phiên ôn" còn sót (#67); bảng tra không hiện lịch gặp lại cho từ đã lưu (YC-8.7); Lịch sử dùng nhóm "Tuần này"; quyền riêng tư liệt kê thêm lịch sử tra từ; ghi đủ bốn phông chữ.</li>
+    <li><b>0.6 (vòng hoàn thiện):</b> màu, chữ, khoảng cách, bo góc, độ nổi lấy từ một tệp token; lề màn hình 20; nhãn thanh dưới và chữ nhỏ đạt tương phản; Nhớ và Chưa nhớ cùng độ nặng; nút "Bắt đầu" gọn để không tranh với Đọc tiếp; thêm 7 khung trạng thái: không có việc, mất mạng, link sai, mở bài lâu, lỗi dịch, thanh Hoàn tác, Sổ từ trống.</li>
+    <li><b>0.5:</b> đề xuất Đ1–Đ10 đã duyệt (#65–#75) và nằm đúng nhóm. Hôm nay mở bằng thẻ Đọc tiếp, Gặp lại đứng sau; thêm Hôm nay khi quay lại sau 5 ngày; khối Xong bài ở cuối bài; Gặp lại có nguồn và lời nhắc; màn kết thúc lượt mới. Người mới thấy bài mẫu ở thẻ Đọc tiếp.</li>
+    <li><b>0.4:</b> tên làm việc Gaplai (#64).</li>
+    <li><b>0.3:</b> Sổ từ bỏ nhãn đến hạn, có sắp xếp "Mới nhất / A–Z"; Lịch sử mặc định "Tất cả", bộ lọc không kèm số (#62, #63).</li>
+  </ul></div>
+</header>
+
+<section>
+<h2>Tự review và những gì đã cải thiện</h2>
+<div class="prose"><p>Tôi rà lại 5 màn của bản 0.1 theo bốn câu hỏi: rõ hơn được không, đẹp hơn được không, thân thiện hơn được không, có cảm giác hiện đại không. Mọi cải tiến dưới đây đều nằm trong phạm vi Bản 0; những ý vượt phạm vi để ở bảng thứ hai.</p></div>
+<div class="tbl"><table>
+<thead><tr><th>Chỗ</th><th>Trước</th><th>Bây giờ</th><th>Vì sao tốt hơn</th></tr></thead>
+<tbody>
+<tr><td>Nút nổi khi mới dùng</td><td>Chỉ có dấu +</td><td>Hiện chữ "Mở bài" bên cạnh dấu + cho tới khi người dùng mở bài đầu tiên, sau đó thu về dấu +</td><td>Giải quyết rủi ro người mới không hiểu dấu + nghĩa là gì <span class="tag xn">Đã xác nhận</span></td></tr>
+<tr><td>Hôm nay, người mới</td><td>Chưa vẽ</td><td>Một câu tiếng Anh có dấu tô làm "hình minh họa" bằng chữ, nói rõ lưu hôm nay thì ngày mai có thẻ ôn</td><td>Thân thiện mà không cần ảnh minh họa (Bản 0 không dùng ảnh minh họa)</td></tr>
+<tr><td>Hôm nay</td><td>Khối Ôn đứng đầu, danh sách 3 bài đang đọc kèm phần trăm</td><td>Một thẻ Đọc tiếp kèm câu bạn dừng lại, vạch mảnh không số; khối Gặp lại khung viền, hiện 3 từ không kèm nghĩa (0.5)</td><td>Vào app là đọc tiếp; ôn thành lời mời, không thành việc còn nợ (báo cáo "Đọc và ôn thú vị")</td></tr>
+<tr><td>Cuối bài</td><td>Một dòng "Hết bài"</td><td>Khối Xong bài: từ đã lưu gặp lại trong bài, từ mới lưu, mời Gặp lại (0.5)</td><td>Khoảnh khắc đáng vui nhất của sản phẩm hiện ra đúng lúc, không cắt ngang việc đọc</td></tr>
+<tr><td>Thẻ ôn</td><td>Một thẻ phẳng</td><td>Hai lớp thẻ mờ phía sau, bo 24</td><td>Cảm giác "chồng thẻ" quen thuộc của ứng dụng ôn hiện đại; cho biết còn thẻ</td></tr>
+<tr><td>Đang mở bài</td><td>Vòng xoay</td><td>Khung xương có hình bài đọc (tiêu đề, dòng chữ) và vạch tải chạy</td><td>Thấy nhanh hơn và biết trước bài sẽ hiện thế nào</td></tr>
+<tr><td>Sổ từ, Lịch sử</td><td>Danh sách phẳng</td><td>Nhóm nhẹ theo thời gian (tiêu đề nhỏ, không màu, không số đếm); Sổ từ có lựa chọn sắp xếp A–Z; không hiện nhãn "đến hạn" trong danh sách</td><td>Dễ quét mà không biến Sổ từ thành danh sách việc tồn đọng (sửa ở 0.3, sau nghiên cứu)</td></tr>
+<tr><td>Cài đặt</td><td>Hàng phẳng có đường kẻ</td><td>Khối bo góc theo nhóm, có biểu tượng nét mảnh và giá trị hiện tại bên phải</td><td>Dễ quét, hiện đại; người dùng thấy cài đặt đang ở đâu mà không phải mở</td></tr>
+<tr><td>Quyền riêng tư</td><td>Đoạn văn</td><td>Ba hàng: "Trên máy này", "Gửi đi khi bạn đồng ý", "Không bao giờ gửi"</td><td>Nói rõ bằng cấu trúc thay vì chữ dài; đúng nguyên tắc minh bạch dữ liệu</td></tr>
+<tr><td>Kết thúc lượt Gặp lại</td><td>Ba ô số</td><td>"Bạn nhớ 4 trên 5 từ", một từ "đang thành của bạn", viên chữ cho từng từ, nút Đọc tiếp; thẻ cuối lượt là từ nhớ chắc nhất (0.5)</td><td>Kết thúc bằng một lần đúng; phản hồi cụ thể thay cho điểm số</td></tr>
+<tr><td>Tùy chỉnh hiển thị</td><td>Nút chữ</td><td>Thanh trượt cỡ chữ, thẻ "Aa" vẽ bằng chính phông chữ, ô tròn màu nền</td><td>Chọn bằng mắt thay vì đọc tên phông</td></tr>
+<tr><td>Nút</td><td>Bo 10</td><td>Bo 12; nút nhỏ cao 40 bo 10; vùng chạm luôn 48 (NFR-15)</td><td>Cân với các khối bo 20–24</td></tr>
+<tr><td>Thang và token (0.6)</td><td>Cỡ chữ lẻ 11,5–15,5; lề 22; bo 8–26; ba kiểu bóng</td><td>Một tệp token sinh CSS và Dart; 13 cỡ chữ, khoảng cách bội số 4, 6 mức bo cộng bo tròn, 2 mức độ nổi</td><td>Ba nguồn không còn lệch; dev dùng thẳng tệp Dart</td></tr>
+<tr><td>Tương phản (0.6)</td><td>Nhãn thanh dưới, chữ nhỏ 2,88:1</td><td>Dùng màu chữ phụ 5,33:1; màu nhạt nhất chỉ còn cho mũi tên trang trí</td><td>Đạt WCAG AA trên ba nền</td></tr>
+<tr><td>Nhớ, Chưa nhớ (0.6)</td><td>Nhớ nền xanh đậm, Chưa nhớ nền xám</td><td>Cùng độ nặng; Nhớ nền xanh nhạt có dấu tích</td><td>Đúng YC-5.7: không nghiêng người dùng về phía bấm Nhớ</td></tr>
+<tr><td>Lời văn</td><td>Chưa đồng nhất</td><td>Xưng "bạn"; nút bắt đầu bằng động từ ("Đọc tiếp", "Xuất sổ từ"); câu ngắn, không thuật ngữ</td><td>Giọng bình tĩnh, gần gũi</td></tr>
+<tr><td>Khung xem trên điện thoại</td><td>Bị cắt dưới 390 điểm</td><td>Màn co giãn đúng tỷ lệ theo bề rộng</td><td>Xem trọn vẹn trên điện thoại thật</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:28px">Đã cân nhắc nhưng không làm</h3>
+<div class="tbl"><table>
+<thead><tr><th>Ý tưởng</th><th>Vì sao chưa làm</th></tr></thead>
+<tbody>
+<tr><td>Chuỗi ngày, biểu đồ tiến bộ, mục tiêu trên Hôm nay</td><td>Thuộc F5, F6, F10 của Bản 1; Bản 0 chỉ kiểm chứng vòng lặp đọc, lưu, ôn</td></tr>
+<tr><td>Hiệu ứng ăn mừng khi xong phiên</td><td>Quyết định cùng F5 ở Bản 1, kèm tùy chọn tắt</td></tr>
+<tr><td>Ảnh đại diện thật của trang (favicon), ảnh bìa bài</td><td>Cần tải mạng và lưu trữ; ô chữ cái đủ nhận ra bài</td></tr>
+<tr><td>Hình minh họa ở trạng thái trống</td><td>Đã quyết định không dùng ở Bản 0; dùng chữ có dấu tô thay thế</td></tr>
+<tr><td>Kính mờ (blur) cho thanh trên, thanh dưới</td><td>Đẹp nhưng tốn hiệu năng trên máy 3 GB RAM (NFR-7) và khác nhau giữa Android, iOS</td></tr>
+</tbody></table></div>
+</section>
+
+<div class="controls" role="group" aria-label="Tùy chọn xem">
+  <span>Giao diện:</span>
+  <button type="button" data-m="light" aria-pressed="true">Sáng</button>
+  <button type="button" data-m="dark" aria-pressed="false">Tối</button>
+  <span>Chú thích:</span>
+  <button type="button" data-c="on" aria-pressed="true">Hiện số</button>
+  <button type="button" data-c="off" aria-pressed="false">Ẩn số</button>
+  <span class="jump" id="jump"></span>
+</div>
+
+<div id="groups"></div>
+
+<section>
+<h2>Danh sách đầy đủ</h2>
+<div class="tbl"><table>
+<thead><tr><th>Mã</th><th>Màn hình</th><th>Nhóm</th><th>Có trong trang này</th></tr></thead>
+<tbody id="inv"></tbody></table></div>
+</section>
+
+<section>
+<h2>Cần bạn xác nhận</h2>
+<div class="tbl"><table>
+<thead><tr><th>#</th><th>Điểm</th><th>Gợi ý</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Tên Gaplai: kiểm tra trên App Store, Google Play, tên miền và nhãn hiệu trước khi dùng công khai</td><td>Bạn tự kiểm tra; tôi chưa thấy trùng qua tìm kiếm web</td></tr>
+<tr><td>2</td><td>Lời văn chính sách ở ST-04 là bản nháp minh họa</td><td>Luật sư xem trước Bản 0 (quyết định #56)</td></tr>
+<tr><td>3</td><td>Gặp lại đứng sau Đọc tiếp có làm giảm số phiên ôn không</td><td>Theo dõi nơi bắt đầu phiên ôn ở nhóm thử; nếu thấp hơn kỳ vọng thì đảo thứ tự (quyết định #74)</td></tr>
+</tbody></table></div>
+<div class="note"><p><b>Bước tiếp theo đề xuất:</b> (1) gom toàn bộ câu chữ tiếng Việt trong 31 khung này vào một bảng chữ để thống nhất và giao cho luật sư phần liên quan; (2) thử prototype tương tác 0.3 (đã cập nhật theo bản này) với 5 người trên điện thoại thật cùng các buổi phỏng vấn Giai đoạn 0. Bàn giao cho Flutter vẫn chờ sau Cổng 1.</p></div>
+</section>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- biểu tượng nét mảnh kiểu Lucide (vẽ lại) ---------- */
+var P={
+ back:'<path d="M15 18l-6-6 6-6"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',chev:'<path d="M9 6l6 6-6 6"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="M5 12l5 5 9-10"/>',
+ aa:'<path d="M4 19l5-14 5 14M6 14h6M15 19l3-8 3 8M16 17h4"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',
+ today:'<rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/>',
+ book:'<path d="M2 4h6a4 4 0 014 4v13a3 3 0 00-3-3H2zM22 4h-6a4 4 0 00-4 4v13a3 3 0 013-3h7z"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ share:'<path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>',
+ link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+ clip:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3a1 1 0 011-1h4a1 1 0 011 1v1"/>',
+ download:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+ wifi:'<path d="M2 8.8a15 15 0 0120 0M5 12.4a10 10 0 0114 0M8.5 15.9a5 5 0 017 0M12 19.5h.01"/>',
+ device:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',ban:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+ lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',alert:'<path d="M12 3.5l9 16h-18z"/><path d="M12 10v4M12 17h.01"/>',
+ trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',
+ doc:'<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+ trans:'<path d="M4 5h8M8 3v2M5 9c1.5 3 4 5 7 6M11 5c-1 4-3 7-7 9M13 21l4-9 4 9M14.5 18h5"/>',
+ refresh:'<path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+ ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>',
+ sparkle:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>'
+};
+function ic(n,c){return '<svg class="ico'+(c?' '+c:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[n]+'</svg>';}
+var PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+var MORE='<svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>';
+var SB='<div class="sb"><span>9:41</span><span class="r"><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/></svg></span></div>';
+var HB='<div class="hb"><i></i></div>';
+var COL={W:"#3D6B8F",D:"#5B6B3D",S:"#7A4E8C",B:"#8C6A3D",H:"#3D8C7A",N:"#5A5A8C"};
+function fav(l,st){return '<span class="fav"'+(st?' style="'+st+';background:'+COL[l]+'"':' style="background:'+COL[l]+'"')+'>'+l+'</span>';}
+function nav(a){var t=[["today","Hôm nay"],["book","Sổ từ"],["clock","Lịch sử"]];return '<div class="nav">'+t.map(function(x,i){return '<div'+(i===a?' class="on"':'')+'>'+ic(x[0])+x[1]+'</div>';}).join("")+'</div>';}
+function fab(ext){return ext?'<div class="fab ext">'+ic("plus")+'Mở bài</div>':'<div class="fab">'+ic("plus")+'</div>';}
+function appIco(sz){return '<span class="appico" style="width:'+sz+'px;height:'+sz+'px"><svg viewBox="0 0 120 120" width="'+sz+'" height="'+sz+'" aria-hidden="true"><rect x="22" y="40" width="20" height="8" rx="4" fill="#FFFFFF" opacity=".55"/><rect x="50" y="30" width="48" height="28" rx="7" fill="#FFF1C2"/><rect x="50" y="56" width="48" height="5" rx="2.5" fill="#B7791F"/><rect x="22" y="76" width="76" height="8" rx="4" fill="#FFFFFF" opacity=".55"/><rect x="22" y="92" width="44" height="8" rx="4" fill="#FFFFFF" opacity=".55"/></svg></span>';}
+function cm(n,x,y){return '<span class="cm" style="left:'+x+'px;top:'+y+'px">'+n+'</span>';}
+function play(){return '<span class="play">'+PLAY+'</span>';}
+function prog(p){return '<div class="pb"><div class="pbar"><i style="width:'+p+'%"></i></div><span class="pct">'+p+'%</span></div>';}
+function art(l,t,s,p,more){return '<div class="ar">'+fav(l)+'<div class="m"><div class="t">'+t+'</div><div class="s">'+s+'</div>'+(p==null?'':prog(p))+'</div>'+(more?'<span class="ib mo">'+MORE+'</span>':'')+'</div>';}
+var ROWS={
+ remote:function(more){return art("W","Remote work, five years on","worknotes.example · 3 từ đã lưu",40,more);},
+ fetch:function(more){return art("D","Getting started with the Fetch API","devnotes.example · 1 từ đã lưu",12,more);},
+ ghost:function(more){return art("S","The ghost in the lighthouse, chapter 4","storyhub.example · 1 từ đã lưu",68,more);}
+};
+/* bài Remote work: cur = câu đang tra */
+function remote(cur,on){
+ function c(k,s){return cur===k?'<span class="cur">'+s+'</span>':s;}
+ var neg='<mark class="hl'+(on==="neg"?' on':'')+'">negotiate</mark>';
+ return '<h1>Remote work, five years on</h1><div class="src">'+fav("W")+'worknotes.example · 4 phút đọc</div>'+
+ '<p>Five years after offices emptied, many teams have settled into a new rhythm. '+c("neg",'Employees now '+neg+' their working hours with managers, and most prefer a flexible <mark class="hl">schedule</mark> over fixed office time.')+'</p>'+
+ '<p>Last spring, the company <mark class="hl">rolled out</mark> a policy that lets staff choose two office days a week. Managers were reluctant at first, but the results surprised them.</p>'+
+ '<p>'+c("saw",'In a recent <span class="lnk">survey</span>, staff said they '+(on==="saw"?'<span style="background:var(--a-hl-press);border-radius:3px;padding:0 2px">saw</span>':'saw')+' fewer interruptions and finished deep work faster.')+' Some still miss the small talk, and video calls on Zoom have not fully replaced it.</p>'+
+ '<p>The hardest part, one manager said, is to <mark class="hl">figure out</mark> when a team truly needs to meet in person. '+c("hyb",(on==="hyb"?'<span style="text-decoration:underline;text-decoration-color:var(--a-accent);text-decoration-thickness:2px;text-underline-offset:3px">Hybridity</span>':'Hybridity')+', it turns out, is a skill that teams have to practice.')+'</p>';
+}
+function rbar(title,p){return '<div class="topbar"><span class="ib">'+ic("back")+'</span><span class="t m">'+title+'</span><span class="ib">'+ic("aa")+'</span></div><div class="rprog"><i style="width:'+p+'%"></i></div>';}
+/* thẻ Đọc tiếp, khối Gặp lại (0.5) */
+function wc(a){return a.map(function(w){return '<span class="wchip">'+w+'</span>';}).join("");}
+function contX(l,t,src,lead,q,p,btn,bc){return '<div class="cont"><div class="hd"><span class="over">Đọc tiếp</span><span class="ib">'+MORE+'</span></div><div class="ti">'+fav(l)+'<div><b>'+t+'</b><span>'+src+'</span></div></div>'+
+ '<div class="q read"><small>'+lead+'</small>'+q+'</div><div class="pbar"><i style="width:'+p+'%"></i></div><div class="btn '+(bc||"pri")+'">'+btn+'</div></div>';}
+function cont(lead){return contX("W","Remote work, five years on","worknotes.example",lead,'Last spring, the company <mark class="hl">rolled out</mark> a policy that lets staff choose two office days a week.',40,"Đọc tiếp");}
+function meet(n,dur,ws,more){return '<div class="meet"><div class="t"><b>Gặp lại '+n+' từ</b><span>'+dur+'</span></div><div class="ws">'+wc(ws)+(more?'<span class="more">và '+more+' từ nữa</span>':'')+'</div><div class="sub"><span class="favs">'+fav("W")+fav("D")+fav("H")+'</span>từ 3 bài bạn đã đọc</div><div class="btn sec" style="display:inline-flex;padding:0 24px">Bắt đầu</div></div>';}
+
+/* 0.8 */
+var HMH='<div class="hm-h"><h1 class="lt">Hôm nay</h1><span class="ib">'+ic("gear")+'</span></div><div class="hm-d">Thứ Tư, 14 tháng 10</div>';
+var NEGH='<div class="wh"><div><div class="w">negotiate</div><div class="ipa">/nɪˈɡoʊʃieɪt/</div></div>'+play()+'</div><div class="senses"><div class="over" style="margin-bottom:4px">Động từ</div><div class="sense on"><span class="dot"></span><div><div class="v">thương lượng, đàm phán</div></div></div></div>';
+var SORT='<span style="display:flex;align-items:center;gap:2px;font-size:14px;font-weight:500;color:var(--a-ink-2);padding:8px 12px">Mới nhất<span style="display:inline-grid;transform:rotate(90deg)">'+ic("chev","xs")+'</span></span>';
+function hsHead(full){return '<div class="hm-h" style="padding-bottom:4px"><h1 class="lt">Lịch sử</h1>'+(full?'<span style="display:flex;margin-right:-4px"><span class="ib">'+ic("search")+'</span><span class="ib">'+MORE+'</span></span>':'<span class="ib"></span>')+'</div>';}
+function rvTop(n,done){return '<div class="rvt"><span class="ib">'+ic("x")+'</span><span class="c">Còn '+n+' từ</span><span class="ib">'+MORE+'</span></div><div class="rvp">'+[0,1,2,3,4].map(function(i){return '<i'+(i<done?' class="d"':'')+'></i>';}).join("")+'</div>';}
+var RVBACK='<div class="rvb"><div class="deck"><div class="card back"><div class="wh"><div><div class="w">roll out</div><div class="ipa" style="font-size:14px;margin-top:4px">/roʊl aʊt/ · cụm động từ</div></div>'+play()+'</div><div class="mean">triển khai, tung ra (sản phẩm, chính sách)</div><div class="ctx">Last spring, the company <mark class="hl">rolled out</mark> a policy that lets staff choose two office days a week.</div><div class="tl"><span>rolled out: quá khứ của roll out</span><b>Dịch câu</b></div><div class="srcl">'+ic("ext","xs")+'<span>worknotes.example · Remote work, five years on</span></div></div></div></div>'+
+ '<div class="grade"><div class="g"><div class="btn neu">'+ic("refresh","s")+'Chưa nhớ</div><small>Quay lại cuối lượt</small></div><div class="g"><div class="btn okq">'+ic("check","s")+'Nhớ</div><small>Gặp lại sau 3 ngày</small></div></div>';
+var RVFRONT_Q='<div class="lab">'+fav("W")+'Remote work, five years on · 6 ngày trước</div>';
+var RVHINT='<div class="hint">'+ic("sparkle","xs")+'Nghĩ thử nghĩa trước khi lật. Đoán sai cũng giúp nhớ lâu hơn.</div>';
+function srcap(t){return '<div class="srcap">'+t+'</div>';}
+function picks(a){return a.map(function(w){var c=w[1]||"";return '<span'+(c?' class="'+c+'"':'')+'>'+w[0]+(c.indexOf("ph")>=0?'<small>cụm</small>':'')+'</span>';}).join("");}
+/* cỡ chữ hệ thống: phóng chữ giao diện theo hệ số k như TextScaler của ứng dụng.
+   Quy tắc (Hệ thống thiết kế 0.3, Tiếp cận): cỡ mới = min(cỡ × k, max(cỡ × 1,5, 32)); nhãn thanh dưới tối đa 1,3;
+   chữ bài đọc, ô chữ cái, biểu tượng và thanh trạng thái không đổi. */
+function scaleText(app,k){
+ var els=[].slice.call(app.querySelectorAll("*")),o=[];
+ els.forEach(function(el){
+  if(el.closest("svg,.sb,.hb,.art,.fav,.appico,.play,.grab,.cm")){o.push(null);return;}
+  var cs=getComputedStyle(el),f=parseFloat(cs.fontSize),lh=cs.lineHeight;
+  o.push([f,lh==="normal"?null:parseFloat(lh)/f]);
+ });
+ els.forEach(function(el,i){
+  var x=o[i];if(!x)return;
+  var kk=el.closest(".nav")?Math.min(k,1.3):k,nf=Math.min(x[0]*kk,Math.max(x[0]*1.5,32));
+  el.style.fontSize=nf.toFixed(1)+"px";
+  if(x[1])el.style.lineHeight=Math.max(x[1],1.2).toFixed(2);
+ });
+}
+
+/* ---------- định nghĩa màn ---------- */
+var G=[];
+function grp(id,title,desc,items){G.push({id:id,title:title,desc:desc,items:items});}
+
+/* ===== 1. Bắt đầu sử dụng ===== */
+grp("g1","Bắt đầu sử dụng","Hai màn giới thiệu, rồi vào thẳng bài mẫu để lưu từ đầu tiên. Người bỏ qua về Hôm nay ở trạng thái người mới.",[
+{id:"OB-01",n:"Giới thiệu và xin đồng ý",html:SB+'<div class="ob"><div class="brand">'+appIco(28)+'Gaplai</div><h1>Đọc bài bạn thích.<br>Nhớ từ bạn gặp.</h1><div class="demo"><div class="read">Employees <mark class="hl">negotiate</mark> their working hours with managers.</div><div class="bub"><span class="play" style="width:32px;height:32px">'+PLAY+'</span><span><b>negotiate</b> · thương lượng, đàm phán</span></div></div>'+
+ '<div class="pts"><div>'+ic("device")+'<span><b>Dữ liệu học tập nằm trên máy.</b> Sổ từ, lịch Gặp lại và bài đã đọc chỉ lưu trên điện thoại này.</span></div><div>'+ic("chart")+'<span><b>Cho phép gửi sự kiện sử dụng?</b> Ví dụ “đã lưu một từ”, “đã xong một lượt Gặp lại”. Không kèm nội dung bài, câu, từ hay link.</span></div><div>'+ic("lock")+'<span>Từ chối vẫn dùng đủ mọi tính năng. Đổi ý bất cứ lúc nào trong Cài đặt.</span></div></div>'+
+ '<div class="acts"><div class="btn neu">Đồng ý gửi sự kiện</div><div class="btn neu">Không đồng ý</div><div class="btn ter" style="height:36px;font-size:14px">Đọc chính sách quyền riêng tư</div></div><div class="dots" style="margin-top:8px"><i class="on"></i><i></i></div></div>'+HB,
+ cm:[[18,62],[18,112],[16,236],[14,420],[14,690]],
+ lg:["Biểu tượng và tên ứng dụng ngay đầu: người mới biết mình đang ở đâu.","Tiêu đề 29/700, nói giá trị trước khi xin bất cứ điều gì.","Câu mẫu có dấu tô và nghĩa: thấy ngay sản phẩm làm gì, gặp chữ ký thị giác lần đầu.","Ba ý về dữ liệu; phần đậm để lướt.","Hai nút trung tính cùng cỡ, không nút nào màu đỏ: không dồn người dùng đồng ý (YC-6.1)."]},
+{id:"OB-01",st:"đồng ý lại",n:"Xin đồng ý lại khi chính sách đổi",html:SB+'<div class="ob"><div class="brand">'+appIco(28)+'Gaplai</div><h1 style="font-size:26px;margin-bottom:12px">Chính sách quyền riêng tư đã thay đổi</h1>'+
+ '<p class="lead" style="margin:0 0 12px">Bản 1.1 thay đổi những gì ứng dụng gửi đi khi bạn đồng ý:</p>'+
+ '<div class="chg"><div>'+ic("plus","s")+'<span>Thêm phiên bản hệ điều hành vào sự kiện sử dụng, để tìm lỗi chỉ xảy ra trên một số máy.</span></div></div>'+
+ '<div class="pts"><div>'+ic("chart")+'<span>Ví dụ “đã lưu một từ”, “đã xong một lượt Gặp lại”. Không kèm nội dung bài, câu, từ hay link.</span></div><div>'+ic("lock")+'<span>Bạn chọn lại để tiếp tục. Từ chối vẫn dùng đủ mọi tính năng.</span></div></div>'+
+ '<div class="acts"><div class="btn neu">Đồng ý gửi sự kiện</div><div class="btn neu">Không đồng ý</div><div class="btn ter" style="height:36px;font-size:14px">Đọc chính sách quyền riêng tư</div></div></div>'+HB,
+ cm:[[2,128],[2,206],[2,270],[2,366],[2,690]],
+ lg:["Màn rút gọn cùng khung với OB-01, bỏ câu mẫu và chấm bước: người dùng đã biết ứng dụng. Chỉ hiện khi bản chính sách mới đổi loại dữ liệu gửi đi; sửa câu chữ thì không hỏi lại (YC-6.11).","Câu mở nói phiên bản chính sách mới.","Chỉ liệt kê điều thay đổi, lấy từ ghi chú phiên bản chính sách. Câu ở đây là ví dụ.","Nhắc lại phạm vi gửi và quyền từ chối.","Hai nút trung tính như OB-01. Chọn xong ghi bản ghi đồng ý mới với bản 1.1. Đồng ý thì gửi consent_changed (#85); không đồng ý thì dừng gửi và xóa hàng đợi (YC-6.4)."]},
+{id:"OB-02",n:"Hướng dẫn mở bài",html:SB+'<div class="ob" style="padding-top:4px"><div class="obtop"><div class="dots"><i class="on"></i><i class="on"></i></div><span class="sk">Bỏ qua</span></div><h1 style="margin-top:8px;margin-bottom:8px">Mở bài từ bất kỳ đâu</h1><p class="lead">Đang đọc trên trình duyệt, Facebook hay Zalo? Bấm <b style="color:var(--a-ink)">Chia sẻ</b>, rồi chọn Gaplai.</p>'+
+ '<div class="segc"><span class="on">Android</span><span>iPhone</span></div>'+
+ '<div class="shareill"><div class="lp">'+fav("W","width:30px;height:30px;border-radius:10px;font-size:12px")+'<div><b>Remote work, five years on</b>worknotes.example</div></div><div class="apps"><div><i></i>Zalo</div><div><i></i>Messenger</div><div class="me">'+appIco(52)+'Gaplai</div><div><i></i>Gmail</div></div></div>'+
+ '<ol class="steps"><li><span class="n">1</span><span><b>Bấm Chia sẻ</b> ở ứng dụng bạn đang đọc.</span></li><li><span class="n">2</span><span><b>Chọn Gaplai.</b> Bài mở ngay ở chế độ đọc.</span></li><li><span class="n">3</span><span><b>Chạm một từ</b> để xem nghĩa và lưu.</span></li></ol>'+
+ '<div class="linkq">Không thấy Gaplai trong danh sách? '+ic("chev","s")+'</div>'+
+ '<div class="acts" style="margin-top:auto"><div class="btn pri">Thử với bài mẫu</div></div></div>'+HB,
+ cm:[[322,54],[16,212],[322,370],[16,500],[16,628]],
+ lg:["Bỏ qua ở góc trên, nhỏ: tôn trọng người đã biết cách dùng.","Chuyển Android, iPhone: hình và các bước đổi theo nền tảng (iPhone ghi bước tự mở ứng dụng).","Hình duy nhất của Bản 0: bảng Chia sẻ thu nhỏ, Gaplai có vòng đỏ. Ứng dụng khác chỉ là ô xám, không vẽ logo thương hiệu.","Ba bước đánh số, mỗi bước bắt đầu bằng động từ đậm.","Lối giúp khi ứng dụng bị ẩn trong bảng Chia sẻ (YC-7.3)."]},
+{id:"HM-01",st:"người mới",n:"Hôm nay, người mới",html:SB+'<div class="body"><div class="hm-h"><h1 class="lt">Hôm nay</h1><span class="ib">'+ic("gear")+'</span></div><div class="hm-d">Thứ Tư, 14 tháng 10</div>'+
+ '<div class="hero2" style="padding:16px 20px"><div class="read" style="margin:0 0 8px">Từ bạn <mark class="hl">lưu</mark> hôm nay, ngày mai bạn sẽ gặp lại.</div><p>Gặp lại bằng chính câu bạn đã đọc, khoảng 2 phút mỗi ngày.</p></div>'+
+ '<div style="height:12px"></div>'+contX("B","Reading what you enjoy","Bài mẫu · 1 phút đọc","Câu đầu bài",'Learning a language takes time and practice.',0,"Bắt đầu đọc","sec")+
+ '<div class="tips" style="padding-top:2px"><div>'+ic("share","s")+'<span><b>Bài của bạn:</b> đang đọc trên trình duyệt, bấm Chia sẻ, chọn Gaplai. Có link thì bấm Mở bài.</span></div></div>'+
+ fab(true)+'</div>'+nav(0)+HB,
+ cm:[[2,150],[2,330],[2,560],[226,668]],
+ lg:["Chưa có từ nào để Gặp lại nên chưa có khối Gặp lại. Thay vào đó là một câu có dấu tô nói đúng vòng lặp: lưu hôm nay, gặp lại ngày mai.","Bài mẫu nằm ở thẻ Đọc tiếp. Bài chưa đọc nên thẻ hiện câu đầu bài và nút \"Bắt đầu đọc\" (YC-8.9). Nút viền để nút nổi \"Mở bài\" là thứ đỏ duy nhất.","Một dòng chỉ cách mở bài của chính mình (YC-8.1).","Nút nổi có chữ \"Mở bài\" cho tới khi người dùng mở bài đầu tiên, rồi thu về dấu + (quyết định #61)."]}
+]);
+
+/* ===== 2. Hôm nay và mở bài ===== */
+grp("g2","Hôm nay và mở bài","Hôm nay mở bằng đúng một bài để đọc tiếp; Gặp lại là lời mời đứng sau. Quay lại trong 30 phút thì vào thẳng bài (YC-8.8). Mở bài mới qua nút nổi hoặc Chia sẻ.",[
+{id:"HM-01",n:"Hôm nay",html:SB+'<div class="body"><div class="hm-h"><h1 class="lt">Hôm nay</h1><span class="ib">'+ic("gear")+'</span></div><div class="hm-d">Thứ Tư, 14 tháng 10</div>'+
+ cont("Bạn dừng ở đây")+meet(5,"khoảng 2 phút",["negotiate","roll out","schedule"],2)+fab()+'</div>'+nav(0)+HB,
+ cm:[[310,150],[2,206],[2,272],[2,370],[2,452],[134,452]],
+ lg:["Một thẻ duy nhất cho bài đọc gần nhất. Không còn danh sách 3 bài dở; các bài khác nằm ở Lịch sử. Menu ⋯ có \"Không đọc tiếp bài này\".","Ô chữ cái, tiêu đề, nguồn: nhận ra bài trong một liếc mắt.","Câu bạn dừng lại, in bằng phông đọc, có gạch dọc màu dấu tô: nhắc lại mạch bài và gợi muốn đọc tiếp.","Vạch tiến độ mảnh, không có phần trăm. Nút chính duy nhất trên màn là Đọc tiếp.","\"Gặp lại 5 từ\" thay \"Ôn hôm nay\": khung viền, nút viền, là lời mời chứ không phải việc phải làm. Ba từ hiện bằng dấu tô, không kèm nghĩa, để gợi tò mò \"mình còn nhớ không\".","Số trên khối vẫn là số từ của lượt sắp mở (YC-5.14), không phải tổng tồn."]},
+{id:"HM-01",st:"menu thẻ Đọc tiếp",n:"Tùy chọn của thẻ Đọc tiếp",html:SB+'<div class="body">'+HMH+cont("Bạn dừng ở đây")+meet(5,"khoảng 2 phút",["negotiate","roll out","schedule"],2)+'<div class="scrim d"></div>'+
+ '<div class="sheet"><div class="grab"><i></i></div><div class="shb"><div style="display:flex;gap:12px;align-items:center;padding:4px 0 12px">'+fav("W")+'<div style="font-weight:600;font-size:17px;line-height:1.3">Remote work, five years on</div></div>'+
+ '<div class="mrow"><span class="m">Không đọc tiếp bài này<small>Bài rời thẻ Đọc tiếp, vẫn nằm trong Lịch sử</small></span></div>'+
+ '<div class="mrow"><span class="m">Xem các bài khác trong Lịch sử</span>'+ic("chev","s")+'</div></div><div style="height:8px"></div>'+HB+'</div></div>',
+ cm:[[2,654],[2,706],[2,776]],
+ lg:["Nút ⋯ của thẻ mở tấm trượt ngắn; đầu tấm nhắc lại bài.","\"Không đọc tiếp bài này\": bài rời thẻ ngay, trạng thái ở Lịch sử giữ nguyên; thanh Hoàn tác ghi \"Đã bỏ khỏi Đọc tiếp. Bài vẫn ở Lịch sử.\" Thẻ chuyển sang bài thỏa điều kiện kế tiếp, nếu không có thì thành lời mời mở bài (YC-8.9). Gửi continue_dismissed.","Lối sang Lịch sử để chọn bài khác."]},
+{id:"HM-01",st:"quay lại sau 5 ngày",n:"Hôm nay sau 5 ngày vắng",html:SB+'<div class="body"><div class="hm-h"><h1 class="lt">Hôm nay</h1><span class="ib">'+ic("gear")+'</span></div><div class="hm-d">Thứ Hai, 19 tháng 10 · Chào bạn quay lại</div>'+
+ cont("Lần trước bạn dừng ở đây")+meet(10,"khoảng 3 phút",["negotiate","hesitate","deploy"],7)+fab()+'</div>'+nav(0)+HB,
+ cm:[[300,99],[2,272],[2,452],[2,562]],
+ lg:["Một lời chào trung tính. Không nói bạn đã vắng bao lâu, không \"bạn đã bỏ lỡ\", không chuỗi ngày bị đứt.","Bài vẫn ở thẻ Đọc tiếp vì mới đọc 6 ngày trước. Bài quá 7 ngày không mở sẽ tự rời thẻ, chỉ còn ở Lịch sử; khi đó thẻ thành lời mời mở bài.","Lượt đầu sau khi vắng từ 3 ngày chỉ 10 từ (đề xuất), nhẹ hơn 20: một khởi đầu mới dễ bước vào. Phần còn lại trải sang các ngày sau (YC-5.9).","Không có con số tồn đọng ở bất kỳ đâu (YC-8.7)."]},
+{id:"HM-01",st:"không có việc",n:"Hôm nay khi không có bài, không có từ",html:SB+'<div class="body"><div class="hm-h"><h1 class="lt">Hôm nay</h1><span class="ib">'+ic("gear")+'</span></div><div class="hm-d">Thứ Tư, 14 tháng 10</div>'+
+ '<div class="cont"><div class="over" style="margin:4px 0 8px">Đọc gì hôm nay?</div><div style="font-size:15px;line-height:1.5;color:var(--a-ink-2);margin-bottom:12px">Đang đọc trên trình duyệt hay mạng xã hội? Bấm Chia sẻ, chọn Gaplai. Có link thì bấm nút + để dán.</div><div class="btn ter sm" style="justify-content:flex-start;padding:0">Mở bài mẫu</div></div>'+
+ '<div class="sline">'+ic("check","s")+'<span>Hôm nay chưa có từ nào cần gặp lại.</span></div>'+fab()+'</div>'+nav(0)+HB,
+ cm:[[2,148],[2,262],[300,700]],
+ lg:["Không có bài đọc trong 7 ngày nên chỗ của thẻ Đọc tiếp là lời mời mở bài, cùng khung và lề với thẻ (YC-8.9).","Không có từ đến lượt: một dòng, dấu tích xanh, không số đếm, không nút (YC-8.1).","Nút nổi là hành động chính duy nhất trên màn."]},
+{id:"HM-01",st:"mất mạng",n:"Hôm nay khi mất mạng",html:SB+'<div class="body"><div class="hm-h"><h1 class="lt">Hôm nay</h1><span class="ib">'+ic("gear")+'</span></div><div class="hm-d">Thứ Tư, 14 tháng 10<span class="offp">'+ic("wifi","xs")+'Ngoại tuyến</span></div>'+
+ cont("Bạn dừng ở đây")+meet(5,"khoảng 2 phút",["negotiate","roll out","schedule"],2)+fab()+'</div>'+nav(0)+HB,
+ cm:[[262,98],[2,272],[2,452]],
+ lg:["Viên \"Ngoại tuyến\" chỉ để biết, không chặn gì (Hệ thống thiết kế, OfflineNotice).","Bài đã mở đọc tiếp được khi mất mạng (NFR-5).","Gặp lại chạy hoàn toàn trên máy. Chỉ mở bài mới mới cần mạng; lỗi hiện ngay tại ô dán link."]},
+{id:"HM-01",st:"ô dán link",n:"Hôm nay khi Mở bài nhanh là ô dán link",html:SB+'<div class="body">'+HMH+cont("Bạn dừng ở đây")+'<div class="sline">'+ic("check","s")+'<span>Hôm nay chưa có từ nào cần gặp lại.</span></div>'+
+ '<div style="padding:20px 16px 0"><div class="field">'+ic("link","s")+'<span>Dán link bài báo, blog, truyện</span><span class="btn ter" style="height:36px">Dán</span></div>'+
+ '<div class="clipr">'+ic("clip","s")+'<div class="m"><small>Link vừa sao chép</small><span>devnotes.example/fetch-api</span></div><span class="btn sec sm">Mở</span></div></div></div>'+nav(0)+HB,
+ cm:[[330,700],[2,498],[300,548]],
+ lg:["Chọn \"Ô dán link trên Hôm nay\" trong Cài đặt thì nút nổi biến mất ở cả ba tab; đổi có hiệu lực ngay (YC-8.6).","Ô dán link nằm cuối màn, sau thẻ Đọc tiếp và khối Gặp lại (ở đây khối đã thu thành một dòng). Khi Hôm nay trống, ô lên đầu màn, nút trong ô thành nút chính và lời mời ghi \"Có link thì dán vào ô Mở bài.\"","Gợi ý link vừa sao chép dùng nút viền, vì Đọc tiếp vẫn là nút chính duy nhất trên màn."]},
+{id:"LN-01",n:"Mở bài (tấm trượt)",html:SB+'<div class="body"><div class="hm-h"><h1 class="lt">Hôm nay</h1><span class="ib">'+ic("gear")+'</span></div><div class="hm-d">Thứ Tư, 14 tháng 10</div>'+cont("Bạn dừng ở đây")+'<div class="scrim d"></div>'+
+ '<div class="sheet"><div class="grab"><i></i></div><div class="shb"><div class="sh-t"><b>Mở bài</b><span class="ib" style="margin-right:-12px">'+ic("x")+'</span></div>'+
+ '<div class="field f">'+ic("link","s")+'<span>Dán link bài báo, blog, truyện</span><span class="btn ter" style="height:36px">Dán</span></div>'+
+ '<div style="display:flex;gap:12px;align-items:center;background:var(--a-bg);border-radius:12px;padding:12px 12px 12px 12px;margin-top:12px">'+ic("clip","s")+'<div style="flex:1;min-width:0"><div style="font-size:13px;color:var(--a-ink-2)">Link vừa sao chép</div><div style="font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">devnotes.example/fetch-api</div></div><span class="btn pri sm">Mở</span></div>'+
+ '<div class="tips" style="padding:16px 2px 4px"><div>'+ic("share","s")+'<span>Đang đọc trên trình duyệt? Bấm <b>Chia sẻ</b>, chọn Gaplai. Không cần sao chép link.</span></div></div>'+
+ '<div class="btn ter" style="justify-content:flex-start;padding:0">Mở bài mẫu</div></div>'+HB+'</div></div>',
+ cm:[[16,516],[16,592],[16,668],[16,742]],
+ lg:["Ô dán link nhận tiêu điểm ngay khi tấm trượt mở; nút Dán ở cuối ô (iOS sẽ hỏi quyền dán).","Gợi ý link vừa sao chép thành một hàng có nút Mở: một chạm, không phải dán (YC-1.4).","Nhắc cách Chia sẻ vì đó vẫn là điểm vào chính.","Lối mở bài mẫu cho người chưa có bài nào."]},
+{id:"LN-01",st:"link sai",n:"Mở bài: lỗi tại ô dán link",html:SB+'<div class="body"><div class="hm-h"><h1 class="lt">Hôm nay</h1><span class="ib">'+ic("gear")+'</span></div><div class="hm-d">Thứ Tư, 14 tháng 10</div>'+cont("Bạn dừng ở đây")+'<div class="scrim d"></div>'+
+ '<div class="sheet"><div class="grab"><i></i></div><div class="shb"><div class="sh-t"><b>Mở bài</b><span class="ib" style="margin-right:-12px">'+ic("x")+'</span></div>'+
+ '<div class="field err">'+ic("link","s")+'<span style="color:var(--a-ink)">bai bao hom nay</span><span class="btn ter" style="height:36px">Xóa</span></div>'+
+ '<div class="help err" role="alert">'+ic("alert","xs")+'<span>Đây không phải link. Link thường bắt đầu bằng https://</span></div>'+
+ '<div class="tips" style="padding:16px 0 4px"><div>'+ic("share","s")+'<span>Đang đọc trên trình duyệt? Bấm <b>Chia sẻ</b>, chọn Gaplai. Không cần sao chép link.</span></div></div>'+
+ '<div class="btn ter" style="justify-content:flex-start;padding:0">Mở bài mẫu</div></div>'+HB+'</div></div>',
+ cm:[[2,512],[2,566],[2,640]],
+ lg:["Ô có lỗi đổi viền sang đỏ sẫm; nút trong ô thành \"Xóa\" để làm lại nhanh.","Lời báo ngay dưới ô, có biểu tượng và chữ, nói cách sửa; không hộp thoại, không đổi màn. Cùng chỗ này báo \"Chưa hỗ trợ PDF\" và \"Không có mạng\".","Gợi ý link vừa sao chép ẩn đi khi đang có lỗi, để màn không rối."]},
+{id:"EN-01",n:"Đang mở bài",html:SB+'<div class="topbar"><span class="ib">'+ic("x")+'</span><span class="t m">worknotes.example</span><span class="ib"></span></div><div class="indet"><i></i></div>'+
+ '<div style="padding:24px 20px 0;flex:1"><span class="skl" style="height:26px;width:92%"></span><span class="skl" style="height:26px;width:58%;margin-bottom:16px"></span><span class="skl" style="width:44%;height:12px;margin-bottom:28px"></span>'+
+ [96,100,88,94,62,0,100,90,97,70,0,94,99,56].map(function(w){return w?'<span class="skl" style="width:'+w+'%"></span>':'<span style="display:block;height:12px"></span>';}).join("")+'</div>'+
+ '<div style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--a-ink-2);padding:0 0 16px">'+appIco(20)+'Đang mở bài ở chế độ đọc…</div>'+HB,
+ cm:[[16,96],[16,138],[16,310],[100,766]],
+ lg:["Nút đóng là dấu ✕ vì đây là chế độ tập trung; tên miền ở giữa.","Vạch tải chạy dưới thanh trên, cùng vị trí với vạch tiến độ đọc sắp hiện.","Khung xương có hình tiêu đề và đoạn văn thay vòng xoay: thấy nhanh hơn và biết bài sẽ hiện thế nào. <b>Mới.</b>","Một dòng nói đang làm gì. Quá 8 giây thì đổi sang lời báo kèm nút Thử lại."]},
+{id:"EN-01",st:"quá 8 giây",n:"Mở bài lâu hơn bình thường",html:SB+'<div class="topbar"><span class="ib">'+ic("x")+'</span><span class="t m">worknotes.example</span><span class="ib"></span></div><div class="indet"><i></i></div>'+
+ '<div class="body"><div class="slowb"><span class="ic">'+ic("clock")+'</span><h3>Trang này mở lâu hơn bình thường</h3><p>Có thể do mạng chậm hoặc trang nặng. Bạn có thể chờ thêm, thử lại, hoặc mở trang gốc.</p><div class="acts"><div class="btn sec">Thử lại</div><div class="btn ter">Mở trang gốc</div></div></div></div>'+HB,
+ cm:[[2,96],[2,170],[2,360]],
+ lg:["Vạch tải vẫn chạy: ứng dụng chưa bỏ cuộc, người dùng biết vẫn đang chờ.","Sau 8 giây khung xương đổi thành lời báo nói rõ chuyện gì và có thể làm gì.","Thử lại là nút viền; mở trang gốc là lối dự phòng (YC-1.6). Nút ✕ ở góc vẫn hủy được."]},
+{id:"SX-01",n:"Tiện ích chia sẻ (iPhone)",html:SB+'<div class="safari"><div class="pg"><h2>Remote work, five years on</h2><div class="ln" style="width:90%"></div><div class="ln" style="width:96%"></div><div class="ln" style="width:72%"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:94%"></div></div><div class="url">worknotes.example</div></div>'+
+ '<div class="scrim d"></div><div class="xsheet"><div class="nb"><span style="color:var(--a-ink-2);font-weight:400">Hủy</span><b>Gaplai</b><span>Xong</span></div>'+
+ '<div style="padding:16px 16px 8px"><div style="display:flex;gap:12px;align-items:center;background:var(--a-surface);border-radius:16px;padding:12px">'+fav("W")+'<div style="flex:1;min-width:0"><div style="font-weight:600;font-size:15px">Remote work, five years on</div><div style="font-size:13px;color:var(--a-ink-2)">worknotes.example</div></div></div>'+
+ '<div style="display:flex;gap:12px;align-items:flex-start;margin:16px 2px 8px"><span style="width:28px;height:28px;border-radius:50%;background:var(--a-ok-soft);color:var(--a-ok);display:grid;place-items:center;flex:none">'+ic("check","s")+'</span><div><div style="font-weight:600;font-size:16px">Đã thêm vào Đang đọc</div><div style="font-size:14px;color:var(--a-ink-2);margin-top:2px">Mở Gaplai để đọc. Bài sẽ chờ ở thẻ Đọc tiếp.</div></div></div></div>'+
+ '<div style="padding:12px 16px 0"><div class="btn pri">Xong</div></div>'+HB+'</div>',
+ cm:[[16,470],[16,560],[16,650]],
+ lg:["Thanh trên theo kiểu tiện ích của iOS: Hủy, tên ứng dụng, Xong.","Thẻ xem trước bài vừa chia sẻ để người dùng chắc đã chọn đúng.","Nói rõ bước tiếp theo vì iOS không cho tiện ích tự mở ứng dụng (ngoại lệ YC-1.1)."]}
+]);
+
+/* ===== 3. Đọc và tra ===== */
+grp("g3","Đọc và tra từ","Màn đọc gần như không có giao diện. Mọi thao tác học nằm trong tấm trượt; đóng là về đúng chỗ đang đọc.",[
+{id:"RD-01 + LK-01",n:"Đọc bài, bảng tra đang mở",html:SB+rbar("worknotes.example",38)+'<div class="body"><div class="art">'+remote("neg","neg")+'</div><div class="scrim"></div>'+
+ '<div class="sheet"><div class="grab"><i></i></div><div class="shb"><div class="wh"><div><div class="w">negotiate</div><div class="ipa">/nɪˈɡoʊʃieɪt/</div></div>'+play()+'</div><div class="senses"><div class="over" style="margin-bottom:4px">Động từ</div><div class="sense on"><span class="dot"></span><div><div class="v">thương lượng, đàm phán</div><div class="ex">negotiate a contract</div></div></div><div class="sense"><span class="dot"></span><div><div class="v">vượt qua (chướng ngại, khúc quanh)</div></div></div></div>'+
+ '<div class="saved">'+ic("check","xs")+'Đã lưu 6 ngày trước · 2 câu gốc</div></div><div class="sacts"><div class="btn sec">Dịch câu</div><div class="btn pri">'+ic("check","s")+'Đã lưu</div></div>'+HB+'</div></div>',
+ cm:[[180,60],[2,236],[330,446],[2,524],[2,666],[330,716]],
+ lg:["Thanh trên: quay lại, tên nguồn, Aa; vạch tiến độ 3 px. Ẩn khi cuộn xuống.","Câu đang tra nền hồng nhạt, từ đang tra vàng đậm hơn; lớp phủ chỉ mờ 10% để vẫn đọc được câu.","Từ 24/600, phiên âm Noto Sans, nút phát âm trong tầm ngón cái.","Nghĩa đã chọn có chấm đặc và nền nổi; ví dụ in nghiêng Literata.","Từ đã lưu từ trước: cho biết lưu lúc nào và mấy câu gốc; lịch gặp lại chỉ hiện ở Hôm nay, Gặp lại và Chi tiết mục từ (YC-8.7).","Đã lưu kèm dấu tích; chạm lần nữa để bỏ lưu."]},
+{id:"LK-01",st:"hai từ gốc",n:"Bảng tra: một dạng, hai từ gốc",html:SB+rbar("worknotes.example",64)+'<div class="body"><div class="art" style="margin-top:-250px">'+remote("saw","saw")+'</div><div class="scrim"></div>'+
+ '<div class="sheet"><div class="grab"><i></i></div><div class="shb"><div class="form" style="margin:0 0 8px">"saw" có hai từ gốc. Chọn đúng từ trước khi lưu.</div>'+
+ '<div class="rootb"><div class="h"><div><span class="w">see</span> <span class="ipa" style="font-size:14px">/siː/</span></div><span style="display:flex;gap:8px">'+play()+'<span class="btn sec sm">Lưu</span></span></div><div class="form" style="margin-top:2px">saw: quá khứ của see</div><div class="senses" style="margin-top:8px"><div class="sense on"><span class="dot"></span><div class="v">nhìn thấy</div></div><div class="sense"><span class="dot"></span><div class="v">nhận thấy, trải qua</div></div></div></div>'+
+ '<div class="rootb"><div class="h"><div><span class="w">saw</span> <span class="ipa" style="font-size:14px">/sɔː/</span></div><span style="display:flex;gap:8px">'+play()+'<span class="btn sec sm">Lưu</span></span></div><div class="senses" style="margin-top:8px"><div class="sense on"><span class="dot"></span><div class="v">cái cưa <span style="color:var(--a-ink-2);font-size:13px">· danh từ</span></div></div></div></div>'+
+ '</div><div class="sacts one" style="padding-top:8px"><div class="btn sec">Dịch câu</div></div>'+HB+'</div></div>',
+ cm:[[2,316],[2,350],[200,350],[2,478],[2,620]],
+ lg:["Một dòng giải thích vì sao có hai khối, đặt trước nội dung.","Từ gốc phổ biến hơn đứng trước; dạng từ ghi ngay dưới.","Mỗi khối có nút Lưu riêng, kiểu viền vì không có một hành động chính duy nhất.","Nghĩa đầu chọn sẵn. Ở câu này nghĩa đúng là \"nhận thấy\": người dùng chạm để đổi. Đây là điểm cần đo khi thử với người dùng.","Dịch câu luôn sẵn khi phân vân."]},
+{id:"LK-01",st:"chưa có trong từ điển",n:"Bảng tra: từ chưa có, đã dịch câu",html:SB+rbar("worknotes.example",86)+'<div class="body"><div class="art" style="margin-top:-450px">'+remote("hyb","hyb")+'</div><div class="scrim"></div>'+
+ '<div class="sheet"><div class="grab"><i></i></div><div class="shb"><div class="wh"><div><div class="w">Hybridity</div></div></div>'+
+ '<div class="notice">'+ic("info","s")+'<span><b>Chưa có trong từ điển.</b> Dịch cả câu để hiểu nghĩa trong ngữ cảnh.</span></div>'+
+ '<div class="trans">Hóa ra, làm việc kết hợp là một kỹ năng mà các nhóm phải luyện tập.<small>'+ic("trans","xs")+'Dịch trên máy bằng ML Kit</small></div></div>'+
+ '<div class="sacts one"><div class="btn sec">Ẩn bản dịch</div></div>'+HB+'</div></div>',
+ cm:[[2,484],[2,548],[2,630],[2,716]],
+ lg:["Hiện đúng chữ người dùng chạm, không đoán từ gốc khi không có dữ liệu.","Thông báo nói lý do và việc nên làm, không xin lỗi.","Bản dịch nằm trong bảng tra, không chèn vào bài; ghi nguồn ML Kit (YC-3.7).","Không có nút Lưu vì không có mục từ điển để lưu."]},
+{id:"LK-01",st:"đang dịch",n:"Bảng tra: đang dịch câu",html:SB+rbar("worknotes.example",38)+'<div class="body"><div class="art">'+remote("neg","neg")+'</div><div class="scrim"></div>'+
+ '<div class="sheet"><div class="grab"><i></i></div><div class="shb">'+NEGH+'<div class="trans ld"><span class="lb"><span class="spin"></span>Đang dịch câu…</span><i></i><i style="width:62%"></i></div></div>'+
+ '<div class="sacts"><div class="btn sec">Dịch câu</div><div class="btn pri">Lưu</div></div>'+HB+'</div></div>',
+ cm:[[2,690],[330,780]],
+ lg:["Khung bản dịch mở ngay dưới nghĩa, có vòng xoay nhỏ và hai vạch giữ chỗ cỡ gần bằng bản dịch, để bảng tra không nhảy khi chữ hiện ra.","Lưu vẫn bấm được trong lúc dịch; bấm Dịch câu lần nữa không làm gì."]},
+{id:"LK-01",st:"đang tải bộ dịch",n:"Bảng tra: bộ dịch câu đang tải",html:SB+rbar("worknotes.example",38)+'<div class="body"><div class="art">'+remote("neg","neg")+'</div><div class="scrim"></div>'+
+ '<div class="sheet"><div class="grab"><i></i></div><div class="shb">'+NEGH+'<div class="trans ld"><span class="lb"><span class="spin"></span>Đang tải bộ dịch câu…</span>'+prog(42)+'</div></div>'+
+ '<div class="sacts"><div class="btn sec">Dịch câu</div><div class="btn pri">Lưu</div></div>'+HB+'</div></div>',
+ cm:[[2,690],[330,780]],
+ lg:["Bấm Dịch câu khi bộ dịch đang tải nền (Wi-Fi) hoặc vừa chọn tải bằng 4G ở LK-03: khung bản dịch hiện tiến trình bằng vạch và số (YC-3.3).","Tải xong thì câu được dịch ngay, không phải bấm lại. Tra từ và Lưu vẫn dùng bình thường trong lúc chờ."]},
+{id:"LK-01",st:"cụm chưa có",n:"Bảng tra: cụm không có trong từ điển",html:SB+rbar("worknotes.example",64)+'<div class="body"><div class="art" style="margin-top:-250px">'+remote("saw").replace("deep work",'<span class="selw">deep work</span>')+'</div><div class="scrim"></div>'+
+ '<div class="sheet"><div class="grab"><i></i></div><div class="shb"><div class="wh"><div class="w" style="font-size:20px">Cụm từ: “deep work”</div></div>'+
+ '<div class="notice">'+ic("info","s")+'<span>Chưa có cụm này trong từ điển. Dịch đoạn đã chọn để hiểu nghĩa.</span></div></div>'+
+ '<div class="sacts one"><div class="btn pri">Dịch đoạn này</div></div>'+HB+'</div></div>',
+ cm:[[2,652],[2,700],[2,778]],
+ lg:["Kéo chọn nhiều từ trong bài: đầu bảng tra ghi cụm đã chọn. Cụm có trong từ điển (như roll out) hiện như một mục từ bình thường, lưu được.","Không có mục cho cụm này: nói rõ, không xin lỗi, gợi ý dịch.","\"Dịch đoạn này\" là nút chính; không có Lưu vì không có mục từ điển để lưu. Từng từ trong cụm vẫn tra và lưu được bằng cách chạm."]},
+{id:"LK-01",st:"lỗi dịch",n:"Bảng tra: dịch câu không thành công",html:SB+rbar("worknotes.example",38)+'<div class="body"><div class="art">'+remote("neg","neg")+'</div><div class="scrim"></div>'+
+ '<div class="sheet"><div class="grab"><i></i></div><div class="shb"><div class="wh"><div><div class="w">negotiate</div><div class="ipa">/nɪˈɡoʊʃieɪt/</div></div>'+play()+'</div><div class="senses"><div class="over" style="margin-bottom:4px">Động từ</div><div class="sense on"><span class="dot"></span><div><div class="v">thương lượng, đàm phán</div></div></div></div>'+
+ '<div class="trans err">'+ic("alert","s")+'<span>Chưa dịch được câu này. Tra từ và Lưu vẫn dùng bình thường.</span><b>Thử lại</b></div></div>'+
+ '<div class="sacts"><div class="btn sec">Dịch câu</div><div class="btn pri">Lưu</div></div>'+HB+'</div></div>',
+ cm:[[2,690],[330,690],[2,776]],
+ lg:["Lỗi nằm trong chính khung bản dịch, không làm hỏng phần nghĩa phía trên (YC-3.5).","\"Thử lại\" ngay trong khung; một chạm.","Lưu vẫn là nút chính: lỗi dịch không chặn việc học."]},
+{id:"RD-01",st:"bài mẫu",n:"Bài mẫu có gợi ý tại chỗ",html:SB+rbar("Bài mẫu",0)+'<div class="body"><div class="art"><h1>Reading what you enjoy</h1><div class="src">'+fav("B")+'Bài mẫu · 1 phút đọc</div>'+
+ '<p>Learning a language takes time and <span class="coachw">practice</span>. Reading what you enjoy is one of the easiest ways to keep going.</p>'+
+ '<div class="coach" style="top:258px;left:178px">Chạm vào một từ để xem nghĩa, rồi bấm Lưu.<b>Chạm bất kỳ đâu để ẩn</b></div>'+
+ '<p style="margin-top:84px">When you meet a new word, try to guess its meaning before you check it. Small, consistent steps build a habit that lasts.</p></div></div>'+HB,
+ cm:[[150,224],[340,262]],
+ lg:["Từ được chọn sẵn có viền màu nhấn, nền hồng nhạt.","Bong bóng nền đậm, một câu hướng dẫn và một dòng nói cách ẩn. Chỉ hiện một lần, không có chuỗi nhiều bước (YC-7.4)."]},
+{id:"RD-01",st:"nền kem",n:"Đọc trên nền kem",cls:"kem",html:SB+rbar("worknotes.example",22)+'<div class="body"><div class="art">'+remote()+'</div></div>'+HB,
+ cm:[[2,300],[2,364]],
+ lg:["Dấu tô trên nền kem dùng bộ màu riêng (#F7D98C, gạch #9A6414); bộ màu cũ gần như trùng màu nền.","Liên kết trong bài gạch chân mảnh màu chữ phụ, không lẫn với dấu tô."]},
+{id:"RD-01",st:"cuối bài",n:"Xong bài",html:SB+rbar("worknotes.example",100)+'<div class="body"><div class="art" style="padding-top:12px">'+
+ '<p>The hardest part, one manager said, is to <mark class="hl">figure out</mark> when a team truly needs to meet in person. Hybridity, it turns out, is a skill that teams have to practice.</p><p>For now, most teams agree on one thing: the office is a tool, not a place you must <mark class="hl">schedule</mark> your life around.</p>'+
+ '<div class="fin"><div class="okc">'+ic("check")+'</div><h3>Xong bài</h3><p>Trong bài này bạn gặp lại 3 từ đã lưu:</p><div class="ws">'+wc(["negotiate","schedule","figure out"])+'</div><p>Lưu thêm 1 từ mới: <b style="color:var(--a-ink);font-weight:600">roll out</b></p>'+
+ '<div class="acts"><div class="btn pri">Gặp lại 5 từ · 2 phút</div><div class="btn neu">Mở bài mới</div></div></div></div></div>'+HB,
+ cm:[[2,330],[330,466],[330,546],[2,600]],
+ lg:["Khoảnh khắc nằm ngay cuối bài, sau đoạn cuối, không bật lên che bài. Trong lúc đọc không có thông báo hay câu hỏi nào.","Nói về điều đáng vui nhất: những từ bạn từng lưu đã gặp lại trong một bài thật. Đây là lý do của cái tên Gaplai.","Không đếm số chữ đã đọc, số phút hay phần trăm: đếm khiến việc đọc giống việc làm.","Lúc vừa đọc xong là lúc tự nhiên để Gặp lại vài từ; nút phụ là mở bài mới."]},
+{id:"RD-03",n:"Tùy chỉnh hiển thị",html:SB+rbar("worknotes.example",22)+'<div class="body"><div class="art">'+remote()+'</div><div class="scrim"></div>'+
+ '<div class="sheet"><div class="grab"><i></i></div><div class="shb"><div class="sh-t"><b>Hiển thị</b><span class="btn ter" style="height:36px;margin-right:-8px">Xong</span></div>'+
+ '<div class="over">Cỡ chữ · 18</div><div class="slider"><span style="font-size:14px">A</span><div class="tr"><i></i><b></b></div><span style="font-size:22px">A</span></div>'+
+ '<div class="over">Kiểu chữ</div><div class="fopts"><div class="on"><div class="aa read">Aa</div><span>Có chân · Literata</span></div><div><div class="aa">Aa</div><span>Không chân · Be Vietnam Pro</span></div></div>'+
+ '<div class="over">Nền đọc</div><div class="bgs"><div class="on"><i style="background:linear-gradient(135deg,#FFFFFF 50%,#1C1C1E 50%)"></i>Theo máy</div><div><i style="background:#FFFFFF"></i>Trắng</div><div><i style="background:#F6EEDC"></i>Kem</div><div><i style="background:#1C1C1E"></i>Tối</div></div></div>'+HB+'</div></div>',
+ cm:[[2,476],[2,560],[2,662]],
+ lg:["Thanh trượt sáu nấc 16–24; bài phía trên đổi ngay khi kéo.","Hai thẻ \"Aa\" vẽ bằng chính phông chữ: chọn bằng mắt.","Bốn ô tròn màu nền; \"Theo máy\" theo chế độ sáng, tối của hệ thống."]},
+{id:"RD-02",n:"Đọc trang gốc",html:SB+'<div class="topbar"><span class="ib">'+ic("back")+'</span><span class="t m">news.example · Trang gốc</span><span class="ib">'+ic("ext")+'</span></div><div class="rprog"><i style="width:30%;opacity:.5"></i></div>'+
+ '<div style="margin:8px 12px 0;display:flex;gap:8px;align-items:flex-start;background:var(--a-surface);border-radius:12px;padding:12px 8px 12px 12px;font-size:14px;line-height:1.45;flex:none">'+ic("info","s")+'<span style="flex:1">Trang này không mở được ở chế độ đọc. Chọn chữ để tra; từ đã lưu chưa được tô ở đây.</span><span class="ib" style="width:32px;height:32px">'+ic("x","s")+'</span></div>'+
+ '<div class="web" style="margin-top:8px"><div class="hd">THE DAILY BRIEF<i></i></div><div class="ad">QUẢNG CÁO</div><h2>Markets brace for another week of volatility</h2><div class="by">By A. Reporter · 6 min read</div>'+
+ '<p>Investors expect <span class="selw">turbulence</span> to continue as central banks weigh their next move.</p><div class="menu" style="top:208px;left:52px"><span class="me">Tra từ</span><span>Sao chép</span><span>Chọn hết</span></div>'+
+ '<p>Analysts say the coming data releases will set the tone for the rest of the quarter.</p></div>'+HB,
+ cm:[[180,60],[2,118],[40,446],[2,522]],
+ lg:["Chữ \"Trang gốc\" cạnh tên miền; tiến độ là ước lượng nên vạch mờ hơn (YC-10.2).","Dải thông báo nói rõ hạn chế, đóng được.","Trang hiển thị nguyên bản, kể cả quảng cáo.","Chọn chữ mở menu có \"Tra từ\" đứng đầu, rồi mở bảng tra như thường."]},
+{id:"LK-02",n:"Tra nhanh từ ứng dụng khác (Android)",html:SB+'<div class="ota"><div class="hd">'+ic("back","s")+'The ghost in the lighthouse · 4</div><p>The keeper stood at the door for a long moment. She <span class="selw">hesitated before stepping into the lighthouse</span>, listening to the wind.</p><p style="opacity:.6">Upstairs, something moved.</p>'+
+ '<div class="scrim d"></div><div class="float"><div class="grab"><i></i></div><div class="shb"><div class="sh-t" style="margin-bottom:4px"><span style="display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px;color:var(--a-ink-2)">'+appIco(22)+'Gaplai</span><span class="ib" style="margin-right:-12px">'+ic("x")+'</span></div>'+
+ '<div class="over">Chọn từ cần tra</div><div class="wrow"><span>She</span><span class="on">hesitated</span><span>before</span><span>stepping</span><span>into</span><span>lighthouse</span></div>'+
+ '<div class="wh" style="margin-top:16px"><div><div class="w">hesitate</div><div class="ipa">/ˈhezɪteɪt/</div></div>'+play()+'</div><div class="form">hesitated: quá khứ của hesitate</div>'+
+ '<div class="senses"><div class="sense on"><span class="dot"></span><div class="v">do dự, ngập ngừng</div></div></div>'+
+ '<div class="form" style="margin-top:8px">'+ic("info","xs")+' Đoạn bạn chọn sẽ được lưu làm câu gốc.</div></div><div class="sacts"><div class="btn sec">Dịch câu</div><div class="btn pri">Lưu</div></div></div></div>'+HB,
+ cm:[[150,128],[16,342],[16,412],[16,600],[300,700]],
+ lg:["Ứng dụng đọc truyện của người dùng vẫn ở phía sau; người dùng chọn chữ và chọn \"Tra bằng Gaplai\".","Hộp tra nổi, bo 26, cách mép 10: rõ ràng là lớp phủ trên ứng dụng khác.","Đoạn chọn có nhiều từ: chọn từ cần tra bằng các viên chữ (YC-1.12).","Nội dung tra giống hệt bảng tra trong ứng dụng.","Ghi rõ đoạn được lưu làm câu gốc; lưu xong đóng hộp, trở về ứng dụng cũ."]},
+{id:"LK-03",n:"Tải bộ dịch câu",html:SB+rbar("worknotes.example",38)+'<div class="body"><div class="art">'+remote("neg")+'</div><div class="scrim d"></div>'+
+ '<div class="sheet"><div class="grab"><i></i></div><div class="shb"><div style="width:48px;height:48px;border-radius:12px;background:var(--a-accent-soft);color:var(--a-accent);display:grid;place-items:center;margin:8px 0 12px">'+ic("download")+'</div>'+
+ '<div style="font-size:20px;font-weight:700;margin-bottom:8px">Tải bộ dịch câu?</div><div style="font-size:14px;color:var(--a-ink-2);margin-bottom:12px">Dịch câu chạy ngay trên máy, không gửi câu đi đâu. Cần tải một lần.</div>'+
+ '<div class="ggrp" style="margin:0 0 12px;background:var(--a-bg)"><div class="grow"><span class="m">Dung lượng</span><span class="v">khoảng 30 MB</span></div><div class="grow"><span class="m">Mạng hiện tại</span><span class="v">Dữ liệu di động</span></div></div>'+
+ '<div class="form" style="display:flex;gap:8px;align-items:center">'+ic("wifi","xs")+'Khi có Wi-Fi, Gaplai tự tải mà không hỏi.</div></div>'+
+ '<div class="sacts"><div class="btn neu">Để sau</div><div class="btn pri">Tải bằng 4G</div></div>'+HB+'</div></div>',
+ cm:[[2,436],[2,540],[2,628],[330,708]],
+ lg:["Biểu tượng tải trong ô hồng nhạt: rõ là một việc cần quyết, không phải lỗi.","Lợi ích trước (chạy trên máy, riêng tư), chi phí sau.","Hai dòng số liệu để quyết nhanh.","Chỉ hỏi khi đang dùng dữ liệu di động; có Wi-Fi thì tải nền (YC-3.3)."]}
+]);
+
+/* ===== 4. Ôn tập ===== */
+grp("g4","Gặp lại","Ôn tập, trên giao diện gọi là Gặp lại. Không gian tập trung, ẩn thanh dưới. Tự nhớ trước, lật sau, chấm thật; lượt kết thúc bằng một lần nhớ và một lối về đọc.",[
+{id:"RV-01",st:"mặt trước",n:"Gặp lại, trước khi lật",html:SB+'<div class="rvt"><span class="ib">'+ic("x")+'</span><span class="c">Còn 4 từ</span><span class="ib">'+MORE+'</span></div><div class="rvp"><i class="d"></i><i></i><i></i><i></i><i></i></div>'+
+ '<div class="rvb"><div class="deck"><div class="card"><div class="lab">'+fav("W")+'Remote work, five years on · 6 ngày trước</div><div class="q">Last spring, the company <mark class="hl">rolled out</mark> a policy that lets staff choose two office days a week.</div><div class="hint">'+ic("sparkle","xs")+'Nghĩ thử nghĩa trước khi lật. Đoán sai cũng giúp nhớ lâu hơn.</div></div></div></div>'+
+ '<div class="flipbar"><div class="btn neu">Lật thẻ</div></div>'+HB,
+ cm:[[252,60],[2,244],[2,440],[2,566]],
+ lg:["\"Còn 4 từ\" thay \"Còn 4 thẻ\": người dùng gặp lại từ, không xử lý thẻ.","Nguồn bài kèm \"6 ngày trước\": gợi lại lúc mình đọc, ngữ cảnh giúp nhớ.","Câu gốc, chỉ tô cụm cần nhớ, không lộ nghĩa.","Lời nhắc dựa trên nghiên cứu: cố nhớ rồi sai vẫn giúp học tốt hơn là xem ngay đáp án. \"Chưa nhớ\" không phải thất bại."]},
+{id:"RV-01",st:"mặt sau",n:"Gặp lại, sau khi lật",html:SB+'<div class="rvt"><span class="ib">'+ic("x")+'</span><span class="c">Còn 4 từ</span><span class="ib">'+MORE+'</span></div><div class="rvp"><i class="d"></i><i></i><i></i><i></i><i></i></div>'+
+ '<div class="rvb"><div class="deck"><div class="card back"><div class="wh"><div><div class="w">roll out</div><div class="ipa" style="font-size:14px;margin-top:4px">/roʊl aʊt/ · cụm động từ</div></div>'+play()+'</div><div class="mean">triển khai, tung ra (sản phẩm, chính sách)</div><div class="ctx">Last spring, the company <mark class="hl">rolled out</mark> a policy that lets staff choose two office days a week.</div><div class="tl"><span>rolled out: quá khứ của roll out</span><b>Dịch câu</b></div><div class="srcl">'+ic("ext","xs")+'<span>worknotes.example · Remote work, five years on</span></div></div></div></div>'+
+ '<div class="grade"><div class="g"><div class="btn neu">'+ic("refresh","s")+'Chưa nhớ</div><small>Quay lại cuối lượt</small></div><div class="g"><div class="btn okq">'+ic("check","s")+'Nhớ</div><small>Gặp lại sau 3 ngày</small></div></div>'+HB,
+ cm:[[30,200],[30,300],[30,370],[30,470],[180,700]],
+ lg:["Từ 28/700: lúc cần ghi nhớ hình dạng chữ.","Nghĩa đã chọn lúc lưu, cỡ 20.","Câu gốc thu nhỏ, màu phụ: ngữ cảnh để tự kiểm tra.","Nguồn và tên bài; chạm để mở bài (YC-5.3). Mục lưu từ ứng dụng khác ghi \"Tra từ ứng dụng khác\" và không có link (YC-4.8).","Hai nút cùng cỡ, cùng độ nặng thị giác (YC-5.7): Chưa nhớ nền xám, Nhớ nền xanh nhạt có dấu tích. Dưới mỗi nút ghi điều sẽ xảy ra, để chấm thật."]},
+{id:"RV-01",st:"vừa chấm",n:"Gặp lại: thanh Hoàn tác",html:SB+'<div class="rvt"><span class="ib">'+ic("x")+'</span><span class="c">Còn 3 từ</span><span class="ib">'+MORE+'</span></div><div class="rvp"><i class="d"></i><i class="d"></i><i></i><i></i><i></i></div>'+
+ '<div class="rvb"><div class="deck"><div class="card"><div class="lab">'+fav("W")+'Remote work, five years on · 3 ngày trước</div><div class="q">Most prefer a flexible <mark class="hl">schedule</mark> over fixed office time.</div><div class="hint">'+ic("sparkle","xs")+'Nghĩ thử nghĩa trước khi lật. Đoán sai cũng giúp nhớ lâu hơn.</div></div></div></div>'+
+ '<div class="snack" style="bottom:110px"><span>Đã chấm: Nhớ · gặp lại sau 3 ngày</span><b>Hoàn tác</b></div>'+
+ '<div class="flipbar"><div class="btn neu">Lật thẻ</div></div>'+HB,
+ cm:[[226,58],[2,676],[330,676]],
+ lg:["Thẻ kế tiếp hiện ngay; bộ đếm giảm.","Thanh Hoàn tác nổi trên nút Lật thẻ, cách 8, không che nút (YC-5.13). Hiện 5 giây, 8 giây khi bật trình đọc màn hình.","Hoàn tác đưa về mặt sau của thẻ vừa chấm để chấm lại."]},
+{id:"RV-01",st:"menu Kiểu thẻ",n:"Gặp lại: chọn kiểu thẻ",html:SB+rvTop(4,1)+
+ '<div class="rvb"><div class="deck"><div class="card">'+RVFRONT_Q+'<div class="q">Last spring, the company <mark class="hl">rolled out</mark> a policy that lets staff choose two office days a week.</div>'+RVHINT+'</div></div></div>'+
+ '<div class="flipbar"><div class="btn neu">Lật thẻ</div></div>'+
+ '<div class="pop" style="top:96px;right:12px"><div class="pt">Kiểu thẻ</div><div class="pi"><span class="rad on"></span><span class="m">Theo câu</span></div><div class="pi"><span class="rad"></span><span class="m">Theo từ</span></div></div>'+HB,
+ cm:[[340,32],[296,128],[296,200]],
+ lg:["Đổi kiểu thẻ qua nút ⋯ của lượt Gặp lại, không qua nút trên từng thẻ (YC-5.5).","Menu nhỏ, hai lựa chọn chọn một; Theo câu là mặc định.","Chọn xong menu đóng; thẻ đang xem đổi kiểu ngay nếu chưa lật, lựa chọn được nhớ cho các lượt sau. Kiểu thẻ ghi vào card_answered và card_undone (card_type)."]},
+{id:"RV-01",st:"thẻ theo từ",n:"Gặp lại kiểu Theo từ, mặt trước",html:SB+rvTop(4,1)+
+ '<div class="rvb"><div class="deck"><div class="card">'+RVFRONT_Q+'<div class="wf"><div class="w">roll out</div>'+play()+'</div>'+RVHINT+'</div></div></div>'+
+ '<div class="flipbar"><div class="btn neu">Lật thẻ</div></div>'+HB,
+ cm:[[2,250],[240,380],[2,576]],
+ lg:["Giữ tên bài và lúc lưu như thẻ theo câu: ngữ cảnh vẫn giúp nhớ.","Mặt trước chỉ có từ và nút phát âm (YC-5.4). Âm thanh không tự phát.","Mặt sau giống thẻ theo câu: nghĩa đã chọn, câu gốc, nguồn bài, Dịch câu và hai nút chấm."]},
+{id:"RV-02",n:"Kết thúc lượt Gặp lại",html:SB+'<div class="rvt"><span class="ib">'+ic("x")+'</span><span></span><span class="ib"></span></div>'+
+ '<div class="done"><div class="ok">'+ic("check")+'</div><h1>Bạn nhớ 4 trên 5 từ</h1><div class="lead"><b style="color:var(--a-ink);font-weight:600">negotiate</b> đã nhớ 3 lần liền. Từ này đang thành của bạn.</div>'+
+ '<div class="ws">'+wc(["negotiate","roll out","schedule","figure out"])+'<span class="chip">hesitate · gặp lại ngày mai</span></div>'+
+ '<div style="font-size:15px;font-weight:600;margin:24px 0 4px">Đọc tiếp để gặp chúng trong bài</div><div style="background:var(--a-surface);border-radius:20px;margin:8px -4px 0">'+ROWS.remote().replace('class="ar"','class="ar" style="padding:12px 16px"').replace(/<span class="pct">[^<]*<\/span>/,'')+'</div>'+
+ '<div style="margin-top:auto;display:grid;gap:4px;padding-bottom:8px"><div class="btn pri">Đọc tiếp</div><div class="btn ter">Về Hôm nay</div></div></div>'+HB,
+ cm:[[282,242],[0,288],[0,350],[0,724]],
+ lg:["Câu đầu nói điều bạn làm được, gộp số đã ôn và số đã nhớ (YC-5.12). Thẻ cuối của lượt là từ bạn nhớ chắc nhất, để lượt kết thúc bằng một lần đúng.","Một từ đang \"thành của bạn\": phản hồi cụ thể, không điểm, không huy hiệu.","Từ đã nhớ hiện bằng dấu tô; từ chưa nhớ chỉ ghi lúc gặp lại, giọng bình thường.","Nút chính đưa về bài đang đọc: ôn xong thì đọc, đọc xong thì Gặp lại."]}
+]);
+
+/* ===== 5. Sổ từ và lịch sử ===== */
+grp("g5","Sổ từ và lịch sử","Hai danh sách để tìm lại: từ đã lưu và bài đã mở. Cả hai nhóm nhẹ theo thời gian để dễ lướt; không có nhãn đến hạn, không có số bài còn dở (YC-8.7).",[
+{id:"VB-01",n:"Sổ từ",html:SB+'<div class="body"><div class="hm-h" style="padding-bottom:4px"><h1 class="lt">Sổ từ</h1><span style="display:flex;align-items:center;gap:2px;font-size:14px;font-weight:500;color:var(--a-ink-2);padding:8px 12px">Mới nhất<span style="display:inline-grid;transform:rotate(90deg)">'+ic("chev","xs")+'</span></span></div><div class="hm-d" style="padding-bottom:12px">24 mục đã lưu</div>'+
+ '<div class="srch"><div class="field on-s">'+ic("search","s")+'<span>Tìm trong sổ từ</span></div></div>'+
+ '<div class="gh over">Hôm nay</div><div class="vr"><div class="m"><div class="w">hesitate</div><div class="mm">do dự, ngập ngừng · 1 câu</div></div></div>'+
+ '<div class="gh over">Tuần này</div>'+
+ '<div class="vr"><div class="m"><div class="w">roll out <small>cụm</small></div><div class="mm">triển khai, tung ra · 1 câu</div></div></div>'+
+ '<div class="vr"><div class="m"><div class="w">figure out <small>cụm</small></div><div class="mm">tìm ra, hiểu ra · 1 câu</div></div></div>'+
+ '<div class="vr"><div class="m"><div class="w">negotiate</div><div class="mm">thương lượng, đàm phán · 2 câu</div></div></div>'+
+ '<div class="vr"><div class="m"><div class="w">schedule</div><div class="mm">lịch, lịch trình · 1 câu</div></div></div>'+
+ '<div class="gh over">Trước đó</div><div class="vr"><div class="m"><div class="w">deploy</div><div class="mm">triển khai (phần mềm) · 1 câu</div></div></div>'+
+ fab()+'</div>'+nav(1)+HB,
+ cm:[[262,62],[16,160],[98,199],[330,342]],
+ lg:["Sắp xếp \"Mới nhất\" hoặc \"A–Z\"; chọn A–Z thì bỏ nhóm thời gian (YC-8.3, quyết định #63).","Ô tìm nền xám, không viền: nhẹ hơn ô nhập liệu.","Nhóm theo ngày lưu, tiêu đề nhóm nhỏ màu phụ, không số đếm, không màu: chỉ để định hướng khi lướt.","Không còn nhãn \"Ôn hôm nay\" trong danh sách: Sổ từ là nơi tra lại, không phải danh sách việc phải làm. Lịch ôn chỉ hiện ở Hôm nay và trong chi tiết mục từ. Cụm từ có nhãn \"cụm\"."]},
+{id:"VB-01",st:"tìm không thấy",n:"Sổ từ: tìm không thấy",html:SB+'<div class="body"><div class="hm-h" style="padding-bottom:4px"><h1 class="lt">Sổ từ</h1>'+SORT+'</div><div class="hm-d" style="padding-bottom:12px">24 mục đã lưu</div>'+
+ '<div class="srch"><div class="field f">'+ic("search","s")+'<span style="color:var(--a-ink)">deadlines</span><span class="ib" style="width:36px;height:36px;color:var(--a-ink-2)">'+ic("x","s")+'</span></div></div>'+
+ '<div class="emp" style="padding-top:24px"><h3 class="et">Không thấy “deadlines”</h3><p>Thử từ gốc, ví dụ “negotiate” thay cho “negotiated”.</p></div>'+fab()+'</div>'+nav(1)+HB,
+ cm:[[2,158],[2,228]],
+ lg:["Ô tìm đang gõ có viền màu nhấn và nút xóa nhanh; tìm theo từ, chạy trên máy, có kết quả ngay khi gõ (YC-8.3).","Không có kết quả: nhắc lại chữ đã gõ và gợi ý thử từ gốc. Không có nút; xóa chữ là danh sách quay lại."]},
+{id:"VB-01",st:"trống",n:"Sổ từ khi chưa có từ",html:SB+'<div class="body"><div class="hm-h" style="padding-bottom:4px"><h1 class="lt">Sổ từ</h1><span class="ib"></span></div><div class="hm-d" style="padding-bottom:12px">Chưa có mục nào</div>'+
+ '<div class="emp"><div class="read" style="font-size:22px;line-height:1.45;margin-bottom:12px">Gặp một từ đáng nhớ? Chạm vào nó, rồi bấm <mark class="hl">Lưu</mark>.</div><p>Từ sẽ nằm ở đây cùng câu bạn đã đọc. Ngày mai bạn sẽ gặp lại nó.</p><div class="btn sec" style="align-self:flex-start">Mở bài mẫu</div></div>'+fab(true)+'</div>'+nav(1)+HB,
+ cm:[[352,166],[352,236],[136,318]],
+ lg:["Câu có dấu tô làm hình minh họa bằng chữ, cùng cách với Hôm nay của người mới.","Một câu nói việc tiếp theo và điều sẽ xảy ra.","Nhiều nhất một nút (Hệ thống thiết kế, EmptyState). Không có ô tìm và bộ sắp xếp khi chưa có gì để tìm."]},
+{id:"VB-02",n:"Chi tiết mục từ",html:SB+'<div class="topbar"><span class="ib">'+ic("back")+'</span><span class="t"></span><span class="btn del">Xóa mục</span></div><div class="body">'+
+ '<div class="vbh"><div class="wh"><div><div class="w">negotiate</div><div class="ipa" style="font-size:15px;margin-top:4px">/nɪˈɡoʊʃieɪt/ · động từ</div></div>'+play()+'</div><div class="chips"><span class="chip ok">'+ic("refresh","xs")+'Gặp lại sau 2 ngày</span><span class="chip">'+ic("book","xs")+'2 câu gốc</span></div></div>'+
+ '<div class="over" style="padding:0 20px 8px">Câu gốc</div>'+
+ '<div class="sc"><div class="read">Employees now <mark class="hl">negotiate</mark> their working hours with managers.</div><div class="mean"><span>Nghĩa đã chọn:</span> thương lượng, đàm phán</div><div class="srow">'+fav("W")+'<span class="m">Remote work, five years on · 6 ngày trước</span><span class="btn ter sm">Mở bài</span></div><div class="acts"><span class="btn ter">Sửa câu</span><span class="btn del">Xóa câu</span></div></div>'+
+ '<div class="sc"><div class="read">We <mark class="hl">negotiated</mark> a narrow path between the parked cars.</div><div class="mean"><span>Nghĩa đã chọn:</span> vượt qua (chướng ngại, khúc quanh)</div><div class="srow">'+fav("S")+'<span class="m">The ghost in the lighthouse · 2 ngày trước</span><span class="btn ter sm">Mở bài</span></div></div></div>'+HB,
+ cm:[[300,58],[16,180],[16,300],[16,420]],
+ lg:["\"Xóa mục\" bằng chữ đỏ sẫm, không chỉ biểu tượng (quyết định #58).","Hai viên thông tin: lần gặp lại tới và số câu gốc; không đếm số lần nhớ (#82). Khi mục đã đến hạn, viên ghi \"Có trong lượt Gặp lại hôm nay\", không bao giờ ghi \"quá hạn N ngày\".","Mỗi câu gốc một khối, giữ nghĩa đã chọn của chính câu đó.","Hàng nguồn có \"Mở bài\"; Sửa câu, Xóa câu ở cuối khối."]},
+{id:"VB-03",n:"Sửa câu gốc",html:SB+'<div class="topbar"><span class="ib">'+ic("back")+'</span><span class="t"></span><span class="btn del">Xóa mục</span></div><div class="body"><div class="vbh"><div class="w">negotiate</div></div><div class="scrim d"></div>'+
+ '<div class="sheet"><div class="grab"><i></i></div><div class="shb"><div class="sh-t"><b>Sửa câu gốc</b></div><div style="font-size:14px;color:var(--a-ink-2);margin:-2px 0 12px">Kéo hai đầu để chọn đúng câu sẽ hiện trên thẻ Gặp lại.</div>'+
+ '<div class="read" style="font-size:18px;line-height:1.8;background:var(--a-bg);border-radius:16px;padding:12px 16px">Five years after offices emptied, many teams have settled into a new rhythm. <span class="hd1"></span><span class="rng">Employees now <mark class="hl">negotiate</mark> their working hours with managers, and most prefer a flexible schedule over fixed office time.</span><span class="hd2"></span></div>'+
+ '<div class="form" style="margin-top:8px">Câu mới dài 21 từ. Câu quá dài sẽ khó nhớ; nên giữ dưới 30 từ.</div></div>'+
+ '<div class="sacts"><div class="btn neu">Hủy</div><div class="btn pri">Lưu</div></div>'+HB+'</div></div>',
+ cm:[[2,300],[150,420],[2,610],[330,700]],
+ lg:["Tấm trượt mở từ \"Sửa câu\" ở chi tiết mục từ; mục từ vẫn thấy phía sau.","Đoạn văn quanh câu, phần đang chọn nền hồng nhạt với hai tay nắm màu nhấn.","Một dòng phản hồi về độ dài câu, giúp thẻ ôn không quá dài.","Lưu hoặc Hủy; đóng mà không lưu thì giữ câu cũ."]},
+{id:"HS-01",n:"Lịch sử",html:SB+'<div class="body">'+hsHead(true)+'<div class="hm-d" style="padding-bottom:12px">12 bài đã mở</div>'+
+ '<div class="pills"><span class="on">Tất cả</span><span>Đang đọc</span><span>Đã đọc xong</span></div>'+
+ '<div class="gh over">Hôm nay</div>'+ROWS.remote(true)+'<div class="gh over">Hôm qua</div>'+ROWS.fetch(true)+'<div class="gh over">Tuần này</div>'+ROWS.ghost(true)+
+ '<div style="font-size:13px;color:var(--a-ink-2);padding:16px 20px">Bài đọc tới cuối sẽ chuyển sang Đã đọc xong.</div>'+fab()+'</div>'+nav(2)+HB,
+ cm:[[268,62],[16,162],[16,214],[340,240]],
+ lg:["Tìm theo tiêu đề hoặc nguồn nằm sau kính lúp; nút ⋯ bên cạnh có \"Xóa toàn bộ lịch sử\" (#84).","Mặc định xem Tất cả; bộ lọc không kèm số để không thành \"số bài còn nợ\". <b>Sửa ở 0.3.</b>","Nhóm theo lần đọc gần nhất. Bài bỏ dở lâu ngày chỉ trôi xuống, không có nhãn nhắc.","Nút ⋯ mở chi tiết bài; vuốt ngang để đánh dấu xong hoặc xóa."]},
+{id:"HS-01",st:"menu ⋯",n:"Lịch sử: menu tùy chọn",html:SB+'<div class="body">'+hsHead(true)+'<div class="hm-d" style="padding-bottom:12px">12 bài đã mở</div>'+
+ '<div class="pills"><span class="on">Tất cả</span><span>Đang đọc</span><span>Đã đọc xong</span></div>'+
+ '<div class="gh over">Hôm nay</div>'+ROWS.remote(true)+'<div class="gh over">Hôm qua</div>'+ROWS.fetch(true)+'<div class="gh over">Tuần này</div>'+ROWS.ghost(true)+fab()+
+ '<div class="pop" style="top:50px;right:12px"><div class="pi del">'+ic("trash","s")+'<span class="m">Xóa toàn bộ lịch sử<small>Từ đã lưu vẫn giữ</small></span></div></div></div>'+nav(2)+HB,
+ cm:[[350,30],[100,118]],
+ lg:["Nút ⋯ trên thanh tiêu đề, cạnh kính lúp (#84).","Một mục duy nhất, chữ đỏ sẫm, dòng phụ nói rõ từ đã lưu không mất. Chạm là xóa ngay, không có hộp thoại, vì có Hoàn tác (YC-10.8, YC-8.5)."]},
+{id:"HS-01",st:"trống",n:"Lịch sử trống, ngay sau khi xóa toàn bộ",html:SB+'<div class="body">'+hsHead(false)+'<div class="hm-d" style="padding-bottom:12px">Chưa có bài nào</div>'+
+ '<div class="emp" style="padding-top:12px"><p>Bài bạn mở bằng nút Chia sẻ hoặc dán link sẽ nằm ở đây, kèm vị trí đang đọc.</p></div>'+
+ fab().replace('class="fab"','class="fab" style="bottom:84px"')+'<div class="snack" style="bottom:12px"><span>Đã xóa 12 bài khỏi lịch sử. Từ đã lưu vẫn giữ.</span><b>Hoàn tác</b></div></div>'+nav(2)+HB,
+ cm:[[330,62],[2,166],[2,690]],
+ lg:["Không còn kính lúp, menu ⋯ và bộ lọc khi chưa có gì để tìm, lọc hay xóa. Màn này cũng là Lịch sử của người mới, khi không có thanh Hoàn tác.","Một câu nói bài sẽ đến từ đâu. Không có nút: nút nổi đã là lối mở bài, và bài mẫu không tự quay lại (#84).","Thanh Hoàn tác như mọi thao tác xóa; nút nổi nhích lên trên thanh. Hết giờ Hoàn tác thì xóa hẳn, kèm lịch sử tra gắn với các bài đó (YC-2.12). Thẻ Đọc tiếp trên Hôm nay trống theo."]},
+{id:"HS-02",n:"Chi tiết bài",html:SB+'<div class="body">'+hsHead(true)+'<div class="scrim d"></div>'+
+ '<div class="sheet"><div class="grab"><i></i></div><div class="shb"><div style="display:flex;gap:12px;align-items:center">'+fav("W")+'<div><div style="font-weight:600;font-size:17px;line-height:1.3">Remote work, five years on</div><div style="font-size:13px;color:var(--a-ink-2)">worknotes.example</div></div></div>'+
+ '<div style="margin:16px 0 4px">'+prog(40)+'</div><div style="font-size:13px;color:var(--a-ink-2)">Đọc gần nhất hôm nay · mở lần đầu 10/10</div>'+
+ '<div class="over" style="margin:16px 0 8px">Đã lưu từ bài này · 3</div><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="wchip">negotiate</span><span class="wchip">schedule</span><span class="wchip">roll out</span></div></div>'+
+ '<div class="sacts"><div class="btn sec">Đánh dấu đã xong</div><div class="btn pri">Đọc tiếp</div></div>'+
+ '<div style="display:flex;align-items:center;gap:8px;padding:8px 20px 0;color:var(--a-danger);font-weight:500;font-size:14px">'+ic("trash","s")+'Xóa khỏi lịch sử<span style="color:var(--a-ink-2);font-weight:400;font-size:13px">· từ đã lưu vẫn giữ</span></div>'+HB+'</div></div>',
+ cm:[[2,418],[2,500],[2,590],[2,744]],
+ lg:["Đầu tấm trượt nhắc lại bài bằng ô chữ cái, tiêu đề và nguồn.","Tiến độ và thời điểm đọc.","Các từ đã lưu từ bài hiện bằng viên có dấu tô: chạm để mở chi tiết mục từ.","Xóa ở dòng riêng, chữ đỏ sẫm, nói rõ từ đã lưu không mất (YC-10.8)."]}
+]);
+
+/* ===== 6. Cài đặt và quyền riêng tư ===== */
+function grow(i,t,v,ch,cls){return '<div class="grow'+(cls?' '+cls:'')+'">'+ic(i)+'<span class="m">'+t+'</span>'+(v?'<span class="v">'+v+'</span>':'')+(ch===false?'':'<svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>')+'</div>';}
+function stTop(t){return SB+'<div class="topbar"><span class="ib">'+ic("back")+'</span><span class="t"></span><span class="ib"></span></div><div style="padding:0 20px 16px"><h1 class="lt">'+t+'</h1></div>';}
+var ST01=stTop("Cài đặt")+'<div class="body">'+
+ '<div class="gl over">Đọc</div><div class="ggrp">'+grow("aa","Hiển thị bài đọc","Literata · 18")+grow("trans","Bộ dịch câu","Đã tải · 31 MB")+'</div>'+
+ '<div class="gl over">Giao diện</div><div class="ggrp">'+grow("plus","Mở bài nhanh","Nút nổi")+'</div>'+
+ '<div class="gl over">Dữ liệu</div><div class="ggrp">'+grow("lock","Quyền riêng tư","Đang gửi sự kiện")+grow("download","Xuất sổ từ (CSV)","24 mục")+'</div>'+
+ '<div class="gl over">Thông tin</div><div class="ggrp">'+grow("info","Giới thiệu và nguồn dữ liệu")+grow("doc","Chính sách quyền riêng tư")+'</div>'+
+ '<div class="ggrp">'+grow("trash","Xóa toàn bộ dữ liệu","",false,"del")+'</div><div style="text-align:center;font-size:13px;color:var(--a-ink-2)">Gaplai 0.1 · bản thử nghiệm</div></div>'+HB;
+grp("g6","Cài đặt và quyền riêng tư","Ít mục, nhóm rõ, mỗi mục hiện giá trị hiện tại. Dữ liệu và quyền riêng tư nói bằng cấu trúc thay vì chữ dài.",[
+{id:"ST-01",n:"Cài đặt",html:ST01,
+ cm:[[16,112],[300,170],[16,268],[16,470],[16,720]],
+ lg:["Tiêu đề lớn căn trái, cùng kiểu với các tab.","Giá trị hiện tại bên phải mỗi hàng: biết cài đặt đang ở đâu mà không phải mở.","Khối bo góc theo nhóm, biểu tượng nét mảnh màu phụ. <b>Mới.</b>","Xuất sổ từ ghi số mục để người dùng biết có gì trong tệp.","Xóa toàn bộ dữ liệu ở khối riêng, chữ đỏ sẫm, cách xa các mục khác."]},
+{id:"ST-01",st:"Mở bài nhanh",n:"Cài đặt: chọn cách Mở bài nhanh",html:ST01.replace(HB,'')+'<div class="scrim d" style="z-index:5"></div><div class="sheet"><div class="grab"><i></i></div><div class="shb"><div class="sh-t"><b>Mở bài nhanh</b></div><div style="font-size:14px;color:var(--a-ink-2);margin:-4px 0 4px">Chọn cách mở bài bằng link khi không dùng nút Chia sẻ.</div>'+
+ '<div class="qo"><span class="rad on"></span><div><b>Nút nổi +</b><small>Mặc định. Hôm nay gọn hơn; mở bài được từ Sổ từ và Lịch sử.</small></div></div>'+
+ '<div class="qo"><span class="rad"></span><div><b>Ô dán link trên Hôm nay</b><small>Không có nút nổi. Ô dán link luôn nằm trên màn Hôm nay.</small></div></div></div><div style="height:16px"></div>'+HB+'</div>',
+ cm:[[2,560],[2,622],[2,712]],
+ lg:["Mở từ hàng \"Mở bài nhanh\" của nhóm Giao diện; hàng ghi giá trị hiện tại (Nút nổi hoặc Ô dán link).","Mỗi lựa chọn có dòng nói hệ quả.","Chạm là đổi ngay và đóng tấm, không cần nút Lưu; Hôm nay đổi theo ngay (YC-8.6)."]},
+{id:"ST-02",n:"Quyền riêng tư và dữ liệu",html:stTop("Quyền riêng tư")+'<div class="body">'+
+ '<div class="ggrp"><div class="grow" style="padding:12px 16px;align-items:flex-start"><span class="m"><b style="font-weight:600">Gửi sự kiện sử dụng</b><div style="font-size:14px;color:var(--a-ink-2);margin-top:2px;line-height:1.4">Giúp cải thiện ứng dụng. Không kèm nội dung bài, câu, từ hay link.</div></span><span class="sw on" aria-hidden="true"></span></div></div>'+
+ '<div style="font-size:13px;color:var(--a-ink-2);padding:0 32px 16px;margin-top:-8px">Bạn đồng ý ngày 14/10/2026 · chính sách bản 1.0</div>'+
+ '<div class="gl over">Dữ liệu của bạn ở đâu</div><div class="ggrp where">'+
+ '<div class="r"><span class="ic">'+ic("device","s")+'</span><div><b>Trên máy này</b><span>Sổ từ, lịch Gặp lại, lịch sử đọc, lịch sử tra từ, bài lưu tạm</span></div></div>'+
+ '<div class="r"><span class="ic">'+ic("chart","s")+'</span><div><b>Gửi đi khi bạn đồng ý</b><span>Sự kiện sử dụng, ví dụ "đã xong một lượt Gặp lại"</span></div></div>'+
+ '<div class="r"><span class="ic" style="color:var(--a-danger)">'+ic("ban","s")+'</span><div><b>Không bao giờ gửi</b><span>Nội dung bài, câu, từ đã lưu, link</span></div></div></div>'+
+ '<div class="ggrp" style="padding:12px 16px"><div style="display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45">'+ic("alert","s")+'<span><b style="font-weight:600">Đổi máy hoặc cài lại sẽ mất dữ liệu.</b> <span style="color:var(--a-ink-2)">Bản này chưa có đồng bộ. Xuất sổ từ để giữ một bản.</span></span></div><div class="btn sec sm" style="margin-top:12px">Xuất sổ từ (CSV)</div></div></div>'+HB,
+ cm:[[320,150],[16,268],[16,330],[16,560]],
+ lg:["Công tắc ngay hàng đầu: rút hoặc cho đồng ý bằng một chạm (YC-6.4).","Dòng xác nhận thời điểm và phiên bản chính sách, khớp với bản ghi đồng ý (YC-6.3).","Ba hàng \"Trên máy / Gửi đi khi đồng ý / Không bao giờ gửi\" thay cho đoạn văn. <b>Mới.</b>","Cảnh báo mất dữ liệu đi kèm cách khắc phục ngay bên dưới (YC-6.9, 6.10)."]},
+{id:"ST-03",n:"Giới thiệu và nguồn dữ liệu",html:stTop("Giới thiệu")+'<div class="body"><div style="display:flex;gap:12px;align-items:center;padding:0 20px 12px">'+appIco(60)+'<div><div style="font-weight:700;font-size:18px">Gaplai</div><div style="font-size:13px;color:var(--a-ink-2)">Phiên bản 0.1 · bản thử nghiệm</div></div></div>'+
+ '<div style="font-size:14px;color:var(--a-ink-2);padding:0 20px 16px">Đọc bài bạn thích, nhớ từ bạn gặp. Mọi dữ liệu học tập nằm trên máy của bạn.</div>'+
+ '<div class="gl over">Nguồn dữ liệu và giấy phép</div><div class="ggrp">'+
+ [["Từ điển Anh–Việt","Wiktionary và các nguồn mở","CC BY-SA 4.0"],["Phát âm","Giọng tổng hợp Anh–Mỹ",""],["Dịch câu","ML Kit của Google, chạy trên máy",""],["Danh sách từ cốt lõi","New General Service List","CC BY-SA 4.0"],["Bài mẫu","VOA Learning English","Phạm vi công cộng"],["Phông chữ","Be Vietnam Pro, Literata, Noto Sans, JetBrains Mono","OFL"]].map(function(r){return '<div class="grow" style="align-items:flex-start;padding:12px 16px"><span class="m"><span style="display:block;font-weight:500">'+r[0]+'</span><span style="font-size:13px;color:var(--a-ink-2)">'+r[1]+'</span></span>'+(r[2]?'<span class="lic">'+r[2]+'</span>':'')+'</div>';}).join("")+'</div></div>'+HB,
+ cm:[[16,126],[16,286],[300,300]],
+ lg:["Biểu tượng, tên, phiên bản; một câu giá trị.","Mỗi nguồn dữ liệu một hàng: tên và mô tả ngắn (YC-2.11).","Giấy phép thành nhãn nhỏ bên phải. Nguồn từ điển chờ chốt (D1)."]},
+{id:"ST-04",n:"Chính sách quyền riêng tư",html:SB+'<div class="topbar"><span class="ib">'+ic("back")+'</span><span class="t">Chính sách quyền riêng tư</span><span class="ib"></span></div><div class="body">'+
+ '<div style="padding:4px 24px 0;font-size:13px;color:var(--a-ink-2)">Bản 1.0 · có hiệu lực từ 14/10/2026</div>'+
+ '<div style="margin:12px 16px 4px;background:var(--a-surface);border-radius:20px;padding:16px 16px"><div class="over" style="margin-bottom:8px">Tóm tắt</div>'+
+ ['Sổ từ, lịch Gặp lại và bài đã đọc chỉ nằm trên máy của bạn.','Chúng tôi chỉ nhận sự kiện sử dụng khi bạn đồng ý, không kèm nội dung.','Bạn rút đồng ý hoặc xóa toàn bộ dữ liệu được bất cứ lúc nào.'].map(function(t){return '<div style="display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.45;margin-bottom:8px"><span style="color:var(--a-ok);margin-top:1px">'+ic("check","s")+'</span><span>'+t+'</span></div>';}).join("")+'</div>'+
+ '<div class="doc"><h4>1. Dữ liệu được thu thập</h4><p>Khi bạn đồng ý, ứng dụng gửi các sự kiện như mở bài, lưu một mục, xong một lượt Gặp lại, kèm mã cài đặt ngẫu nhiên, nền tảng và phiên bản ứng dụng.</p><h4>2. Dữ liệu không bao giờ rời máy</h4><p>Nội dung bài, câu, từ bạn lưu và link không được gửi đi dưới bất kỳ hình thức nào, kể cả trong báo cáo lỗi.</p><h4>3. Quyền của bạn</h4><p>Bạn có thể rút lại sự đồng ý trong Cài đặt; ứng dụng dừng gửi ngay và xóa các sự kiện chưa gửi.</p></div></div>'+HB,
+ cm:[[16,98],[16,140],[16,330]],
+ lg:["Phiên bản và ngày hiệu lực ghi ngay đầu, khớp với dòng xác nhận ở Quyền riêng tư (YC-6.3).","Khối tóm tắt ba ý có dấu tích: đủ để hiểu nếu không đọc hết.","Văn bản Be Vietnam Pro 15 / 1,65, tiêu đề đánh số. Lời văn là minh họa; nội dung thật chờ luật sư (quyết định #56)."]},
+{id:"DL-01",n:"Xác nhận xóa toàn bộ dữ liệu",html:ST01.replace(HB,'')+'<div class="scrim d" style="z-index:7"></div><div class="dlg"><div class="ic">'+ic("alert")+'</div><h3>Xóa toàn bộ dữ liệu?</h3><p>Những thứ sau sẽ bị xóa khỏi máy này:</p><ul><li>24 mục trong sổ từ và lịch Gặp lại</li><li>12 bài trong lịch sử, bài lưu tạm</li><li>Lịch sử tra từ</li></ul><p>Lựa chọn về gửi sự kiện vẫn giữ nguyên.</p><p style="color:var(--a-ink)"><b>Không hoàn tác được.</b> Nên xuất sổ từ trước.</p>'+
+ '<div class="acts"><div class="btn sec">Xuất sổ từ trước</div><div class="btn dangerf">Tiếp tục</div><div class="btn ter" style="color:var(--a-ink-2)">Hủy</div></div><div class="step">Bước 1 trên 2</div></div>'+HB,
+ cm:[[18,214],[18,306],[18,446],[18,540],[160,672]],
+ lg:["Biểu tượng cảnh báo màu đỏ sẫm trong ô nền xám.","Liệt kê đúng những gì sẽ mất, kèm số lượng thật.","Nói thẳng không hoàn tác được và cách phòng.","Ba lựa chọn: xuất trước, tiếp tục (nền đỏ sẫm), hủy.","Lựa chọn gửi sự kiện giữ nguyên nên nói ra ở đây. Bước 2 hỏi lại một câu ngắn (YC-6.5)."]},
+{id:"DL-01",st:"bước 2",n:"Xóa toàn bộ dữ liệu: xác nhận lần cuối",html:ST01.replace(HB,'')+'<div class="scrim d" style="z-index:7"></div><div class="dlg"><div class="ic">'+ic("trash")+'</div><h3>Xác nhận lần cuối</h3><p>Bạn chắc chắn muốn xóa toàn bộ dữ liệu học tập trên máy này?</p>'+
+ '<div class="acts two"><div class="btn neu">Hủy</div><div class="btn dangerf">Xóa toàn bộ</div></div><div class="step">Bước 2 trên 2</div></div>'+HB,
+ cm:[[18,332],[18,436],[330,470]],
+ lg:["Một câu hỏi ngắn, không lặp lại danh sách của bước 1.","Hủy và Xóa toàn bộ cùng cỡ; nút xóa nền đỏ sẫm. Không nút nào được chọn sẵn.","Xóa xong: về Hôm nay của người mới, bài mẫu quay lại ở thẻ Đọc tiếp, thông báo \"Đã xóa toàn bộ dữ liệu. Bài mẫu đã quay lại.\" Giữ lựa chọn gửi sự kiện; tạo mã cài đặt mới để sự kiện sau không nối với trước (YC-6.5, #88)."]}
+]);
+
+/* ===== 7. Tiếp cận ===== */
+grp("g7","Tiếp cận: trình đọc màn hình và cỡ chữ lớn","Minh họa hai quy tắc của Hệ thống thiết kế 0.3, mục Tiếp cận: tra từ khi bật TalkBack hoặc VoiceOver, và bố cục khi cỡ chữ hệ thống ở 200%. Khung là mô phỏng; cần thử trên máy thật trước khi nghiệm thu.",[
+{id:"RD-01",st:"trình đọc màn hình",n:"Đọc bài khi bật trình đọc màn hình",html:SB+rbar("worknotes.example",38)+'<div class="body"><div class="art">'+remote().replace('<p>Last spring','<p class="srf">Last spring')+'</div>'+
+ srcap('Last spring, the company rolled out a policy that lets staff choose two office days a week. Managers were reluctant at first, but the results surprised them. <b>Đoạn này có 1 từ đã lưu.</b> <b>Chạm hai lần để chọn từ cần tra.</b>')+'</div>'+HB,
+ cm:[[2,364],[2,700],[340,700]],
+ lg:["Mỗi đoạn văn là một điểm dừng (khung đen), không phải từng từ: bài 5.000 từ vẫn lướt được. Từ đã lưu vẫn tô như thường.","Lời đọc: chữ của đoạn, rồi \"Đoạn này có N từ đã lưu.\" nếu đoạn có từ được tô, rồi gợi ý \"Chạm hai lần để chọn từ cần tra.\" Thao tác tùy chỉnh mang tên \"Tra từ trong đoạn này\".","Dải tối ở dưới là bảng chú thích của trình đọc màn hình, vẽ để minh họa lời đọc; ứng dụng không vẽ dải này."]},
+{id:"LK-01",st:"chọn từ, trình đọc màn hình",n:"Chọn từ cần tra trong đoạn",html:SB+rbar("worknotes.example",38)+'<div class="body"><div class="art">'+remote()+'</div><div class="scrim"></div>'+
+ '<div class="sheet" style="top:64px"><div class="grab"><i></i></div><div class="shb"><div class="sh-t"><b>Chọn từ cần tra</b><span class="ib" style="margin-right:-12px">'+ic("x")+'</span></div>'+
+ '<div class="read" style="font-size:16px;line-height:1.5;color:var(--a-ink-2);margin:0 0 4px">Last spring, the company rolled out a policy that lets staff choose two office days a week.</div>'+
+ '<div class="wpick">'+picks([["Last"],["spring"],["the"],["company"],["rolled"],["rolled out","sv ph srf"],["out"],["a"],["policy"],["that"],["lets"],["staff"],["choose"],["two"],["office"],["days"],["week"],["Managers"],["were"],["reluctant"],["at"],["first"],["but"],["results"],["surprised"],["them"]])+'</div></div></div>'+
+ srcap('<b>rolled out, đã lưu</b>')+'</div>'+HB,
+ cm:[[2,150],[2,196],[2,318],[300,318],[340,150]],
+ lg:["Chạm hai lần vào đoạn: bảng tra mở thẳng ở 90%, chế độ chọn từ, tiêu đề \"Chọn từ cần tra\".","Câu đầu của đoạn để định hướng.","Mỗi từ của đoạn một viên, theo thứ tự xuất hiện, mỗi từ một lần, bỏ dấu câu. Cụm có trong từ điển thành viên riêng ngay sau từ đầu cụm, có nhãn \"cụm\".","Từ đã lưu có nền dấu tô; trình đọc màn hình đọc \"rolled out, đã lưu\".","Nút ✕ hoặc vuốt xuống để đóng; tiêu điểm trở về đoạn văn, bài không cuộn."]},
+{id:"LK-01",st:"đã chọn từ, trình đọc màn hình",n:"Bảng tra mở từ danh sách chọn từ",html:SB+rbar("worknotes.example",38)+'<div class="body"><div class="art">'+remote()+'</div><div class="scrim"></div>'+
+ '<div class="sheet" style="top:64px"><div class="grab"><i></i></div><div class="shb"><div class="bk">'+ic("back","s")+'Chọn từ khác</div>'+
+ '<div class="wh srf" style="margin-top:4px"><div><div class="w">reluctant</div><div class="ipa">/rɪˈlʌktənt/</div></div>'+play()+'</div>'+
+ '<div class="senses"><div class="over" style="margin-bottom:4px">Tính từ</div><div class="sense on"><span class="dot"></span><div><div class="v">miễn cưỡng, không sẵn lòng</div><div class="ex">reluctant to leave</div></div></div></div>'+
+ '<div class="cq read">Managers were <span class="pk">reluctant</span> at first, but the results surprised them.</div></div>'+
+ '<div class="sacts" style="position:absolute;left:0;right:0;bottom:30px"><div class="btn sec">Dịch câu</div><div class="btn pri">Lưu</div></div>'+HB.replace('class="hb"','class="hb" style="position:absolute;left:0;right:0;bottom:0"')+'</div></div>',
+ cm:[[2,150],[2,198],[2,366],[300,736]],
+ lg:["\"Chọn từ khác\" ở đầu bảng tra quay về danh sách viên chữ.","Tiêu điểm đặt ở từ vừa chọn; nội dung tra như thường: phát âm, nghĩa, Dịch câu, Lưu.","Bảng ở 90% che bài nên câu đang tra hiện ngay trong bảng, cỡ 16. Câu gốc khi lưu là câu chứa lần xuất hiện đầu của từ trong đoạn.","Sự kiện word_looked_up ghi source = in_article, như khi chạm từ trong bài."]},
+{id:"HM-01",st:"cỡ chữ 200%",cls:"t200",n:"Hôm nay, cỡ chữ hệ thống 200%",html:SB+'<div class="body">'+HMH+cont("Bạn dừng ở đây")+meet(5,"khoảng 2 phút",["negotiate","roll out","schedule"],2)+fab()+'</div>'+nav(0)+HB,
+ cm:[[2,60],[2,200],[2,560],[2,770]],
+ lg:["Tiêu đề màn và dòng ngày phóng theo hệ số; chữ từ 24 trở lên tăng tối đa 1,5 lần để không chiếm hết màn.","Thẻ Đọc tiếp: tiêu đề tối đa 3 dòng, câu tại vị trí đọc tối đa 3 dòng rồi \"…\".","Nút cao lên theo chữ. Khối Gặp lại nằm dưới, cuộn tới được; nút nổi giữ cỡ.","Nhãn thanh dưới tăng tối đa 1,3 lần, thanh cao lên theo chữ."]},
+{id:"RD-01 + LK-01",st:"cỡ chữ 200%",cls:"t200",n:"Bảng tra, cỡ chữ hệ thống 200%",html:SB+rbar("worknotes.example",38)+'<div class="body"><div class="art">'+remote("neg","neg")+'</div><div class="scrim"></div>'+
+ '<div class="sheet" style="top:64px"><div class="grab"><i></i></div><div class="shb"><div class="wh"><div><div class="w">negotiate</div><div class="ipa">/nɪˈɡoʊʃieɪt/</div></div>'+play()+'</div><div class="senses"><div class="over" style="margin-bottom:4px">Động từ</div><div class="sense on"><span class="dot"></span><div><div class="v">thương lượng, đàm phán</div><div class="ex">negotiate a contract</div></div></div><div class="sense"><span class="dot"></span><div><div class="v">vượt qua (chướng ngại, khúc quanh)</div></div></div></div>'+
+ '<div class="cq read">Employees now <mark class="hl on">negotiate</mark> their working hours with managers.</div></div>'+
+ '<div class="sacts"><div class="btn sec">Dịch câu</div><div class="btn pri">Lưu</div></div>'+HB+'</div></div>',
+ cm:[[2,108],[2,200],[2,560],[330,700]],
+ lg:["Chữ bài phía sau giữ cỡ người dùng chọn ở Hiển thị (16–24), không theo hệ số hệ thống.","Từ hệ số 1,5, bảng tra mở thẳng ở 90% và câu đang tra hiện trong bảng vì bài đã bị che.","Nội dung cuộn trong bảng, mép dưới mờ dần báo còn nữa.","Hai nút luôn ở đáy; từ hệ số 1,5 xếp dọc, Lưu ở dưới cùng gần ngón cái."]},
+{id:"RV-01",st:"cỡ chữ 200%",cls:"t200",n:"Gặp lại mặt sau, cỡ chữ hệ thống 200%",html:SB+rvTop(4,1)+RVBACK+HB,
+ cm:[[292,56],[2,140],[2,600],[2,660]],
+ lg:["Bộ đếm phóng theo chữ; vạch tiến độ giữ nguyên.","Thẻ chiếm hết chỗ còn lại; nội dung cuộn trong thẻ, mép dưới mờ dần.","Thanh chấm luôn ở đáy; hai nút xếp dọc, Nhớ ở trên.","Dòng hệ quả vẫn nằm ngay dưới từng nút."]},
+{id:"ST-01",st:"cỡ chữ 200%",cls:"t200",n:"Cài đặt, cỡ chữ hệ thống 200%",html:ST01,
+ cm:[[2,110],[2,230],[340,230]],
+ lg:["Tiêu đề màn xuống dòng tự do.","Giá trị hiện tại xuống dòng dưới nhãn thay vì bị cắt.","Biểu tượng và mũi tên giữ cỡ, căn giữa theo chiều cao hàng."]}
+]);
+
+/* ---------- dựng trang ---------- */
+var out="",inv="",jump="";
+G.forEach(function(g){
+ jump+='<a href="#'+g.id+'">'+g.title+'</a>';
+ out+='<section class="grp-h" id="'+g.id+'"><h2>'+g.title+'</h2><p class="muted" style="max-width:760px;margin:0">'+g.desc+'</p></section><div class="screens">';
+ g.items.forEach(function(s){
+  var c=(s.cm||[]).map(function(p,i){return cm(i+1,p[0],p[1]);}).join("");
+  out+='<div class="scr"><div class="phone"><div class="canvas"><div class="app'+(s.cls?' '+s.cls:'')+'" role="img" aria-label="'+s.n+'">'+s.html+'</div>'+c+'</div></div>'+
+   '<div class="cap"><div class="id">'+s.id+(s.st?'<span class="st">'+s.st+'</span>':'')+'</div><h3>'+s.n+'</h3><ol class="legend">'+s.lg.map(function(t){return '<li><span>'+t+'</span></li>';}).join("")+'</ol></div></div>';
+  inv+='<tr><td class="n">'+s.id+'</td><td>'+s.n+'</td><td>'+g.title+'</td><td>Có</td></tr>';
+ });
+ out+='</div>';
+});
+document.getElementById("groups").innerHTML=out;
+[].forEach.call(document.querySelectorAll(".app.t200"),function(a){scaleText(a,2);});
+document.getElementById("inv").innerHTML=inv;
+document.getElementById("jump").innerHTML=jump;
+
+/* co giãn canvas theo bề rộng khung */
+function fit(p){var s=p.clientWidth/390;p.firstElementChild.style.transform="scale("+s+")";}
+var phones=[].slice.call(document.querySelectorAll(".phone"));
+phones.forEach(fit);
+if(window.ResizeObserver){var ro=new ResizeObserver(function(es){es.forEach(function(e){fit(e.target);});});phones.forEach(function(p){ro.observe(p);});}
+else window.addEventListener("resize",function(){phones.forEach(fit);});
+
+/* điều khiển */
+var root=document.getElementById("groups");
+function set(sel,attr,val){document.querySelectorAll(sel).forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute(attr)===val));});}
+document.querySelectorAll("[data-m]").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-m");root.classList.toggle("dark",v==="dark");set("[data-m]","data-m",v);});});
+document.querySelectorAll("[data-c]").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-c");root.classList.toggle("hide-cm",v==="off");set("[data-c]","data-c",v);});});
+try{var th=document.documentElement.getAttribute("data-theme");if(th==="dark"||(!th&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)){root.classList.add("dark");set("[data-m]","data-m","dark");}}catch(e){}
+})();
+</script>

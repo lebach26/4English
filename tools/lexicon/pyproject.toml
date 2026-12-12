@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gaplai-lexicon"
+version = "0.1.0"
+description = "Pipeline dữ liệu từ vựng Anh–Việt / Anh–Anh (nguồn mở, có giấy phép rõ ràng) cho Gaplai"
+requires-python = ">=3.11"
+dependencies = [
+  "PyYAML==6.0.2",
+]
+
+[project.optional-dependencies]
+test = ["pytest==8.3.3"]
+
+[project.scripts]
+lexicon = "lexicon.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

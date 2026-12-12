@@ -1,0 +1,24 @@
+# Pubspec cho GỐC workspace — không phải một package của app.
+#
+# Tồn tại vì từ melos 3.0.0, melos phải được cài LOCAL trong pubspec.yaml nằm
+# cạnh melos.yaml (trước đây dùng `dart pub global activate melos`).
+# Kích hoạt global đã hỏng sau khi nâng Dart lên 3.6.2:
+#   "The current activation of melos cannot resolve to the same set of
+#    dependencies" -> mọi lệnh melos fail IM LẶNG, kéo theo make analyze /
+#   make test / make switch không thực sự chạy.
+#
+# Tham khảo: https://melos.invertase.dev/guides/migrations#200-to-300
+#
+# File này KHÔNG chứa dependency của app. Code app nằm ở các module:
+#   app/ domain/ data/ shared/ resources/
+name: bl_base_workspace
+description: Workspace root — chỉ để cài melos, không phải package của app.
+publish_to: none
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dev_dependencies:
+  # melos 2.x/3.x yêu cầu Dart <3.0.0 nên không dùng được với Dart 3.6.2.
+  # 6.3.2 là bản hỗ trợ Dart >=3.2.0. Bản 8.x cần Dart ^3.9.0 (quá mới).
+  melos: 6.3.2

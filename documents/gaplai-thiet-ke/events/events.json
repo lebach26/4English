@@ -1,0 +1,572 @@
+{
+  "version": "0.1",
+  "generated_from": "events/events_source.py",
+  "rules": [
+    "Chỉ gửi khi người dùng đã đồng ý (YC-9.1).",
+    "Chỉ các thuộc tính khai báo ở đây; không thuộc tính nào là chữ tự do (YC-9.2).",
+    "Mất mạng thì giữ trong hàng đợi trên máy, gửi khi có mạng, giữ thời điểm gốc (YC-9.3).",
+    "Rút đồng ý: dừng gửi ngay và xóa hàng đợi (YC-6.4)."
+  ],
+  "common": [
+    {
+      "name": "install_id",
+      "type": "uuid",
+      "values": null,
+      "desc": "Mã cài đặt ngẫu nhiên (UUID v4) tạo lần mở đầu; gửi làm distinct_id. Không gắn với tên, số điện thoại, email, mã quảng cáo."
+    },
+    {
+      "name": "timestamp",
+      "type": "datetime",
+      "values": null,
+      "desc": "Lúc sự kiện xảy ra, giờ UTC dạng ISO 8601. Hàng đợi giữ nguyên thời điểm này khi gửi muộn (YC-9.3)."
+    },
+    {
+      "name": "platform",
+      "type": "enum",
+      "values": [
+        "android",
+        "ios"
+      ],
+      "desc": "Nền tảng"
+    },
+    {
+      "name": "app_version",
+      "type": "semver",
+      "values": null,
+      "desc": "Phiên bản ứng dụng, ví dụ 0.1.0"
+    }
+  ],
+  "events": {
+    "first_open": {
+      "req": "YC-9, YC-6.1",
+      "when": "Lần mở đầu tiên sau khi cài. Ứng dụng ghi lại thời điểm trên máy và chỉ gửi nếu người dùng chọn Đồng ý ở OB-01, ngay sau consent_changed, với thời điểm gốc.",
+      "not_when": "Người dùng chọn Không đồng ý: bản ghi bị bỏ, không gửi.",
+      "screens": [
+        "OB-01"
+      ],
+      "properties": {},
+      "metrics": [
+        "M1",
+        "M3"
+      ],
+      "status": "làm rõ"
+    },
+    "consent_changed": {
+      "req": "YC-9, YC-6.3, YC-6.4",
+      "when": "Người dùng chọn Đồng ý ở OB-01, hoặc bật công tắc Gửi sự kiện sử dụng ở ST-02.",
+      "not_when": "Rút lại đồng ý: không gửi gì, dừng ngay và xóa hàng đợi (YC-6.4).",
+      "screens": [
+        "OB-01",
+        "ST-02"
+      ],
+      "properties": {
+        "state": {
+          "type": "enum",
+          "desc": "Trạng thái mới",
+          "values": [
+            "granted"
+          ]
+        }
+      },
+      "metrics": [],
+      "status": "giữ"
+    },
+    "article_opened": {
+      "req": "YC-9, YC-1, YC-8.2, YC-8.8, YC-10.6",
+      "when": "Nội dung bài đã hiện: chế độ đọc dựng xong, hoặc trang gốc tải xong. Tính mỗi lần mở, kể cả mở lại.",
+      "not_when": "Mở thất bại (link sai, chưa hỗ trợ PDF, mất mạng, hủy ở EN-01): không có sự kiện.",
+      "screens": [
+        "EN-01 → RD-01",
+        "EN-01 → RD-02",
+        "OB-02, LN-01, HM-01, VB-01",
+        "HM-01",
+        "RD-01",
+        "HS-01, HS-02",
+        "VB-02",
+        "RV-02"
+      ],
+      "properties": {
+        "method": {
+          "type": "enum",
+          "desc": "Lần mở đầu (open_index = 1): bài vào ứng dụng bằng cách nào, gồm cả bài thêm từ iPhone rồi mở ở thẻ Đọc tiếp (share). Lần mở sau: người dùng chạm ở đâu.",
+          "values": [
+            "share",
+            "paste_link",
+            "sample",
+            "continue_card",
+            "auto_resume",
+            "history",
+            "vocab_entry",
+            "review_end"
+          ]
+        },
+        "display": {
+          "type": "enum",
+          "desc": "Cách hiển thị",
+          "values": [
+            "reader",
+            "original"
+          ]
+        },
+        "open_index": {
+          "type": "enum",
+          "desc": "Lần mở thứ mấy của bài này trên máy. Thay \"mở lần đầu hay mở lại\" của YC-9: vẫn suy ra được, và tính được M7.",
+          "values": [
+            "1",
+            "2",
+            "3+"
+          ]
+        }
+      },
+      "metrics": [
+        "M3",
+        "M5",
+        "M7",
+        "M8"
+      ],
+      "status": "giữ"
+    },
+    "continue_dismissed": {
+      "req": "YC-9, YC-8.9, #74",
+      "when": "Chọn \"Không đọc tiếp bài này\" ở menu ⋯ của thẻ Đọc tiếp, và thanh Hoàn tác hết thời gian mà không bị bấm.",
+      "not_when": "Người dùng bấm Hoàn tác.",
+      "screens": [
+        "HM-01"
+      ],
+      "properties": {
+        "progress_bucket": {
+          "type": "enum",
+          "desc": "Tiến độ bài, làm tròn xuống theo nấc 10%",
+          "values": [
+            "0",
+            "10",
+            "20",
+            "30",
+            "40",
+            "50",
+            "60",
+            "70",
+            "80",
+            "90"
+          ]
+        }
+      },
+      "metrics": [
+        "M3"
+      ],
+      "status": "làm rõ"
+    },
+    "article_finished": {
+      "req": "YC-9, YC-10.3, YC-10.12",
+      "when": "Bài chuyển sang Đã đọc xong: đọc tới 90% ở chế độ đọc hoặc tới cuối trang gốc, hoặc người dùng tự đánh dấu.",
+      "not_when": "Bài đã ở trạng thái Đã đọc xong.",
+      "screens": [
+        "RD-01",
+        "RD-01 (khối Xong bài)",
+        "HS-02",
+        "RD-02"
+      ],
+      "properties": {
+        "display": {
+          "type": "enum",
+          "desc": "Cách hiển thị",
+          "values": [
+            "reader",
+            "original"
+          ]
+        },
+        "how": {
+          "type": "enum",
+          "desc": "Cách chuyển trạng thái",
+          "values": [
+            "reached_end",
+            "marked_done"
+          ]
+        }
+      },
+      "metrics": [
+        "M3",
+        "M8"
+      ],
+      "status": "giữ"
+    },
+    "word_looked_up": {
+      "req": "YC-9, YC-2, YC-1.12",
+      "when": "Bảng tra mở cho một từ hoặc cụm; mỗi lần đổi sang từ khác khi bảng đang mở cũng tính là một lần tra.",
+      "not_when": null,
+      "screens": [
+        "RD-01 → LK-01",
+        "RD-02",
+        "LK-02"
+      ],
+      "properties": {
+        "in_dictionary": {
+          "type": "bool",
+          "desc": "Có trong gói từ điển; tên riêng và từ chưa có là false"
+        },
+        "source": {
+          "type": "enum",
+          "desc": "Nơi tra",
+          "values": [
+            "in_article",
+            "process_text"
+          ]
+        },
+        "highlighted": {
+          "type": "bool",
+          "desc": "Từ đang được tô vì đã lưu; luôn false ở trang gốc và menu chọn chữ"
+        },
+        "kind": {
+          "type": "enum",
+          "desc": "Từ hay cụm",
+          "values": [
+            "word",
+            "phrase"
+          ]
+        }
+      },
+      "metrics": [
+        "M3",
+        "M6",
+        "M9"
+      ],
+      "status": "giữ"
+    },
+    "sentence_translated": {
+      "req": "YC-9, YC-3",
+      "when": "Bản dịch đã hiện, hoặc dịch báo lỗi, sau khi bấm Dịch câu hay Dịch đoạn này.",
+      "not_when": "Bấm Để sau ở LK-03 (chưa dịch); bấm Ẩn bản dịch.",
+      "screens": [
+        "LK-01",
+        "LK-02",
+        "RV-01"
+      ],
+      "properties": {
+        "result": {
+          "type": "enum",
+          "desc": "Kết quả",
+          "values": [
+            "success",
+            "error"
+          ]
+        },
+        "error_type": {
+          "type": "enum",
+          "desc": "Chỉ có khi result = error",
+          "values": [
+            "offline_no_model",
+            "translate_failed",
+            "download_failed"
+          ]
+        }
+      },
+      "metrics": [
+        "M3"
+      ],
+      "status": "giữ"
+    },
+    "item_saved": {
+      "req": "YC-9, YC-4",
+      "when": "Bấm Lưu thành công: tạo mục mới hoặc thêm câu gốc vào mục có sẵn.",
+      "not_when": "Bấm Đã lưu để bỏ lưu: không có sự kiện.",
+      "screens": [
+        "LK-01",
+        "LK-02"
+      ],
+      "properties": {
+        "save_type": {
+          "type": "enum",
+          "desc": "Mục mới hay thêm câu",
+          "values": [
+            "new_item",
+            "add_sentence"
+          ]
+        },
+        "kind": {
+          "type": "enum",
+          "desc": "Từ hay cụm",
+          "values": [
+            "word",
+            "phrase"
+          ]
+        },
+        "sense": {
+          "type": "enum",
+          "desc": "Nghĩa đã chọn là nghĩa mặc định hay đã đổi",
+          "values": [
+            "default",
+            "changed"
+          ]
+        }
+      },
+      "metrics": [
+        "M1",
+        "M2",
+        "M3",
+        "M11"
+      ],
+      "status": "giữ"
+    },
+    "review_started": {
+      "req": "YC-9, YC-5, YC-5.9, #74",
+      "when": "Màn Gặp lại mở với thẻ đầu tiên của lượt.",
+      "not_when": null,
+      "screens": [
+        "HM-01",
+        "RD-01 (khối Xong bài)",
+        "RV-02"
+      ],
+      "properties": {
+        "card_count": {
+          "type": "int",
+          "desc": "Số thẻ của lượt",
+          "min": 1,
+          "max": 20
+        },
+        "source": {
+          "type": "enum",
+          "desc": "Nơi bắt đầu",
+          "values": [
+            "home",
+            "finish_block",
+            "next_round"
+          ]
+        },
+        "returning": {
+          "type": "bool",
+          "desc": "Lượt đầu sau khi vắng từ 3 ngày (YC-5.9)"
+        }
+      },
+      "metrics": [
+        "M2",
+        "M3",
+        "M4",
+        "M10"
+      ],
+      "status": "giữ"
+    },
+    "card_answered": {
+      "req": "YC-9, YC-5.7",
+      "when": "Chấm Nhớ hoặc Chưa nhớ. Thẻ quay lại do Chưa nhớ được chấm lần nữa thì gửi lần nữa.",
+      "not_when": null,
+      "screens": [
+        "RV-01"
+      ],
+      "properties": {
+        "card_type": {
+          "type": "enum",
+          "desc": "Kiểu thẻ",
+          "values": [
+            "sentence",
+            "word"
+          ]
+        },
+        "result": {
+          "type": "enum",
+          "desc": "Kết quả",
+          "values": [
+            "remembered",
+            "forgot"
+          ]
+        }
+      },
+      "metrics": [
+        "M3"
+      ],
+      "status": "giữ"
+    },
+    "card_undone": {
+      "req": "YC-9, YC-5.13",
+      "when": "Bấm Hoàn tác trên thanh sau khi chấm.",
+      "not_when": null,
+      "screens": [
+        "RV-01"
+      ],
+      "properties": {
+        "card_type": {
+          "type": "enum",
+          "desc": "Kiểu thẻ",
+          "values": [
+            "sentence",
+            "word"
+          ]
+        }
+      },
+      "metrics": [
+        "M3"
+      ],
+      "status": "giữ"
+    },
+    "review_completed": {
+      "req": "YC-9, YC-5.12",
+      "when": "Chấm xong thẻ cuối và màn kết thúc hiện. Một lần mỗi lượt.",
+      "not_when": "Thoát giữa lượt (YC-5.15): kết quả đã có trong card_answered.",
+      "screens": [
+        "RV-01 → RV-02"
+      ],
+      "properties": {
+        "cards_reviewed": {
+          "type": "int",
+          "desc": "Số từ khác nhau đã chấm trong lượt",
+          "min": 1,
+          "max": 20
+        },
+        "cards_remembered": {
+          "type": "int",
+          "desc": "Số từ có lần chấm đầu là Nhớ; khớp tiêu đề \"Bạn nhớ X trên Y từ\"",
+          "min": 0,
+          "max": 20
+        }
+      },
+      "metrics": [
+        "M4"
+      ],
+      "status": "giữ"
+    },
+    "audio_played": {
+      "req": "YC-9, YC-2.7",
+      "when": "Âm thanh bắt đầu phát.",
+      "not_when": "Bấm để dừng âm thanh đang phát.",
+      "screens": [
+        "LK-01, LK-02",
+        "RV-01",
+        "VB-02"
+      ],
+      "properties": {
+        "audio_source": {
+          "type": "enum",
+          "desc": "Nguồn âm thanh",
+          "values": [
+            "pack",
+            "device_tts"
+          ]
+        }
+      },
+      "metrics": [
+        "M3"
+      ],
+      "status": "giữ"
+    },
+    "vocab_exported": {
+      "req": "YC-9, YC-6.10",
+      "when": "Tệp CSV đã tạo xong và bảng chia sẻ của hệ thống đã mở.",
+      "not_when": "Sổ từ trống; tạo tệp lỗi. Ứng dụng không biết người dùng có gửi tệp đi hay không.",
+      "screens": [
+        "ST-01",
+        "ST-02",
+        "DL-01"
+      ],
+      "properties": {},
+      "metrics": [
+        "M3"
+      ],
+      "status": "giữ"
+    }
+  },
+  "metrics": [
+    {
+      "id": "M1",
+      "name": "Tỷ lệ kích hoạt",
+      "formula": "Trong số mã cài đặt có first_open, phần có từ 5 item_saved trở lên trong 7 × 24 giờ sau first_open.",
+      "target": "Cổng 2: ≥ 50%",
+      "events": [
+        "first_open",
+        "item_saved"
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "Tỷ lệ ôn hôm sau",
+      "formula": "Trong số mã cài đặt có item_saved vào ngày D (ngày đầu tiên có lưu), phần có review_started vào ngày D + 1. Ngày tính theo giờ Việt Nam (UTC+7).",
+      "target": "Cổng 2: ≥ 40%",
+      "events": [
+        "item_saved",
+        "review_started"
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "Giữ chân tuần 4",
+      "formula": "Trong số mã cài đặt có first_open, phần có ít nhất một sự kiện (trừ consent_changed) trong ngày 22 đến 28 sau first_open.",
+      "target": "Cổng 2: ≥ 25%",
+      "events": [
+        "first_open",
+        "*"
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "Phiên ôn mỗi tuần",
+      "formula": "Số review_started của mỗi mã cài đặt trong một tuần; người dùng hoạt động là mã có ít nhất một sự kiện trong tuần. Báo cả số review_completed.",
+      "target": "Cổng 2: người dùng hoạt động có ≥ 3 phiên mỗi tuần",
+      "events": [
+        "review_started",
+        "review_completed"
+      ]
+    },
+    {
+      "id": "M5",
+      "name": "Mở bài thành công ở chế độ đọc",
+      "formula": "article_opened có open_index = 1 và display = reader, chia cho mọi article_opened có open_index = 1.",
+      "target": "Theo dõi; thử nghiệm 1 đặt ngưỡng 80%",
+      "events": [
+        "article_opened"
+      ]
+    },
+    {
+      "id": "M6",
+      "name": "Tra từ không có trong từ điển",
+      "formula": "word_looked_up có in_dictionary = false, chia cho mọi word_looked_up.",
+      "target": "Theo dõi",
+      "events": [
+        "word_looked_up"
+      ]
+    },
+    {
+      "id": "M7",
+      "name": "Bài được mở lại để đọc tiếp",
+      "formula": "article_opened có open_index = 2, chia cho article_opened có open_index = 1.",
+      "target": "Theo dõi",
+      "events": [
+        "article_opened"
+      ]
+    },
+    {
+      "id": "M8",
+      "name": "Bài được đọc xong",
+      "formula": "article_finished chia cho article_opened có open_index = 1.",
+      "target": "Theo dõi",
+      "events": [
+        "article_finished",
+        "article_opened"
+      ]
+    },
+    {
+      "id": "M9",
+      "name": "Lần tra rơi vào từ đang được tô",
+      "formula": "word_looked_up có highlighted = true, chia cho word_looked_up có source = in_article.",
+      "target": "Theo dõi",
+      "events": [
+        "word_looked_up"
+      ]
+    },
+    {
+      "id": "M10",
+      "name": "Phiên ôn theo nơi bắt đầu",
+      "formula": "review_started theo source; so với M4 để biết Gặp lại đặt dưới Đọc tiếp có làm giảm số phiên không (#74).",
+      "target": "Theo dõi; đảo thứ tự nếu thấp hơn kỳ vọng",
+      "events": [
+        "review_started"
+      ]
+    },
+    {
+      "id": "M11",
+      "name": "Đổi nghĩa chọn sẵn",
+      "formula": "item_saved có sense = changed, chia cho mọi item_saved. Kiểm chứng giả định ở mục 9.2.",
+      "target": "Giả định: hiếm",
+      "events": [
+        "item_saved"
+      ]
+    }
+  ]
+}

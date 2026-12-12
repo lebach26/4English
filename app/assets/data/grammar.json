@@ -1,0 +1,67 @@
+[
+  {
+    "mediumTopicName": "Thì hiện tại (Present Tenses)",
+    "smallTopics": [
+      {
+        "title": "Present Simple Tense (Thì hiện tại đơn)",
+        "content": "<h2>Present Simple — Thì hiện tại đơn</h2><p><b>Cách dùng:</b> diễn tả thói quen, sự thật hiển nhiên, lịch trình cố định.</p><h3>Công thức</h3><ul><li>Khẳng định: S + V(s/es)</li><li>Phủ định: S + do/does + not + V</li><li>Nghi vấn: Do/Does + S + V?</li></ul><h3>Dấu hiệu nhận biết</h3><p>always, usually, often, sometimes, every day, every week...</p><h3>Ví dụ</h3><p><i>She <b>works</b> at a hospital.</i><br>Cô ấy làm việc ở bệnh viện.</p><p><i>They <b>do not play</b> football on Monday.</i><br>Họ không chơi bóng đá vào thứ Hai.</p>"
+      },
+      {
+        "title": "Present Continuous Tense (Thì hiện tại tiếp diễn)",
+        "content": "<h2>Present Continuous — Thì hiện tại tiếp diễn</h2><p><b>Cách dùng:</b> diễn tả hành động đang xảy ra ngay lúc nói hoặc quanh thời điểm nói.</p><h3>Công thức</h3><ul><li>Khẳng định: S + am/is/are + V-ing</li><li>Phủ định: S + am/is/are + not + V-ing</li><li>Nghi vấn: Am/Is/Are + S + V-ing?</li></ul><h3>Dấu hiệu nhận biết</h3><p>now, right now, at the moment, Look!, Listen!...</p><h3>Ví dụ</h3><p><i>I <b>am studying</b> English now.</i><br>Bây giờ tôi đang học tiếng Anh.</p>"
+      },
+      {
+        "title": "Present Perfect Tense (Thì hiện tại hoàn thành)",
+        "content": "<h2>Present Perfect — Thì hiện tại hoàn thành</h2><p><b>Cách dùng:</b> diễn tả hành động đã xảy ra trong quá khứ nhưng còn liên quan tới hiện tại, hoặc chưa xác định rõ thời gian.</p><h3>Công thức</h3><ul><li>Khẳng định: S + have/has + V3/ed</li><li>Phủ định: S + have/has + not + V3/ed</li><li>Nghi vấn: Have/Has + S + V3/ed?</li></ul><h3>Dấu hiệu nhận biết</h3><p>already, yet, just, ever, never, since, for...</p><h3>Ví dụ</h3><p><i>I <b>have finished</b> my homework.</i><br>Tôi đã làm xong bài tập.</p>"
+      }
+    ]
+  },
+  {
+    "mediumTopicName": "Thì quá khứ (Past Tenses)",
+    "smallTopics": [
+      {
+        "title": "Past Simple Tense (Thì quá khứ đơn)",
+        "content": "<h2>Past Simple — Thì quá khứ đơn</h2><p><b>Cách dùng:</b> diễn tả hành động đã xảy ra và kết thúc hoàn toàn trong quá khứ.</p><h3>Công thức</h3><ul><li>Khẳng định: S + V2/ed</li><li>Phủ định: S + did + not + V</li><li>Nghi vấn: Did + S + V?</li></ul><h3>Dấu hiệu nhận biết</h3><p>yesterday, last week, ago, in 2020...</p><h3>Ví dụ</h3><p><i>He <b>visited</b> Hanoi last summer.</i><br>Anh ấy đã thăm Hà Nội mùa hè năm ngoái.</p>"
+      },
+      {
+        "title": "Past Continuous Tense (Thì quá khứ tiếp diễn)",
+        "content": "<h2>Past Continuous — Thì quá khứ tiếp diễn</h2><p><b>Cách dùng:</b> diễn tả hành động đang xảy ra tại một thời điểm trong quá khứ.</p><h3>Công thức</h3><ul><li>Khẳng định: S + was/were + V-ing</li><li>Phủ định: S + was/were + not + V-ing</li><li>Nghi vấn: Was/Were + S + V-ing?</li></ul><h3>Ví dụ</h3><p><i>They <b>were watching</b> TV at 8 p.m.</i><br>Lúc 8 giờ tối họ đang xem TV.</p>"
+      }
+    ]
+  },
+  {
+    "mediumTopicName": "Danh từ & Đại từ (Nouns & Pronouns)",
+    "smallTopics": [
+      {
+        "title": "Countable and Uncountable Nouns (Danh từ đếm được và không đếm được)",
+        "content": "<h2>Danh từ đếm được & không đếm được</h2><p>Xác định một từ đếm được hay không giúp chọn đúng mạo từ (a/an) và dạng động từ (số ít hay số nhiều).</p><h3>1. Danh từ đếm được</h3><ul><li>chỉ những thứ có thể đếm được;</li><li>có dạng số ít và số nhiều. Số ít đi với a/an; số nhiều có thể dùng với some.</li></ul><p>Ví dụ: a book → two books.</p><h3>2. Danh từ không đếm được</h3><ul><li>chỉ những thứ không thể đếm trực tiếp (nước, thông tin, tiền...);</li><li>luôn ở dạng số ít, không dùng a/an.</li></ul><p>Ví dụ: water, information, money.</p>"
+      },
+      {
+        "title": "Possessive Adjectives and Pronouns (Tính từ & đại từ sở hữu)",
+        "content": "<h2>Tính từ & đại từ sở hữu</h2><h3>Tính từ sở hữu (đứng trước danh từ)</h3><p>my, your, his, her, its, our, their</p><p><i>This is <b>my</b> book.</i></p><h3>Đại từ sở hữu (đứng một mình)</h3><p>mine, yours, his, hers, ours, theirs</p><p><i>This book is <b>mine</b>.</i></p>"
+      }
+    ]
+  },
+  {
+    "mediumTopicName": "Câu & Mệnh đề (Sentences & Clauses)",
+    "smallTopics": [
+      {
+        "title": "Conditional Sentences (Câu điều kiện)",
+        "content": "<h2>Câu điều kiện</h2><h3>Loại 0 — sự thật hiển nhiên</h3><p>If + S + V(s/es), S + V(s/es).<br><i>If you heat ice, it melts.</i></p><h3>Loại 1 — có thật ở hiện tại/tương lai</h3><p>If + S + V(s/es), S + will + V.<br><i>If it rains, I will stay home.</i></p><h3>Loại 2 — không có thật ở hiện tại</h3><p>If + S + V2/ed, S + would + V.<br><i>If I were rich, I would travel.</i></p><h3>Loại 3 — không có thật trong quá khứ</h3><p>If + S + had + V3, S + would have + V3.<br><i>If I had studied, I would have passed.</i></p>"
+      },
+      {
+        "title": "Passive Voice (Câu bị động)",
+        "content": "<h2>Câu bị động</h2><p><b>Cách dùng:</b> khi muốn nhấn mạnh đối tượng chịu tác động hơn là người thực hiện.</p><h3>Công thức</h3><p>S + be + V3/ed + (by O)</p><h3>Ví dụ</h3><p>Chủ động: <i>They <b>built</b> this house in 1990.</i><br>Bị động: <i>This house <b>was built</b> in 1990.</i></p>"
+      }
+    ]
+  },
+  {
+    "mediumTopicName": "Tính từ & So sánh (Adjectives & Comparison)",
+    "smallTopics": [
+      {
+        "title": "Comparative and Superlative Adjectives (So sánh hơn và nhất)",
+        "content": "<h2>So sánh hơn & so sánh nhất</h2><h3>Tính từ ngắn (1 âm tiết)</h3><p>So sánh hơn: adj + <b>-er</b> + than → <i>taller than</i><br>So sánh nhất: the + adj + <b>-est</b> → <i>the tallest</i></p><h3>Tính từ dài (2+ âm tiết)</h3><p>So sánh hơn: <b>more</b> + adj + than → <i>more beautiful than</i><br>So sánh nhất: the <b>most</b> + adj → <i>the most beautiful</i></p><h3>Bất quy tắc</h3><p>good → better → the best<br>bad → worse → the worst</p>"
+      }
+    ]
+  }
+]

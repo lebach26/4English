@@ -1,0 +1,6 @@
+# Dữ liệu tải về và kho dựng ra — tái tạo được bằng `lexicon run`.
+data/
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/

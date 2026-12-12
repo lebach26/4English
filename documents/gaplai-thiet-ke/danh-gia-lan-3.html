@@ -1,0 +1,252 @@
+<title>Độ hoàn thiện thiết kế, lần 3</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Bố cục: cùng hệ với báo cáo lần 1 và lần 2 để dễ so;  một cột đọc, thang 6 giai đoạn ở đầu, bảng cuộn ngang trong khung riêng, nhãn trạng thái có chữ và chấm hình */
+:root{
+  --bg:#FFFFFF; --surface:#F7F6F3; --ink:#222222; --ink-2:#686661; --rule:#E6E3DD;
+  --accent:#BD4235; --on-accent:#FFFFFF; --accent-soft:#FCECE9;
+  --hl:#FFF1C2; --hl-line:#B7791F; --ok:#2E7D4F; --ok-soft:#E6F2EA; --nv:#EEEDEA;
+  --font-ui:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#1C1C1E; --surface:#2A2A2C; --ink:#E8E6E3; --ink-2:#A3A19D; --rule:#3A3A3C; --accent:#F08A7E; --on-accent:#1C1C1E; --accent-soft:#3D2522; --hl:#4A3A12; --hl-line:#E0A93B; --ok:#5DBB7E; --ok-soft:#1E3326; --nv:#333336; color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#1C1C1E; --surface:#2A2A2C; --ink:#E8E6E3; --ink-2:#A3A19D; --rule:#3A3A3C; --accent:#F08A7E; --on-accent:#1C1C1E; --accent-soft:#3D2522; --hl:#4A3A12; --hl-line:#E0A93B; --ok:#5DBB7E; --ok-soft:#1E3326; --nv:#333336; color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:1.62}
+a{color:var(--accent);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+code{font-family:var(--font-mono);font-size:13px;background:var(--surface);padding:1px 5px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding-block:0 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.hero{padding:40px 0 4px;max-width:800px}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
+h1{font-size:clamp(30px,4.4vw,42px);line-height:1.15;font-weight:700;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:18px;color:var(--ink-2);margin:0 0 18px;max-width:720px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--ink-2)}
+.meta strong{color:var(--ink);font-weight:600}
+h2{font-size:25px;line-height:1.25;font-weight:600;margin:60px 0 12px;text-wrap:balance;scroll-margin-top:16px}
+h3{font-size:18px;font-weight:600;margin:30px 0 8px;line-height:1.35;text-wrap:balance}
+p{margin:0 0 14px}
+.prose{max-width:740px}
+.muted{color:var(--ink-2)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:24px 0 0;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.toc a{font-size:13.5px;font-weight:500;text-decoration:none;color:var(--ink);padding:5px 12px;border-radius:999px;background:var(--surface)}
+.toc a:hover{background:var(--accent-soft);color:var(--accent)}
+/* thang giai đoạn */
+.ladder{list-style:none;padding:0;margin:26px 0 10px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media (max-width:820px){.ladder{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:460px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ladder li{border:1.5px solid var(--rule);border-radius:12px;padding:10px 12px;min-width:0;background:var(--bg)}
+.ladder .n{font-size:12px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.ladder b{display:block;font-size:14.5px;line-height:1.3;margin:2px 0 6px}
+.ladder span{display:block;font-size:12.5px;line-height:1.35;color:var(--ink-2)}
+.ladder li.done{background:var(--surface)}
+.ladder li.here{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ladder li.here .n{color:var(--accent)}
+.verdict{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:14px 0 6px}
+@media (max-width:700px){.verdict{grid-template-columns:1fr}}
+.verdict > div{background:var(--surface);border-radius:14px;padding:16px 18px;min-width:0}
+.verdict .k{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.verdict .v{font-size:20px;font-weight:700;line-height:1.3;margin:4px 0 6px}
+.verdict p{font-size:14.5px;margin:0;color:var(--ink-2)}
+/* nhãn trạng thái */
+.s{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;line-height:1.4;padding:2px 9px;border-radius:999px;white-space:nowrap;color:var(--ink)}
+.s::before{content:"";width:8px;height:8px;border-radius:50%;flex:none}
+.s.ok{background:var(--ok-soft)}.s.ok::before{background:var(--ok)}
+.s.pt{background:var(--hl)}.s.pt::before{background:var(--hl-line);border-radius:2px}
+.s.ms{background:var(--accent-soft)}.s.ms::before{background:var(--accent);border-radius:0}
+.s.nv{background:var(--nv)}.s.nv::before{background:transparent;border:1.5px solid var(--ink-2)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px;color:var(--ink-2);margin:10px 0 4px}
+.tbl{overflow-x:auto;margin:10px 0 22px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--rule)}
+thead th{font-size:12.5px;font-weight:600;color:var(--ink-2);border-bottom:1.5px solid var(--ink-2)}
+td:first-child{font-weight:600}
+td.c{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.bad td{background:var(--accent-soft)}
+.tbl.narrow table{min-width:600px}
+.note{background:var(--surface);border-radius:14px;padding:16px 20px;margin:8px 0 22px;font-size:15px;max-width:800px}
+.note p:last-child,.note ul:last-child{margin-bottom:0}
+.note.warn{background:var(--accent-soft)}
+ul.plain,ol.plain{padding-left:22px;margin:0 0 14px;max-width:760px}
+ul.plain li,ol.plain li{margin-bottom:7px}
+.qa{display:grid;gap:14px;max-width:800px}
+.qa > div{border-top:2px solid var(--ink);padding-top:10px}
+.qa b.q{display:block;font-size:16.5px;margin-bottom:6px}
+.qa p,.qa ul{margin:0 0 8px}
+.final{border:2px solid var(--ink);border-radius:16px;padding:20px 22px;max-width:820px;margin:10px 0 18px}
+.final .v{font-size:22px;font-weight:700;line-height:1.3;margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+tr.grp td{background:var(--surface);font-size:13.5px}
+</style>
+<div class="wrap">
+<header class="hero">
+  <p class="eyebrow">Gaplai · đánh giá thiết kế, lần 3</p>
+  <h1>Độ hoàn thiện thiết kế, lần 3</h1>
+  <p class="lede">Đánh giá lại sau khi làm xong mọi việc thiết kế còn dở ở lần 2. Mỗi con số dưới đây là kết quả tôi đo hoặc chạy được trong phiên này. Thiết kế đã chốt không bị đổi; các chi tiết mới tôi tự chọn được liệt kê riêng để bạn xác nhận.</p>
+  <div class="meta">
+    <span><strong>Ngày</strong> 14/10/2026</span>
+    <span><strong>Đối tượng</strong> high-fidelity 0.8, prototype 0.6, hệ thống thiết kế 0.3.1, Bảng chữ 0.2, Bảng sự kiện 0.2, requirements 1.0, Gói bàn giao 1.0</span>
+    <span><strong>Lần trước</strong> high-fidelity 0.7, prototype 0.5, kết luận B</span>
+  </div>
+  <nav class="toc" aria-label="Mục lục">
+    <a href="#ket-luan">Kết luận nhanh</a><a href="#so-sanh">Đã làm từ lần 2</a><a href="#pham-vi">Đã kiểm tra gì</a><a href="#bang">Bảng đánh giá</a><a href="#loi">Lỗi tìm thấy</a><a href="#chon">Chi tiết cần xác nhận</a><a href="#sau-cau">Sáu câu hỏi</a><a href="#ke-hoach">Việc còn lại</a><a href="#cuoi">Kết luận cuối</a>
+  </nav>
+</header>
+
+<section id="ket-luan">
+<h2>Kết luận nhanh</h2>
+<ol class="ladder" aria-label="Sáu giai đoạn trưởng thành của thiết kế">
+  <li class="done"><span class="n">1</span><b>Concept</b><span>Đạt</span></li>
+  <li class="done"><span class="n">2</span><b>Low-fidelity wireframe</b><span>Đạt: 24 mã màn, 11 luồng</span></li>
+  <li class="here" aria-current="step"><span class="n">3 · đang ở đây</span><b>High-fidelity prototype</b><span>58 khung; prototype chạy trọn 7 nhiệm vụ thử</span></li>
+  <li><span class="n">4</span><b>Validated design</b><span>Chưa: 0 buổi thử; kịch bản đã sẵn</span></li>
+  <li class="done"><span class="n">5</span><b>Production-ready UI/UX</b><span>Phần thiết kế đã đủ: trạng thái, tiếp cận, cỡ chữ 200%; còn biểu tượng ứng dụng</span></li>
+  <li class="done"><span class="n">6</span><b>Developer-ready spec</b><span>Đủ: nguồn chuẩn, script giữ khớp, 222 điểm nghiệm thu</span></li>
+</ol>
+<div class="verdict">
+  <div><div class="k">Giai đoạn</div><div class="v">3 theo thang; nội dung của 5 và 6 đã xong</div><p>Thang đặt "đã kiểm chứng" trước "sẵn sàng sản xuất". Chưa có buổi thử nào với người dùng, nên tôi không xếp cao hơn 3 dù phần đặc tả đã đủ để bàn giao.</p></div>
+  <div><div class="k">Kết luận</div><div class="v">C. Đủ chuẩn để bàn giao thiết kế</div><p>Đặc tả, trạng thái và tương tác đã đủ rõ để viết code. Việc còn mở đều ghi rõ người làm và điều kiện xong. Code sản phẩm vẫn chờ Cổng 1 (#77).</p></div>
+</div>
+<div class="prose">
+<p>Bốn lý do lần 2 chưa cho C đã được xử lý: hệ thống thiết kế nhận lại bố cục, 11 thành phần gốc và tiếp cận (P0-5); thêm 20 khung gồm trạng thái còn thiếu, trình đọc màn hình và cỡ chữ 200%; Bảng chữ và Bảng sự kiện đã duyệt; Lịch sử có xóa toàn bộ. Gói bàn giao ghi nguồn chuẩn cho từng phần và danh sách nghiệm thu theo màn.</p>
+<p>Còn một việc P0, thuộc về dữ liệu chứ không phải thiết kế: nguồn từ điển (P0-3). Nó chỉ chặn phần bảng tra, và bảng tra đã có đặc tả cho cấu trúc dữ liệu đang giả định.</p>
+</div>
+</section>
+
+<section id="so-sanh">
+<h2>Đã làm từ lần 2</h2>
+<div class="tbl"><table>
+<thead><tr><th style="width:10%">Mã</th><th style="width:26%">Việc</th><th style="width:14%">Lần 2</th><th style="width:14%">Bây giờ</th><th>Bằng chứng</th></tr></thead>
+<tbody>
+<tr><td>P0-5</td><td>Đưa phần còn đúng của Phase 3 vào hệ thống thiết kế</td><td><span class="s ms">Missing</span></td><td><span class="s ok">Complete</span></td><td>Hệ thống thiết kế 0.3.1: Bố cục chung, 11 thành phần gốc, Tiếp cận, Ca biên; <code>check_ds.py</code> 0 lỗi; Phase 3 gắn biển đã thay thế</td></tr>
+<tr><td>P1-1, P1-12</td><td>Khung trạng thái còn thiếu; xóa toàn bộ lịch sử</td><td><span class="s pt">Partially complete</span></td><td><span class="s ok">Complete</span></td><td>13 khung mới: đồng ý lại, menu thẻ Đọc tiếp, ô dán link, đang dịch, đang tải bộ dịch, cụm chưa có, menu Kiểu thẻ, thẻ theo từ, tìm không thấy, menu và trạng thái trống của Lịch sử, chọn Mở bài nhanh, xóa dữ liệu bước 2</td></tr>
+<tr><td>P1-4</td><td>Tra từ bằng trình đọc màn hình</td><td><span class="s ms">Missing</span></td><td><span class="s ok">Complete</span></td><td>Quy tắc 5 bước trong Hệ thống thiết kế; 3 khung ở nhóm Tiếp cận; mã chữ <code>sr*</code> trong Bảng chữ</td></tr>
+<tr><td>P1-5</td><td>Cỡ chữ 200%</td><td><span class="s ms">Missing</span></td><td><span class="s ok">Complete</span></td><td>Quy tắc cụ thể (công thức, ngưỡng); 4 khung phóng chữ thật bằng script; kiểm tự động 0 chữ tràn, 0 nút cắt chữ</td></tr>
+<tr><td>P1-7, P1-8, P1-11</td><td>Bảng chữ, Bảng sự kiện, 7 điểm chờ duyệt</td><td><span class="s pt">Partially complete</span></td><td><span class="s ok">Complete</span></td><td>Bản 0.2, quyết định #81–#88; 403 mục chữ; 14 sự kiện</td></tr>
+<tr><td>P1-9</td><td>Thử 5 người</td><td><span class="s ms">Missing</span></td><td><span class="s pt">Partially complete</span></td><td>Kịch bản xong: 8 giả định, 7 nhiệm vụ, phiếu quan sát, thang mức độ, quy tắc quyết định; prototype có chế độ thử trên điện thoại. Buổi thử chưa chạy</td></tr>
+<tr><td>P2-5</td><td>Danh sách nghiệm thu giao diện</td><td><span class="s ms">Missing</span></td><td><span class="s ok">Complete</span></td><td>Gói bàn giao: 222 điểm so khung theo 24 màn, 8 điểm kiểm chung, mã chữ và sự kiện của từng màn</td></tr>
+<tr><td>P2-7</td><td>Đồng bộ nốt prototype</td><td><span class="s pt">Partially complete</span></td><td><span class="s ok">Complete</span></td><td>Cài đặt theo nhóm; menu bật lên cho Lịch sử và Gặp lại; hộp thoại xóa dữ liệu như high-fidelity</td></tr>
+<tr><td>P2-8</td><td>Dọn tài liệu</td><td><span class="s pt">Partially complete</span></td><td><span class="s ok">Complete</span></td><td>Tổng kết có #44–#88 và mục trạng thái thiết kế; ST-05 đã bỏ</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="pham-vi">
+<h2>Những gì tôi thực sự đã kiểm tra</h2>
+<div class="tbl"><table>
+<thead><tr><th style="width:18%">Nguồn</th><th>Cách kiểm tra</th><th style="width:34%">Kết quả</th></tr></thead>
+<tbody>
+<tr><td>Token</td><td><code>check_tokens.py</code>: so khối token trong high-fidelity, prototype với tệp sinh từ một nguồn</td><td>0 giá trị lệch</td></tr>
+<tr><td>Hệ thống thiết kế</td><td><code>check_ds.py</code>: dò giá trị cũ, tên token và mã chữ không có thật</td><td>0 lỗi</td></tr>
+<tr><td>Chữ</td><td><code>check_copy.py</code>: trích chữ từ 58 khung (DOM) và mã prototype, so với Bảng chữ; dò chữ cấm</td><td>403 mục; 0 lỗi; 0 chuỗi lạ; có ở high-fidelity 289, ở prototype 300. Phần còn lại là nhãn trình đọc màn hình, chữ hệ thống, tệp CSV, mẫu định dạng</td></tr>
+<tr><td>Sự kiện</td><td><code>test_events.py</code>: chạy các luồng prototype, thêm bước đổi sang thẻ theo từ; so mọi bản ghi với <code>events.json</code></td><td>14/14 sự kiện; 32 bản ghi; 0 sai; 0 chứa nội dung; <code>card_type</code> ghi đúng cả hai giá trị</td></tr>
+<tr><td>Nhiệm vụ thử</td><td>Chạy tự động 7 nhiệm vụ của kịch bản ở chế độ thử, cỡ 390 × 780, chế độ chạm</td><td>7/7 xong, 0 lỗi script; đóng bảng tra giữ nguyên vị trí cuộn</td></tr>
+<tr><td>Luồng prototype</td><td>Chạy lại bài thử luồng của lần 2, thường và giảm chuyển động</td><td>Mọi bước đúng; 0 lỗi script</td></tr>
+<tr><td>Trợ năng, kích thước</td><td>Đi qua 26 trạng thái prototype ở 370, 360, 320 điểm</td><td>0 điều khiển thiếu tên; 0 tràn ngang; ở 320 chỉ tiêu đề thanh trên rút gọn bằng “…” đúng quy tắc</td></tr>
+<tr><td>Cỡ chữ 200%</td><td>Dò từng dòng chữ trong 4 khung 200% so với mép màn; dò nút có chữ bị cắt</td><td>0 dòng tràn; 0 nút cắt chữ</td></tr>
+<tr><td>Hình ảnh</td><td>Chụp 20 khung mới ở nền sáng và tối, xem từng khung</td><td>Sửa vị trí chú thích; tìm và sửa lỗi ô dán link (mục Lỗi tìm thấy)</td></tr>
+</tbody></table></div>
+<div class="note"><p><b>Chưa kiểm được:</b> máy thật Android và iPhone, TalkBack và VoiceOver thật, người dùng thật. Mọi kiểm tra trên chạy trong Chromium, kể cả giả lập điện thoại.</p></div>
+</section>
+
+<section id="bang">
+<h2>Bảng đánh giá</h2>
+<div class="tbl"><table>
+<thead><tr><th style="width:20%">Tiêu chí</th><th style="width:13%">Trạng thái</th><th style="width:31%">Bằng chứng</th><th style="width:20%">Thiếu sót</th><th>Việc cần làm</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="5"><b>A. Visual design</b></td></tr>
+<tr><td>Chữ, phân cấp, màu, tương phản, khoảng cách</td><td><span class="s ok">Complete</span></td><td>Thang chữ và khoảng cách từ token; 51/51 ô tương phản; khung mới chỉ dùng cặp màu sẵn có</td><td>Không</td><td>Không</td></tr>
+<tr><td>Biểu tượng</td><td><span class="s pt">Partially complete</span></td><td>Bộ Lucide nét 1,75, bảng tên; quy tắc ô chữ cái</td><td>Biểu tượng ứng dụng</td><td>P1-6, sau khi chốt tên</td></tr>
+<tr><td>Độ hoàn thiện, nhất quán các màn</td><td><span class="s ok">Complete</span></td><td>58 khung, 24/24 mã màn; ba nền</td><td>Không</td><td>Không</td></tr>
+<tr class="grp"><td colspan="5"><b>B. UX completeness</b></td></tr>
+<tr><td>Hành trình, điều hướng, quay lại</td><td><span class="s ok">Complete</span></td><td>11 luồng; bảng chuyển màn thêm 4 dòng; 7 nhiệm vụ chạy trọn</td><td>Không</td><td>Không</td></tr>
+<tr><td>Trạng thái đang tải, trống, lỗi, xong, tắt</td><td><span class="s ok">Complete</span></td><td>Đang dịch, đang tải bộ dịch, lỗi dịch, link sai, quá 8 giây, mất mạng, ba trạng thái trống, tìm không thấy, Hoàn tác</td><td>Không</td><td>Không</td></tr>
+<tr><td>Xác nhận, xử lý lỗi, ngoại lệ</td><td><span class="s ok">Complete</span></td><td>Xóa dữ liệu hai bước; xóa khác dùng Hoàn tác; bảng Ca biên</td><td>Chưa thử trên dữ liệu thật</td><td>P2-4, trong lúc phát triển</td></tr>
+<tr><td>Tiếp cận, nhiều cỡ màn</td><td><span class="s pt">Partially complete</span></td><td>Quy tắc và 7 khung; kiểm tự động 0 tràn ở 3 cỡ màn và ở 200%</td><td>Chưa thử trên trình đọc màn hình thật</td><td>Thử TalkBack, VoiceOver khi có bản chạy được</td></tr>
+<tr class="grp"><td colspan="5"><b>C. Design system</b></td></tr>
+<tr><td>Token, biến thể, trạng thái, quy tắc dùng</td><td><span class="s ok">Complete</span></td><td>Một nguồn; Dart, CSS, trang sinh tự động; 11 thành phần gốc có đặc tả</td><td>Không</td><td>Không</td></tr>
+<tr class="grp"><td colspan="5"><b>D. Developer handoff</b></td></tr>
+<tr><td>Danh sách màn, đặc tả thành phần, chuyển màn, chuyển động</td><td><span class="s ok">Complete</span></td><td>Gói bàn giao; Hệ thống thiết kế 0.3.1</td><td>Không</td><td>Không</td></tr>
+<tr><td>Responsive, vùng an toàn</td><td><span class="s pt">Partially complete</span></td><td>Bố cục chung; 680 điểm cho máy tính bảng</td><td>Khóa màn dọc mới là đề xuất mặc định</td><td>P2-2, bạn quyết</td></tr>
+<tr><td>Dữ liệu mẫu, dữ liệu thật</td><td><span class="s pt">Partially complete</span></td><td>Đặc tả bảng tra theo cấu trúc dữ liệu đang giả định</td><td>Nguồn từ điển chưa chốt</td><td>P0-3</td></tr>
+<tr><td>Tích hợp ngoài</td><td><span class="s ok">Complete</span></td><td>PostHog, Sentry có cổng đồng ý; ML Kit; điểm vào Chia sẻ và menu chọn chữ trong requirements</td><td>Không có máy chủ riêng ở Bản 0</td><td>Không</td></tr>
+<tr class="grp"><td colspan="5"><b>E. Validation and production readiness</b></td></tr>
+<tr><td>Đã kiểm thử thực tế</td><td><span class="s pt">Partially complete</span></td><td>Bốn script kiểm và ba bài chạy tự động</td><td>Không thay được máy thật, người thật</td><td>P1-9, P1-10</td></tr>
+<tr><td>Giả định, usability</td><td><span class="s ms">Missing</span></td><td>8 giả định ghi trong kịch bản thử</td><td>0 buổi thử</td><td>P1-9</td></tr>
+<tr><td>Lỗi, không nhất quán</td><td><span class="s ok">Complete</span></td><td>0 lệch token, 0 chữ lạ, 0 sự kiện sai; 4 lỗi tìm thấy lần này đã sửa</td><td>Không</td><td>Không</td></tr>
+<tr><td>Tiêu chí nghiệm thu</td><td><span class="s ok">Complete</span></td><td>KHI/THÌ trong requirements; 222 điểm so khung; ngưỡng đạt của buổi thử</td><td>Không</td><td>Không</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="loi">
+<h2>Lỗi tìm thấy lần này, đã sửa</h2>
+<ol class="plain">
+<li><b>Ô dán link cắt chữ gợi ý</b> (high-fidelity LN-01, có từ bản 0.6): nút trong ô co giãn chung với chữ nên chữ bị rút thành "Dán link bài báo, ...". Sửa: nút trong ô giữ cỡ.</li>
+<li><b>Tham chiếu tới Phase 3 đã hết hiệu lực</b>: 3 chỗ trong high-fidelity và 6 chỗ trong prototype. Đổi sang Hệ thống thiết kế.</li>
+<li><b>Quy tắc khó làm đúng trong Flutter</b>: Hệ thống thiết kế 0.3 cho hai nút xếp dọc "khi một nhãn cần quá một dòng", tức phải đo chữ lúc chạy. Bản 0.3.1 dùng ngưỡng hệ số 1,5, cùng ngưỡng với tấm trượt và nút nổi.</li>
+<li><b>Script kiểm chữ báo nhầm</b>: chuỗi kết thúc bằng dấu ngoặc kép bị bỏ mất dấu trước khi so. Đã sửa script; kết quả của các chuỗi cũ không đổi.</li>
+</ol>
+</section>
+
+<section id="chon">
+<h2>Chi tiết thiết kế cần bạn xác nhận</h2>
+<div class="prose"><p>Đây là đề xuất của tôi, đã áp dụng làm mặc định trong high-fidelity, prototype và Hệ thống thiết kế, chưa ghi thành quyết định. Bạn đồng ý thì tôi ghi thành #89 trở đi; muốn đổi điểm nào thì nói số của điểm đó.</p></div>
+<ol class="plain">
+<li>Cỡ chữ lớn: chữ phóng theo hệ số của máy, nhưng không quá max(cỡ × 1,5; 32). Chữ 15 thành 30, chữ 30 thành 45.</li>
+<li>Từ hệ số 1,5, hai nút cạnh nhau xếp dọc: Gặp lại để Nhớ trên, bảng tra để Lưu dưới cùng.</li>
+<li>Đổi kiểu thẻ ở menu ⋯: áp dụng ngay cho thẻ chưa lật, nhớ cho các lượt sau.</li>
+<li>Thẻ theo từ giữ tên bài và lúc lưu ở mặt trước, như thẻ theo câu.</li>
+<li>Lịch sử trống thì ẩn kính lúp, menu ⋯ và bộ lọc.</li>
+<li>Mở bài nhanh trong Cài đặt: chạm một lựa chọn là đổi và đóng tấm, không có nút Lưu.</li>
+<li>Chế độ chọn từ bằng trình đọc màn hình có nút ✕; bảng ở 90% hiện câu đang tra ngay trong bảng.</li>
+<li>Bước 2 xóa toàn bộ dữ liệu: Hủy bên trái, Xóa toàn bộ bên phải nền đỏ sẫm, cùng cỡ.</li>
+</ol>
+</section>
+
+<section id="sau-cau">
+<h2>Sáu câu hỏi</h2>
+<div class="qa">
+<div><b class="q">1. Thiết kế đang ở giai đoạn nào?</b><p>Giai đoạn 3 theo thang, vì chưa có buổi thử nào. Nội dung của giai đoạn 5 và 6 đã làm xong: mọi màn có trạng thái, tiếp cận, đặc tả và nguồn chuẩn để bàn giao.</p></div>
+<div><b class="q">2. Phần nào đủ tốt, nên giữ nguyên?</b><ul class="plain"><li>Kiến trúc thông tin, 24 màn, luồng chính, quy tắc điều hướng.</li><li>Hệ token sinh tự động; bảng màu, chữ, tương phản.</li><li>Thẻ Đọc tiếp, khối Gặp lại, thẻ có nguồn bài, màn kết thúc lượt.</li><li>Cách giữ khớp chữ, sự kiện, token bằng script.</li></ul></div>
+<div><b class="q">3. Phần nào vẫn chỉ là prototype hoặc mockup?</b><ul class="plain"><li>Dữ liệu: từ điển tự soạn 35 mục, 4 bài mẫu, bản dịch viết sẵn, giọng đọc của trình duyệt.</li><li>Hành vi mô phỏng: Chia sẻ, tra nhanh trên Android, vuốt đóng bảng tra, kính lúp Lịch sử, sửa câu gốc.</li><li>Lời văn chính sách quyền riêng tư: chờ luật sư.</li></ul></div>
+<div><b class="q">4. Phần nào đủ chuẩn chuyển cho developer?</b><p>Toàn bộ những gì Gói bàn giao liệt kê: <code>app_tokens.dart</code>, <code>app_vi.arb</code>, <code>events.json</code>, Hệ thống thiết kế 0.3.1, 58 khung, prototype 0.6, requirements 1.0, danh sách nghiệm thu.</p></div>
+<div><b class="q">5. Bắt đầu implement được chưa?</b><p>Code sản phẩm: chưa, vì #77 đặt sau Cổng 1. Làm được ngay: ba thử nghiệm kỹ thuật dưới dạng bản thử bỏ đi. Khi qua Cổng 1: nền móng và thư viện thành phần làm được ngay; bảng tra chờ P0-3.</p></div>
+<div><b class="q">6. Việc bắt buộc trước khi phát hành?</b><ul class="plain"><li>Mọi tiêu chí PHẢI đạt trên máy thật Android và iOS (requirements §7).</li><li>Ba thử nghiệm kỹ thuật xong; chỉ tiêu mục 6 được chốt.</li><li>Luật sư xem bốn điểm ở §7.3; chính sách bỏ dòng "bản nháp".</li><li>Gói từ điển và gói âm thanh thật; ghi nguồn đúng giấy phép.</li><li>Đo đủ M1–M11 sau một tuần dùng nội bộ; PostHog bỏ IP, tắt GeoIP.</li><li>Tên, biểu tượng ứng dụng; tài khoản nhà phát triển; 12 người thử Android trong 14 ngày.</li></ul><p class="muted">Thiết kế sẵn sàng bàn giao không có nghĩa ứng dụng sẵn sàng phát hành.</p></div>
+</div>
+</section>
+
+<section id="ke-hoach">
+<h2>Việc còn lại</h2>
+<div class="tbl"><table>
+<thead><tr><th style="width:9%">Mức</th><th style="width:11%">Mã</th><th style="width:24%">Việc</th><th>Xong khi</th><th style="width:14%">Ai</th></tr></thead>
+<tbody>
+<tr><td>P0</td><td>P0-3</td><td>Nguồn từ điển và giấy phép</td><td>Danh sách nguồn kèm giấy phép; 50 từ thật đi qua bảng tra; bảng tra chỉnh nếu dữ liệu khác giả định</td><td>Bạn; tôi kiểm bảng tra</td></tr>
+<tr><td>P1</td><td>P1-9</td><td>Thử 5 người</td><td>Theo kịch bản: mỗi nhiệm vụ lõi từ 4/5 tự làm; vấn đề nghiêm trọng có cách sửa đã duyệt</td><td>Bạn tổ chức; tôi tổng hợp</td></tr>
+<tr><td>P1</td><td>P1-10</td><td>Ba thử nghiệm kỹ thuật</td><td>Chế độ đọc 80% của 20–30 link; ML Kit 80% câu đạt 3/5; âm thanh dưới 4 KB, phát trong 300 ms</td><td>Bạn</td></tr>
+<tr><td>P1</td><td>P1-13</td><td>Luật sư</td><td>Câu trả lời ghi lại; lời văn pháp lý sửa theo</td><td>Bạn</td></tr>
+<tr><td>P1</td><td>P1-6</td><td>Biểu tượng ứng dụng</td><td>Các cỡ, biểu tượng thích ứng Android, màn khởi động</td><td>Tôi, sau khi bạn chốt tên</td></tr>
+<tr><td>P2</td><td>Mới</td><td>Xác nhận 8 chi tiết thiết kế</td><td>Mỗi điểm đồng ý hoặc đổi; ghi thành quyết định</td><td>Bạn</td></tr>
+<tr><td>P2</td><td>P2-2</td><td>Hướng màn, máy tính bảng</td><td>Xác nhận khóa màn dọc hoặc đổi</td><td>Bạn quyết</td></tr>
+<tr><td>P2</td><td>P2-3, P2-4</td><td>Widgetbook; thử ca biên</td><td>Mỗi thành phần ở ba nền, hai cỡ chữ; mỗi ca biên một lần thử</td><td>Khi phát triển</td></tr>
+<tr><td>P3</td><td>P3-1 đến P3-3</td><td>B1–B6 của Bản 1; kiểu tô thứ hai; rung phản hồi</td><td>Như lần 2</td><td>Sau Bản 0</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="cuoi">
+<h2>Kết luận cuối</h2>
+<div class="final">
+<p class="v">C. Đủ chuẩn để bàn giao thiết kế</p>
+<p>Đặc tả, trạng thái và tương tác đã đủ rõ để developer triển khai mà không phải tự đoán. Việc chưa xong được ghi minh bạch ở trên, kèm người làm và điều kiện xong.</p>
+</div>
+<div class="prose">
+<p><b>Vì sao không còn là B:</b> bốn điểm lần 2 buộc người viết code phải tự quyết đã có đặc tả: bố cục và thành phần gốc, trạng thái còn thiếu, tra từ bằng trình đọc màn hình, cỡ chữ lớn. Mọi nguồn chuẩn có script giữ khớp và đều báo 0 lỗi.</p>
+<p><b>Giới hạn của kết luận:</b> C nói về độ sẵn sàng của bản thiết kế, không phải thiết kế đã được người dùng xác nhận. Buổi thử 5 người có thể làm đổi vài màn; nguồn từ điển có thể làm đổi bảng tra. Code sản phẩm vẫn chỉ bắt đầu sau Cổng 1.</p>
+</div>
+</section>
+</div>

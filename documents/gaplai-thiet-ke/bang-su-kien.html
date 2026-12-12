@@ -1,0 +1,289 @@
+<title>Bảng sự kiện Gaplai</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Bố cục: tài liệu một cột cùng hệ với các trang dự án; mỗi sự kiện một khối có màn, thuộc tính, chỉ số; bảng màn × sự kiện và công thức chỉ số ở đầu */
+:root{
+  --bg:#FFFFFF; --surface:#F7F6F3; --ink:#222222; --ink-2:#686661; --rule:#E6E3DD;
+  --accent:#BD4235; --accent-soft:#FCECE9; --ok:#2E7D4F; --ok-soft:#E6F2EA; --hl:#FFF1C2; --nv:#EEEDEA; --info:#E3EEFF;
+  --font-ui:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#1C1C1E; --surface:#2A2A2C; --ink:#E8E6E3; --ink-2:#A3A19D; --rule:#3A3A3C; --accent:#F08A7E; --accent-soft:#3D2522; --ok:#5DBB7E; --ok-soft:#1E3326; --hl:#4A3A12; --nv:#333336; --info:#1E3357; color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#1C1C1E; --surface:#2A2A2C; --ink:#E8E6E3; --ink-2:#A3A19D; --rule:#3A3A3C; --accent:#F08A7E; --accent-soft:#3D2522; --ok:#5DBB7E; --ok-soft:#1E3326; --hl:#4A3A12; --nv:#333336; --info:#1E3357; color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:1.62}
+a{color:var(--accent);text-underline-offset:2px}
+a code{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+code{font-family:var(--font-mono);font-size:12.5px;background:var(--surface);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding-block:0 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.hero{padding:40px 0 4px;max-width:820px}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
+h1{font-size:clamp(30px,4.4vw,42px);line-height:1.15;font-weight:700;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:18px;color:var(--ink-2);margin:0 0 18px;max-width:740px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--ink-2)}
+.meta strong{color:var(--ink);font-weight:600}
+h2{font-size:25px;line-height:1.25;font-weight:600;margin:60px 0 12px;text-wrap:balance;scroll-margin-top:16px}
+h3{font-size:18px;font-weight:600;margin:0;line-height:1.35}
+h4{font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+p{margin:0 0 12px}
+.prose{max-width:760px}
+.muted{color:var(--ink-2)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:24px 0 0;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.toc a{font-size:13.5px;font-weight:500;text-decoration:none;color:var(--ink);padding:5px 12px;border-radius:999px;background:var(--surface)}
+.toc a:hover{background:var(--accent-soft);color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr));gap:10px;margin:14px 0 10px}
+.stats div{background:var(--surface);border-radius:14px;padding:12px 14px;min-width:0}
+.stats b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stats span{font-size:13.5px;color:var(--ink-2)}
+.tbl{overflow-x:auto;margin:8px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
+thead th{font-size:12.5px;font-weight:600;color:var(--ink-2);border-bottom:1.5px solid var(--ink-2)}
+.tag{display:inline-block;font-size:12px;line-height:1.5;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap;color:var(--ink)}
+.tag.keep{background:var(--nv)}.tag.merge{background:var(--info)}.tag.fix{background:var(--accent-soft);color:var(--accent)}
+.mchip{display:inline-block;font-family:var(--font-mono);font-size:12px;font-weight:600;background:var(--surface);border-radius:6px;padding:0 6px;margin-right:4px}
+ul.plain,ol.plain{padding-left:22px;margin:0 0 14px;max-width:820px}
+ul.plain li,ol.plain li{margin-bottom:8px}
+.note{background:var(--surface);border-radius:14px;padding:16px 20px;margin:8px 0 22px;font-size:15px;max-width:820px}
+.note p:last-child,.note ul:last-child{margin-bottom:0}
+.evc{border:1px solid var(--rule);border-radius:16px;padding:18px 20px;margin:0 0 16px;scroll-margin-top:16px}
+.evc header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:10px}
+.evc h3 code{font-size:17px;background:none;padding:0;font-weight:600}
+.evc .req{font-size:12.5px;color:var(--ink-2);margin-left:auto}
+.evc p{font-size:15px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;margin:12px 0 4px}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.scr{list-style:none;padding:0;margin:0;font-size:14px}
+.scr li{padding:5px 0;border-bottom:1px solid var(--rule)}
+.scr b{font-family:var(--font-mono);font-size:12.5px;font-weight:600;margin-right:6px}
+.pt table{font-size:13.5px}
+.pt td:first-child{white-space:nowrap;width:1%}
+.vals{list-style:none;margin:0;padding:0}
+.vals li{margin:0 0 3px}
+.foot{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:13.5px;color:var(--ink-2);margin:8px 0 0}
+.tst{font-size:12.5px;font-weight:600;border-radius:999px;padding:1px 9px}
+.tst.ok{background:var(--ok-soft);color:var(--ok)}.tst.no{background:var(--hl)}
+.nt{font-size:13.5px;color:var(--ink-2);border-top:1px dashed var(--rule);padding-top:8px;margin:10px 0 0}
+pre{font-family:var(--font-mono);font-size:12.5px;line-height:1.55;background:var(--surface);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:8px 0 18px}
+.src{font-size:13.5px;color:var(--ink-2)}
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <p class="eyebrow">Gaplai · P1-8 sự kiện theo màn</p>
+  <h1>Bảng sự kiện Gaplai</h1>
+  <p class="lede">14 sự kiện của YC-9, mỗi sự kiện gắn với màn, thao tác và thuộc tính cụ thể, cùng công thức của từng chỉ số Cổng 2. Không sự kiện nào mang nội dung bài, câu, từ hay link: mọi thuộc tính là giá trị liệt kê, số nhỏ hoặc đúng/sai.</p>
+  <div class="meta">
+    <span><strong>Phiên bản</strong> 0.2, 14/10/2026</span>
+    <span><strong>Trạng thái</strong> đã duyệt, là nguồn chuẩn cho đo lường (#81)</span>
+    <span><strong>Tệp</strong> events/events.json, events_source.py, test_events.py</span>
+  </div>
+  <nav class="toc" aria-label="Mục lục">
+    <a href="#kiem-tra">Kiểm tra</a><a href="#can-quyet">Đã quyết</a><a href="#theo-man">Theo màn</a><a href="#chi-so">Chỉ số</a><a href="#chung">Thuộc tính chung</a><a href="#su-kien">Từng sự kiện</a><a href="#cai-dat">Cài đặt dịch vụ</a>
+  </nav>
+</header>
+
+<section id="kiem-tra">
+<h2>Kiểm tra bằng prototype</h2>
+<div class="prose"><p>Prototype 0.5 ghi sự kiện ở bảng bên phải khung điện thoại, đúng lúc ứng dụng thật sẽ gửi. Bảng chỉ hiển thị, không gửi đi đâu. Sự kiện xảy ra khi chưa đồng ý hiện gạch ngang kèm lý do không gửi.</p></div>
+<div class="stats">
+<div><b>14/14</b><span>sự kiện đã phát sinh khi chạy các luồng</span></div>
+<div><b>32</b><span>bản ghi được kiểm thuộc tính</span></div>
+<div><b>0</b><span>bản ghi có thuộc tính sai kiểu hoặc ngoài danh sách</span></div>
+<div><b>0</b><span>bản ghi chứa chữ của bài, câu, từ hay link</span></div>
+<div><b>2</b><span>trường hợp không gửi đúng quy tắc (chưa đồng ý, rút đồng ý)</span></div>
+</div>
+<p class="muted">Kiểm bằng <code>events/test_events.py</code>: chạy 9 luồng của prototype trong Chromium, lấy mọi sự kiện ghi được, so với <code>events.json</code>, và dò chữ của bài, tiêu đề, tên miền, từ trong từng giá trị.</p>
+</section>
+
+<section id="can-quyet">
+<h2>Đã quyết</h2>
+<div class="prose"><p>Đã ghi vào requirements 1.0 (YC-6.1, YC-6.5, YC-9).</p></div>
+<ol class="plain"><li><b>#85 consent_changed chỉ gửi khi đồng ý.</b> Rút đồng ý không gửi gì; dừng ngay và xóa hàng đợi (YC-6.4). Không đo được tỷ lệ rút đồng ý.</li><li><b>#86 article_opened có open_index và hai cách mở mới.</b> open_index 1, 2, 3+ thay &quot;mở lần đầu hay mở lại&quot;; thêm vocab_entry, review_end. Lần đầu ghi bài vào bằng cách nào, lần sau ghi chạm ở đâu.</li><li><b>#87 Báo lỗi chỉ gửi khi đã đồng ý.</b> Sentry dùng chung công tắc với sự kiện sử dụng; chưa đồng ý hoặc đã rút thì không khởi động Sentry.</li><li><b>#88 Cách tính chỉ số.</b> M1–M11 là công thức chuẩn. Ngày theo giờ Việt Nam (UTC+7). Giữ chân tuần 4 là có ít nhất một sự kiện trong tuần 4; không có sự kiện mở ứng dụng. Mở bài thất bại không đo ở Bản 0 (thử nghiệm 1 đo trước khi phát hành). Xóa toàn bộ dữ liệu thì tạo mã cài đặt mới.</li></ol>
+</section>
+
+<section id="theo-man">
+<h2>Sự kiện theo màn</h2>
+<div class="tbl"><table style="min-width:520px">
+<thead><tr><th style="width:16%">Màn</th><th>Sự kiện có thể phát sinh</th></tr></thead>
+<tbody><tr><td><b>OB-01</b></td><td><a href="#ev-first_open"><code>first_open</code></a> <a href="#ev-consent_changed"><code>consent_changed</code></a></td></tr><tr><td><b>OB-02</b></td><td><a href="#ev-article_opened"><code>article_opened</code></a></td></tr><tr><td><b>HM-01</b></td><td><a href="#ev-article_opened"><code>article_opened</code></a> <a href="#ev-continue_dismissed"><code>continue_dismissed</code></a> <a href="#ev-review_started"><code>review_started</code></a></td></tr><tr><td><b>LN-01</b></td><td><a href="#ev-article_opened"><code>article_opened</code></a></td></tr><tr><td><b>EN-01</b></td><td><a href="#ev-article_opened"><code>article_opened</code></a></td></tr><tr><td><b>RD-01</b></td><td><a href="#ev-article_opened"><code>article_opened</code></a> <a href="#ev-article_finished"><code>article_finished</code></a> <a href="#ev-word_looked_up"><code>word_looked_up</code></a> <a href="#ev-review_started"><code>review_started</code></a></td></tr><tr><td><b>RD-02</b></td><td><a href="#ev-article_opened"><code>article_opened</code></a> <a href="#ev-article_finished"><code>article_finished</code></a> <a href="#ev-word_looked_up"><code>word_looked_up</code></a></td></tr><tr><td><b>LK-01</b></td><td><a href="#ev-word_looked_up"><code>word_looked_up</code></a> <a href="#ev-sentence_translated"><code>sentence_translated</code></a> <a href="#ev-item_saved"><code>item_saved</code></a> <a href="#ev-audio_played"><code>audio_played</code></a></td></tr><tr><td><b>LK-02</b></td><td><a href="#ev-word_looked_up"><code>word_looked_up</code></a> <a href="#ev-sentence_translated"><code>sentence_translated</code></a> <a href="#ev-item_saved"><code>item_saved</code></a> <a href="#ev-audio_played"><code>audio_played</code></a></td></tr><tr><td><b>RV-01</b></td><td><a href="#ev-sentence_translated"><code>sentence_translated</code></a> <a href="#ev-card_answered"><code>card_answered</code></a> <a href="#ev-card_undone"><code>card_undone</code></a> <a href="#ev-review_completed"><code>review_completed</code></a> <a href="#ev-audio_played"><code>audio_played</code></a></td></tr><tr><td><b>RV-02</b></td><td><a href="#ev-article_opened"><code>article_opened</code></a> <a href="#ev-review_started"><code>review_started</code></a> <a href="#ev-review_completed"><code>review_completed</code></a></td></tr><tr><td><b>VB-01</b></td><td><a href="#ev-article_opened"><code>article_opened</code></a></td></tr><tr><td><b>VB-02</b></td><td><a href="#ev-article_opened"><code>article_opened</code></a> <a href="#ev-audio_played"><code>audio_played</code></a></td></tr><tr><td><b>HS-01</b></td><td><a href="#ev-article_opened"><code>article_opened</code></a></td></tr><tr><td><b>HS-02</b></td><td><a href="#ev-article_opened"><code>article_opened</code></a> <a href="#ev-article_finished"><code>article_finished</code></a></td></tr><tr><td><b>ST-01</b></td><td><a href="#ev-vocab_exported"><code>vocab_exported</code></a></td></tr><tr><td><b>ST-02</b></td><td><a href="#ev-consent_changed"><code>consent_changed</code></a> <a href="#ev-vocab_exported"><code>vocab_exported</code></a></td></tr><tr><td><b>DL-01</b></td><td><a href="#ev-vocab_exported"><code>vocab_exported</code></a></td></tr></tbody></table></div>
+<p class="src">Không phát sinh sự kiện: LK-03, RD-03, VB-03, ST-03, ST-04, SX-01. Tải bộ dịch câu (LK-03) và đổi hiển thị (RD-03) không đo ở Bản 0.</p>
+</section>
+
+<section id="chi-so">
+<h2>Chỉ số và cách tính</h2>
+<div class="prose"><p>Đây là cách tính chuẩn theo quyết định #88 (YC-9.4).</p></div>
+<div class="tbl"><table style="min-width:820px">
+<thead><tr><th style="width:6%">Mã</th><th>Chỉ số và công thức</th><th style="width:20%">Ngưỡng</th><th style="width:22%">Sự kiện</th></tr></thead>
+<tbody><tr><td><b>M1</b></td><td><b>Tỷ lệ kích hoạt</b><div class="muted">Trong số mã cài đặt có first_open, phần có từ 5 item_saved trở lên trong 7 × 24 giờ sau first_open.</div></td><td>Cổng 2: ≥ 50%</td><td><code>first_open</code> <code>item_saved</code></td></tr><tr><td><b>M2</b></td><td><b>Tỷ lệ ôn hôm sau</b><div class="muted">Trong số mã cài đặt có item_saved vào ngày D (ngày đầu tiên có lưu), phần có review_started vào ngày D + 1. Ngày tính theo giờ Việt Nam (UTC+7).</div></td><td>Cổng 2: ≥ 40%</td><td><code>item_saved</code> <code>review_started</code></td></tr><tr><td><b>M3</b></td><td><b>Giữ chân tuần 4</b><div class="muted">Trong số mã cài đặt có first_open, phần có ít nhất một sự kiện (trừ consent_changed) trong ngày 22 đến 28 sau first_open.</div></td><td>Cổng 2: ≥ 25%</td><td><code>first_open</code> <code>*</code></td></tr><tr><td><b>M4</b></td><td><b>Phiên ôn mỗi tuần</b><div class="muted">Số review_started của mỗi mã cài đặt trong một tuần; người dùng hoạt động là mã có ít nhất một sự kiện trong tuần. Báo cả số review_completed.</div></td><td>Cổng 2: người dùng hoạt động có ≥ 3 phiên mỗi tuần</td><td><code>review_started</code> <code>review_completed</code></td></tr><tr><td><b>M5</b></td><td><b>Mở bài thành công ở chế độ đọc</b><div class="muted">article_opened có open_index = 1 và display = reader, chia cho mọi article_opened có open_index = 1.</div></td><td>Theo dõi; thử nghiệm 1 đặt ngưỡng 80%</td><td><code>article_opened</code></td></tr><tr><td><b>M6</b></td><td><b>Tra từ không có trong từ điển</b><div class="muted">word_looked_up có in_dictionary = false, chia cho mọi word_looked_up.</div></td><td>Theo dõi</td><td><code>word_looked_up</code></td></tr><tr><td><b>M7</b></td><td><b>Bài được mở lại để đọc tiếp</b><div class="muted">article_opened có open_index = 2, chia cho article_opened có open_index = 1.</div></td><td>Theo dõi</td><td><code>article_opened</code></td></tr><tr><td><b>M8</b></td><td><b>Bài được đọc xong</b><div class="muted">article_finished chia cho article_opened có open_index = 1.</div></td><td>Theo dõi</td><td><code>article_finished</code> <code>article_opened</code></td></tr><tr><td><b>M9</b></td><td><b>Lần tra rơi vào từ đang được tô</b><div class="muted">word_looked_up có highlighted = true, chia cho word_looked_up có source = in_article.</div></td><td>Theo dõi</td><td><code>word_looked_up</code></td></tr><tr><td><b>M10</b></td><td><b>Phiên ôn theo nơi bắt đầu</b><div class="muted">review_started theo source; so với M4 để biết Gặp lại đặt dưới Đọc tiếp có làm giảm số phiên không (#74).</div></td><td>Theo dõi; đảo thứ tự nếu thấp hơn kỳ vọng</td><td><code>review_started</code></td></tr><tr><td><b>M11</b></td><td><b>Đổi nghĩa chọn sẵn</b><div class="muted">item_saved có sense = changed, chia cho mọi item_saved. Kiểm chứng giả định ở mục 9.2.</div></td><td>Giả định: hiếm</td><td><code>item_saved</code></td></tr></tbody></table></div>
+</section>
+
+<section id="chung">
+<h2>Thuộc tính chung</h2>
+<div class="prose"><p>Mọi sự kiện có đúng bốn thuộc tính này, cộng tên sự kiện. Không gửi thêm thông tin thiết bị, vị trí, địa chỉ IP, màn hình đang xem hay chữ nào khác (YC-9.2, YC-9.5).</p></div>
+<div class="tbl"><table style="min-width:620px">
+<thead><tr><th style="width:15%">Thuộc tính</th><th>Nghĩa</th><th style="width:22%">Giá trị</th></tr></thead>
+<tbody><tr><td><code>install_id</code></td><td>Mã cài đặt ngẫu nhiên (UUID v4) tạo lần mở đầu; gửi làm distinct_id. Không gắn với tên, số điện thoại, email, mã quảng cáo.</td><td><span class=muted>uuid</span></td></tr><tr><td><code>timestamp</code></td><td>Lúc sự kiện xảy ra, giờ UTC dạng ISO 8601. Hàng đợi giữ nguyên thời điểm này khi gửi muộn (YC-9.3).</td><td><span class=muted>datetime</span></td></tr><tr><td><code>platform</code></td><td>Nền tảng</td><td><code>android</code> <code>ios</code> </td></tr><tr><td><code>app_version</code></td><td>Phiên bản ứng dụng, ví dụ 0.1.0</td><td><span class=muted>semver</span></td></tr></tbody></table></div>
+</section>
+
+<section id="su-kien">
+<h2>Từng sự kiện</h2>
+<article class="evc" id="ev-first_open">
+<header><h3><code>first_open</code></h3><span class="tag merge">Làm rõ</span><span class="req">YC-9, YC-6.1</span></header>
+<p><b>Khi nào:</b> Lần mở đầu tiên sau khi cài. Ứng dụng ghi lại thời điểm trên máy và chỉ gửi nếu người dùng chọn Đồng ý ở OB-01, ngay sau consent_changed, với thời điểm gốc.</p>
+<p class="muted"><b>Không gửi khi:</b> Người dùng chọn Không đồng ý: bản ghi bị bỏ, không gửi.</p>
+<div class="cols"><div><h4>Màn và thao tác</h4><ul class="scr"><li><b>OB-01</b> Mở ứng dụng lần đầu, kể cả mở lần đầu qua Chia sẻ (YC-7.6)</li></ul></div>
+<div class="pt"><h4>Thuộc tính riêng</h4><div class="tbl"><table><tbody><tr><td colspan="3" class="muted">Không có thuộc tính riêng</td></tr></tbody></table></div></div></div>
+<p class="foot"><span>Chỉ số dùng: <span class="mchip" title="Tỷ lệ kích hoạt">M1</span> <span class="mchip" title="Giữ chân tuần 4">M3</span></span><span class="tst ok">Đã chạy thử trong prototype: 1 lần</span></p>
+<p class="nt">Sự kiện xảy ra trước khi có đồng ý; quy tắc gửi sau khi đồng ý giữ đúng YC-9.1.</p>
+</article>
+<article class="evc" id="ev-consent_changed">
+<header><h3><code>consent_changed</code></h3><span class="tag keep">Giữ</span><span class="req">YC-9, YC-6.3, YC-6.4</span></header>
+<p><b>Khi nào:</b> Người dùng chọn Đồng ý ở OB-01, hoặc bật công tắc Gửi sự kiện sử dụng ở ST-02.</p>
+<p class="muted"><b>Không gửi khi:</b> Rút lại đồng ý: không gửi gì, dừng ngay và xóa hàng đợi (YC-6.4).</p>
+<div class="cols"><div><h4>Màn và thao tác</h4><ul class="scr"><li><b>OB-01</b> Bấm Đồng ý gửi sự kiện</li><li><b>ST-02</b> Bật công tắc</li></ul></div>
+<div class="pt"><h4>Thuộc tính riêng</h4><div class="tbl"><table><tbody><tr><td><code>state</code></td><td>Trạng thái mới</td><td><ul class="vals"><li><code>granted</code> đồng ý</li></ul></td></tr></tbody></table></div></div></div>
+<p class="foot"><span>Chỉ số dùng: <span class="muted">không</span></span><span class="tst ok">Đã chạy thử trong prototype: 2 lần</span></p>
+<p class="nt">Quyết định #85: chỉ gửi khi đồng ý; rút đồng ý thì không gửi gì.</p>
+</article>
+<article class="evc" id="ev-article_opened">
+<header><h3><code>article_opened</code></h3><span class="tag keep">Giữ</span><span class="req">YC-9, YC-1, YC-8.2, YC-8.8, YC-10.6</span></header>
+<p><b>Khi nào:</b> Nội dung bài đã hiện: chế độ đọc dựng xong, hoặc trang gốc tải xong. Tính mỗi lần mở, kể cả mở lại.</p>
+<p class="muted"><b>Không gửi khi:</b> Mở thất bại (link sai, chưa hỗ trợ PDF, mất mạng, hủy ở EN-01): không có sự kiện.</p>
+<div class="cols"><div><h4>Màn và thao tác</h4><ul class="scr"><li><b>EN-01 → RD-01</b> Mở bài mới bằng Chia sẻ, dán link, gợi ý link vừa sao chép</li><li><b>EN-01 → RD-02</b> Không tách được nội dung, hiện trang gốc</li><li><b>OB-02, LN-01, HM-01, VB-01</b> Mở bài mẫu</li><li><b>HM-01</b> Chạm thẻ Đọc tiếp, nút Đọc tiếp hoặc Bắt đầu đọc</li><li><b>RD-01</b> Mở lại ứng dụng trong 30 phút và vào thẳng bài (YC-8.8)</li><li><b>HS-01, HS-02</b> Chạm một bài, nút Đọc tiếp hoặc Mở lại</li><li><b>VB-02</b> Nút Mở bài dưới câu gốc</li><li><b>RV-02</b> Nút Đọc tiếp</li></ul></div>
+<div class="pt"><h4>Thuộc tính riêng</h4><div class="tbl"><table><tbody><tr><td><code>method</code></td><td>Lần mở đầu (open_index = 1): bài vào ứng dụng bằng cách nào, gồm cả bài thêm từ iPhone rồi mở ở thẻ Đọc tiếp (share). Lần mở sau: người dùng chạm ở đâu.</td><td><ul class="vals"><li><code>share</code> Chia sẻ</li><li><code>paste_link</code> dán link hoặc gợi ý link vừa sao chép</li><li><code>sample</code> bài mẫu</li><li><code>continue_card</code> thẻ Đọc tiếp</li><li><code>auto_resume</code> tự mở lại trong 30 phút</li><li><code>history</code> Lịch sử</li><li><code>vocab_entry</code> Chi tiết mục từ</li><li><code>review_end</code> màn kết thúc Gặp lại</li></ul></td></tr><tr><td><code>display</code></td><td>Cách hiển thị</td><td><ul class="vals"><li><code>reader</code> chế độ đọc</li><li><code>original</code> trang gốc</li></ul></td></tr><tr><td><code>open_index</code></td><td>Lần mở thứ mấy của bài này trên máy. Thay &quot;mở lần đầu hay mở lại&quot; của YC-9: vẫn suy ra được, và tính được M7.</td><td><ul class="vals"><li><code>1</code> lần đầu</li><li><code>2</code> lần thứ hai</li><li><code>3+</code> từ lần thứ ba</li></ul></td></tr></tbody></table></div></div></div>
+<p class="foot"><span>Chỉ số dùng: <span class="mchip" title="Giữ chân tuần 4">M3</span> <span class="mchip" title="Mở bài thành công ở chế độ đọc">M5</span> <span class="mchip" title="Bài được mở lại để đọc tiếp">M7</span> <span class="mchip" title="Bài được đọc xong">M8</span></span><span class="tst ok">Đã chạy thử trong prototype: 7 lần</span></p>
+<p class="nt">Quyết định #86: open_index và hai giá trị method vocab_entry, review_end.</p>
+</article>
+<article class="evc" id="ev-continue_dismissed">
+<header><h3><code>continue_dismissed</code></h3><span class="tag merge">Làm rõ</span><span class="req">YC-9, YC-8.9, #74</span></header>
+<p><b>Khi nào:</b> Chọn &quot;Không đọc tiếp bài này&quot; ở menu ⋯ của thẻ Đọc tiếp, và thanh Hoàn tác hết thời gian mà không bị bấm.</p>
+<p class="muted"><b>Không gửi khi:</b> Người dùng bấm Hoàn tác.</p>
+<div class="cols"><div><h4>Màn và thao tác</h4><ul class="scr"><li><b>HM-01</b> Menu ⋯ → Không đọc tiếp bài này</li></ul></div>
+<div class="pt"><h4>Thuộc tính riêng</h4><div class="tbl"><table><tbody><tr><td><code>progress_bucket</code></td><td>Tiến độ bài, làm tròn xuống theo nấc 10%</td><td><ul class="vals"><li><code>0</code> 0–9%</li><li><code>10</code> 10–19%</li><li><code>20</code> 20–29%</li><li><code>30</code> 30–39%</li><li><code>40</code> 40–49%</li><li><code>50</code> 50–59%</li><li><code>60</code> 60–69%</li><li><code>70</code> 70–79%</li><li><code>80</code> 80–89%</li><li><code>90</code> 90–99%</li></ul></td></tr></tbody></table></div></div></div>
+<p class="foot"><span>Chỉ số dùng: <span class="mchip" title="Giữ chân tuần 4">M3</span></span><span class="tst ok">Đã chạy thử trong prototype: 1 lần</span></p>
+<p class="nt">Gửi sau khi hết thời gian Hoàn tác để không đếm nhầm thao tác đã hủy.</p>
+</article>
+<article class="evc" id="ev-article_finished">
+<header><h3><code>article_finished</code></h3><span class="tag keep">Giữ</span><span class="req">YC-9, YC-10.3, YC-10.12</span></header>
+<p><b>Khi nào:</b> Bài chuyển sang Đã đọc xong: đọc tới 90% ở chế độ đọc hoặc tới cuối trang gốc, hoặc người dùng tự đánh dấu.</p>
+<p class="muted"><b>Không gửi khi:</b> Bài đã ở trạng thái Đã đọc xong.</p>
+<div class="cols"><div><h4>Màn và thao tác</h4><ul class="scr"><li><b>RD-01</b> Cuộn tới 90%</li><li><b>RD-01 (khối Xong bài)</b> Bấm Đánh dấu đã đọc xong</li><li><b>HS-02</b> Bấm Đánh dấu đã xong</li><li><b>RD-02</b> Cuộn tới cuối trang gốc</li></ul></div>
+<div class="pt"><h4>Thuộc tính riêng</h4><div class="tbl"><table><tbody><tr><td><code>display</code></td><td>Cách hiển thị</td><td><ul class="vals"><li><code>reader</code> chế độ đọc</li><li><code>original</code> trang gốc</li></ul></td></tr><tr><td><code>how</code></td><td>Cách chuyển trạng thái</td><td><ul class="vals"><li><code>reached_end</code> đọc tới cuối</li><li><code>marked_done</code> tự đánh dấu</li></ul></td></tr></tbody></table></div></div></div>
+<p class="foot"><span>Chỉ số dùng: <span class="mchip" title="Giữ chân tuần 4">M3</span> <span class="mchip" title="Bài được đọc xong">M8</span></span><span class="tst ok">Đã chạy thử trong prototype: 1 lần</span></p>
+<p class="nt">Nếu người dùng chuyển bài về Đang đọc rồi đọc xong lần nữa, sự kiện được gửi lần nữa.</p>
+</article>
+<article class="evc" id="ev-word_looked_up">
+<header><h3><code>word_looked_up</code></h3><span class="tag keep">Giữ</span><span class="req">YC-9, YC-2, YC-1.12</span></header>
+<p><b>Khi nào:</b> Bảng tra mở cho một từ hoặc cụm; mỗi lần đổi sang từ khác khi bảng đang mở cũng tính là một lần tra.</p>
+
+<div class="cols"><div><h4>Màn và thao tác</h4><ul class="scr"><li><b>RD-01 → LK-01</b> Chạm một từ, kéo chọn một cụm</li><li><b>RD-02</b> Chọn chữ → Tra từ</li><li><b>LK-02</b> Menu chọn chữ ở ứng dụng khác (Android)</li></ul></div>
+<div class="pt"><h4>Thuộc tính riêng</h4><div class="tbl"><table><tbody><tr><td><code>in_dictionary</code></td><td>Có trong gói từ điển; tên riêng và từ chưa có là false</td><td><span class="muted"><code>true</code> hoặc <code>false</code></span></td></tr><tr><td><code>source</code></td><td>Nơi tra</td><td><ul class="vals"><li><code>in_article</code> trong bài, kể cả trang gốc</li><li><code>process_text</code> menu chọn chữ</li></ul></td></tr><tr><td><code>highlighted</code></td><td>Từ đang được tô vì đã lưu; luôn false ở trang gốc và menu chọn chữ</td><td><span class="muted"><code>true</code> hoặc <code>false</code></span></td></tr><tr><td><code>kind</code></td><td>Từ hay cụm</td><td><ul class="vals"><li><code>word</code> từ</li><li><code>phrase</code> cụm từ</li></ul></td></tr></tbody></table></div></div></div>
+<p class="foot"><span>Chỉ số dùng: <span class="mchip" title="Giữ chân tuần 4">M3</span> <span class="mchip" title="Tra từ không có trong từ điển">M6</span> <span class="mchip" title="Lần tra rơi vào từ đang được tô">M9</span></span><span class="tst ok">Đã chạy thử trong prototype: 3 lần</span></p>
+
+</article>
+<article class="evc" id="ev-sentence_translated">
+<header><h3><code>sentence_translated</code></h3><span class="tag keep">Giữ</span><span class="req">YC-9, YC-3</span></header>
+<p><b>Khi nào:</b> Bản dịch đã hiện, hoặc dịch báo lỗi, sau khi bấm Dịch câu hay Dịch đoạn này.</p>
+<p class="muted"><b>Không gửi khi:</b> Bấm Để sau ở LK-03 (chưa dịch); bấm Ẩn bản dịch.</p>
+<div class="cols"><div><h4>Màn và thao tác</h4><ul class="scr"><li><b>LK-01</b> Dịch câu, Dịch đoạn này</li><li><b>LK-02</b> Dịch câu</li><li><b>RV-01</b> Dịch câu ở mặt sau thẻ</li></ul></div>
+<div class="pt"><h4>Thuộc tính riêng</h4><div class="tbl"><table><tbody><tr><td><code>result</code></td><td>Kết quả</td><td><ul class="vals"><li><code>success</code> thành công</li><li><code>error</code> lỗi</li></ul></td></tr><tr><td><code>error_type</code> <span class="tag merge">Làm rõ</span></td><td>Chỉ có khi result = error</td><td><ul class="vals"><li><code>offline_no_model</code> chưa có bộ dịch, mất mạng</li><li><code>translate_failed</code> dịch lỗi</li><li><code>download_failed</code> tải bộ dịch lỗi</li></ul></td></tr></tbody></table></div></div></div>
+<p class="foot"><span>Chỉ số dùng: <span class="mchip" title="Giữ chân tuần 4">M3</span></span><span class="tst ok">Đã chạy thử trong prototype: 3 lần</span></p>
+<p class="nt">Dùng để theo dõi thử nghiệm 2 (chất lượng ML Kit) sau khi phát hành.</p>
+</article>
+<article class="evc" id="ev-item_saved">
+<header><h3><code>item_saved</code></h3><span class="tag keep">Giữ</span><span class="req">YC-9, YC-4</span></header>
+<p><b>Khi nào:</b> Bấm Lưu thành công: tạo mục mới hoặc thêm câu gốc vào mục có sẵn.</p>
+<p class="muted"><b>Không gửi khi:</b> Bấm Đã lưu để bỏ lưu: không có sự kiện.</p>
+<div class="cols"><div><h4>Màn và thao tác</h4><ul class="scr"><li><b>LK-01</b> Lưu</li><li><b>LK-02</b> Lưu</li></ul></div>
+<div class="pt"><h4>Thuộc tính riêng</h4><div class="tbl"><table><tbody><tr><td><code>save_type</code></td><td>Mục mới hay thêm câu</td><td><ul class="vals"><li><code>new_item</code> mục mới</li><li><code>add_sentence</code> thêm câu gốc</li></ul></td></tr><tr><td><code>kind</code></td><td>Từ hay cụm</td><td><ul class="vals"><li><code>word</code> từ</li><li><code>phrase</code> cụm từ</li></ul></td></tr><tr><td><code>sense</code></td><td>Nghĩa đã chọn là nghĩa mặc định hay đã đổi</td><td><ul class="vals"><li><code>default</code> nghĩa chọn sẵn</li><li><code>changed</code> đã đổi nghĩa</li></ul></td></tr></tbody></table></div></div></div>
+<p class="foot"><span>Chỉ số dùng: <span class="mchip" title="Tỷ lệ kích hoạt">M1</span> <span class="mchip" title="Tỷ lệ ôn hôm sau">M2</span> <span class="mchip" title="Giữ chân tuần 4">M3</span> <span class="mchip" title="Đổi nghĩa chọn sẵn">M11</span></span><span class="tst ok">Đã chạy thử trong prototype: 2 lần</span></p>
+<p class="nt">Lưu rồi bỏ lưu ngay vẫn tính một lần lưu; M1 có thể cao hơn thực một chút. Chấp nhận ở Bản 0.</p>
+</article>
+<article class="evc" id="ev-review_started">
+<header><h3><code>review_started</code></h3><span class="tag keep">Giữ</span><span class="req">YC-9, YC-5, YC-5.9, #74</span></header>
+<p><b>Khi nào:</b> Màn Gặp lại mở với thẻ đầu tiên của lượt.</p>
+
+<div class="cols"><div><h4>Màn và thao tác</h4><ul class="scr"><li><b>HM-01</b> Bắt đầu ở khối Gặp lại</li><li><b>RD-01 (khối Xong bài)</b> Gặp lại N từ</li><li><b>RV-02</b> Gặp lại thêm một lượt</li></ul></div>
+<div class="pt"><h4>Thuộc tính riêng</h4><div class="tbl"><table><tbody><tr><td><code>card_count</code></td><td>Số thẻ của lượt</td><td><span class="muted">số nguyên 1–20</span></td></tr><tr><td><code>source</code></td><td>Nơi bắt đầu</td><td><ul class="vals"><li><code>home</code> Hôm nay</li><li><code>finish_block</code> khối Xong bài</li><li><code>next_round</code> kết thúc lượt trước</li></ul></td></tr><tr><td><code>returning</code></td><td>Lượt đầu sau khi vắng từ 3 ngày (YC-5.9)</td><td><span class="muted"><code>true</code> hoặc <code>false</code></span></td></tr></tbody></table></div></div></div>
+<p class="foot"><span>Chỉ số dùng: <span class="mchip" title="Tỷ lệ ôn hôm sau">M2</span> <span class="mchip" title="Giữ chân tuần 4">M3</span> <span class="mchip" title="Phiên ôn mỗi tuần">M4</span> <span class="mchip" title="Phiên ôn theo nơi bắt đầu">M10</span></span><span class="tst ok">Đã chạy thử trong prototype: 2 lần</span></p>
+
+</article>
+<article class="evc" id="ev-card_answered">
+<header><h3><code>card_answered</code></h3><span class="tag keep">Giữ</span><span class="req">YC-9, YC-5.7</span></header>
+<p><b>Khi nào:</b> Chấm Nhớ hoặc Chưa nhớ. Thẻ quay lại do Chưa nhớ được chấm lần nữa thì gửi lần nữa.</p>
+
+<div class="cols"><div><h4>Màn và thao tác</h4><ul class="scr"><li><b>RV-01</b> Nhớ, Chưa nhớ</li></ul></div>
+<div class="pt"><h4>Thuộc tính riêng</h4><div class="tbl"><table><tbody><tr><td><code>card_type</code></td><td>Kiểu thẻ</td><td><ul class="vals"><li><code>sentence</code> theo câu</li><li><code>word</code> theo từ</li></ul></td></tr><tr><td><code>result</code></td><td>Kết quả</td><td><ul class="vals"><li><code>remembered</code> Nhớ</li><li><code>forgot</code> Chưa nhớ</li></ul></td></tr></tbody></table></div></div></div>
+<p class="foot"><span>Chỉ số dùng: <span class="mchip" title="Giữ chân tuần 4">M3</span></span><span class="tst ok">Đã chạy thử trong prototype: 6 lần</span></p>
+
+</article>
+<article class="evc" id="ev-card_undone">
+<header><h3><code>card_undone</code></h3><span class="tag keep">Giữ</span><span class="req">YC-9, YC-5.13</span></header>
+<p><b>Khi nào:</b> Bấm Hoàn tác trên thanh sau khi chấm.</p>
+
+<div class="cols"><div><h4>Màn và thao tác</h4><ul class="scr"><li><b>RV-01</b> Hoàn tác</li></ul></div>
+<div class="pt"><h4>Thuộc tính riêng</h4><div class="tbl"><table><tbody><tr><td><code>card_type</code></td><td>Kiểu thẻ</td><td><ul class="vals"><li><code>sentence</code> theo câu</li><li><code>word</code> theo từ</li></ul></td></tr></tbody></table></div></div></div>
+<p class="foot"><span>Chỉ số dùng: <span class="mchip" title="Giữ chân tuần 4">M3</span></span><span class="tst ok">Đã chạy thử trong prototype: 1 lần</span></p>
+
+</article>
+<article class="evc" id="ev-review_completed">
+<header><h3><code>review_completed</code></h3><span class="tag keep">Giữ</span><span class="req">YC-9, YC-5.12</span></header>
+<p><b>Khi nào:</b> Chấm xong thẻ cuối và màn kết thúc hiện. Một lần mỗi lượt.</p>
+<p class="muted"><b>Không gửi khi:</b> Thoát giữa lượt (YC-5.15): kết quả đã có trong card_answered.</p>
+<div class="cols"><div><h4>Màn và thao tác</h4><ul class="scr"><li><b>RV-01 → RV-02</b> Chấm thẻ cuối</li></ul></div>
+<div class="pt"><h4>Thuộc tính riêng</h4><div class="tbl"><table><tbody><tr><td><code>cards_reviewed</code></td><td>Số từ khác nhau đã chấm trong lượt</td><td><span class="muted">số nguyên 1–20</span></td></tr><tr><td><code>cards_remembered</code> <span class="tag merge">Làm rõ</span></td><td>Số từ có lần chấm đầu là Nhớ; khớp tiêu đề &quot;Bạn nhớ X trên Y từ&quot;</td><td><span class="muted">số nguyên 0–20</span></td></tr></tbody></table></div></div></div>
+<p class="foot"><span>Chỉ số dùng: <span class="mchip" title="Phiên ôn mỗi tuần">M4</span></span><span class="tst ok">Đã chạy thử trong prototype: 1 lần</span></p>
+
+</article>
+<article class="evc" id="ev-audio_played">
+<header><h3><code>audio_played</code></h3><span class="tag keep">Giữ</span><span class="req">YC-9, YC-2.7</span></header>
+<p><b>Khi nào:</b> Âm thanh bắt đầu phát.</p>
+<p class="muted"><b>Không gửi khi:</b> Bấm để dừng âm thanh đang phát.</p>
+<div class="cols"><div><h4>Màn và thao tác</h4><ul class="scr"><li><b>LK-01, LK-02</b> Nút phát âm</li><li><b>RV-01</b> Nút phát âm mặt sau</li><li><b>VB-02</b> Nút phát âm</li></ul></div>
+<div class="pt"><h4>Thuộc tính riêng</h4><div class="tbl"><table><tbody><tr><td><code>audio_source</code></td><td>Nguồn âm thanh</td><td><ul class="vals"><li><code>pack</code> gói âm thanh</li><li><code>device_tts</code> giọng đọc của máy</li></ul></td></tr></tbody></table></div></div></div>
+<p class="foot"><span>Chỉ số dùng: <span class="mchip" title="Giữ chân tuần 4">M3</span></span><span class="tst ok">Đã chạy thử trong prototype: 1 lần</span></p>
+
+</article>
+<article class="evc" id="ev-vocab_exported">
+<header><h3><code>vocab_exported</code></h3><span class="tag keep">Giữ</span><span class="req">YC-9, YC-6.10</span></header>
+<p><b>Khi nào:</b> Tệp CSV đã tạo xong và bảng chia sẻ của hệ thống đã mở.</p>
+<p class="muted"><b>Không gửi khi:</b> Sổ từ trống; tạo tệp lỗi. Ứng dụng không biết người dùng có gửi tệp đi hay không.</p>
+<div class="cols"><div><h4>Màn và thao tác</h4><ul class="scr"><li><b>ST-01</b> Xuất sổ từ (CSV)</li><li><b>ST-02</b> Xuất sổ từ (CSV)</li><li><b>DL-01</b> Xuất sổ từ trước</li></ul></div>
+<div class="pt"><h4>Thuộc tính riêng</h4><div class="tbl"><table><tbody><tr><td colspan="3" class="muted">Không có thuộc tính riêng</td></tr></tbody></table></div></div></div>
+<p class="foot"><span>Chỉ số dùng: <span class="mchip" title="Giữ chân tuần 4">M3</span></span><span class="tst ok">Đã chạy thử trong prototype: 1 lần</span></p>
+
+</article>
+</section>
+
+<section id="cai-dat">
+<h2>Cài đặt dịch vụ</h2>
+<div class="prose"><p>Đây là gợi ý cho lúc viết code sau Cổng 1, không phải việc bây giờ.</p></div>
+<ul class="plain">
+<li><b>Tự gửi bằng hàng đợi của ứng dụng, không dùng thư viện tự thu thập.</b> Ứng dụng đằng nào cũng cần hàng đợi trên máy để giữ sự kiện khi mất mạng (YC-9.3) và để xóa khi rút đồng ý (YC-6.4). Gửi thẳng tới API nhận sự kiện của PostHog (<code>/batch/</code>) thì gói tin chỉ có đúng các trường khai báo; thư viện mặc định thường tự thêm thông tin thiết bị và màn hình.</li>
+<li><b>Kiểm trước khi gửi:</b> mỗi bản ghi được so với <code>events.json</code>; tên hay giá trị nào không có trong đặc tả thì bỏ, không gửi.</li>
+<li><b>Trong dự án PostHog:</b> bật "Discard client IP data", tắt làm giàu GeoIP. Chọn vùng máy chủ (Mỹ hoặc EU) sau khi luật sư trả lời câu hỏi chuyển dữ liệu ra nước ngoài.</li>
+<li><b>Sentry:</b> chỉ khởi động khi đã đồng ý (#87), tắt gửi thông tin cá nhân mặc định, không chụp màn hình, lọc chữ trong thông báo lỗi và breadcrumb để không có chữ của bài, câu, từ hay link (YC-6.7).</li>
+</ul>
+<pre>{
+  "api_key": "&lt;project token&gt;",
+  "batch": [{
+    "event": "item_saved",
+    "timestamp": "2026-10-14T03:12:45.120Z",
+    "properties": {
+      "distinct_id": "3f2c…-uuid-v4",
+      "platform": "android", "app_version": "0.1.0",
+      "save_type": "new_item", "kind": "word", "sense": "default"
+    }
+  }]
+}</pre>
+<p class="src">Nguồn: <a href="https://posthog.com/tutorials/api-capture-events">PostHog, Using the PostHog API to capture events</a>; <a href="https://posthog.com/docs/privacy/data-storage.md">PostHog, Controlling data storage</a>.</p>
+</section>
+</div>

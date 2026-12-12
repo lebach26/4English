@@ -1,0 +1,20 @@
+include: ../analysis_options.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.graphql.dart"
+    - "**/*.gr.dart"
+    - "**/*.freezed.dart"
+    - "**/*.config.dart"
+    - "**/*.gen.dart"
+    # - "test/*.dart"
+    - "lib/src/repository/model/generated/*.dart"
+  # `strong-mode: implicit-dynamic` đã bị xoá khỏi analyzer ở Dart 3.
+  # Thay thế hiện hành là các cờ strict-* dưới đây (đang để mặc định false
+  # để không phát sinh hàng loạt cảnh báo mới; bật dần khi có thời gian dọn).
+  language:
+    strict-casts: false
+    strict-raw-types: false
+  errors:
+    invalid_annotation_target: ignore

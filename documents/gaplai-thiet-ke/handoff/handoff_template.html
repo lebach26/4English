@@ -1,0 +1,269 @@
+<title>Gói bàn giao Gaplai</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Bố cục: tài liệu một cột cùng hệ với các trang dự án. Đầu trang trả lời "lấy gì, theo thứ tự nào"; phần lớn trang là danh sách nghiệm thu theo màn, mỗi màn một khối mở ra được, đánh dấu được */
+:root{
+  --bg:#FFFFFF; --surface:#F7F6F3; --ink:#222222; --ink-2:#686661; --rule:#E6E3DD;
+  --accent:#BD4235; --accent-soft:#FCECE9; --ok:#2E7D4F; --ok-soft:#E6F2EA; --hl:#FFF1C2; --warn-soft:#FFF4D6; --nv:#EEEDEA;
+  --font-ui:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#1C1C1E; --surface:#2A2A2C; --ink:#E8E6E3; --ink-2:#A3A19D; --rule:#3A3A3C; --accent:#F08A7E; --accent-soft:#3D2522; --ok:#5DBB7E; --ok-soft:#1E3326; --hl:#4A3A12; --warn-soft:#3A3116; --nv:#333336; color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#1C1C1E; --surface:#2A2A2C; --ink:#E8E6E3; --ink-2:#A3A19D; --rule:#3A3A3C; --accent:#F08A7E; --accent-soft:#3D2522; --ok:#5DBB7E; --ok-soft:#1E3326; --hl:#4A3A12; --warn-soft:#3A3116; --nv:#333336; color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:1.62}
+a{color:var(--accent);text-underline-offset:2px}
+a code{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+code{font-family:var(--font-mono);font-size:12.5px;background:var(--surface);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding-block:0 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.hero{padding:40px 0 4px;max-width:840px}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
+h1{font-size:clamp(30px,4.4vw,42px);line-height:1.15;font-weight:700;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:18px;color:var(--ink-2);margin:0 0 18px;max-width:760px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--ink-2)}
+.meta strong{color:var(--ink);font-weight:600}
+h2{font-size:25px;line-height:1.25;font-weight:600;margin:60px 0 12px;text-wrap:balance;scroll-margin-top:16px}
+h3{font-size:17px;font-weight:600;margin:18px 0 8px;line-height:1.35}
+h4{font-size:14px;font-weight:600;margin:0 0 6px}
+p{margin:0 0 12px}
+.prose{max-width:760px}
+.muted{color:var(--ink-2)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:24px 0 0;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.toc a{font-size:13.5px;font-weight:500;text-decoration:none;color:var(--ink);padding:5px 12px;border-radius:999px;background:var(--surface)}
+.toc a:hover{background:var(--accent-soft);color:var(--accent)}
+.tbl{overflow-x:auto;margin:8px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
+thead th{font-size:12.5px;font-weight:600;color:var(--ink-2);border-bottom:1.5px solid var(--ink-2)}
+td.res{font-family:var(--font-mono);font-size:12.5px}
+.tag{display:inline-block;font-size:12px;line-height:1.5;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap;background:var(--nv);color:var(--ink)}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.wait{background:var(--warn-soft)}
+.tag.you{background:var(--accent-soft);color:var(--accent)}
+ul.plain,ol.plain{padding-left:22px;margin:0 0 14px;max-width:820px}
+ul.plain li,ol.plain li{margin-bottom:8px}
+.note{background:var(--surface);border-radius:14px;padding:16px 20px;margin:8px 0 22px;font-size:15px;max-width:840px}
+.note p:last-child,.note ul:last-child{margin-bottom:0}
+.state{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px;margin:12px 0 8px}
+.state > div{border:1px solid var(--rule);border-radius:16px;padding:16px 18px;min-width:0}
+.state h3{margin-top:0}
+.state ul{margin:0;padding-left:20px;font-size:15px}
+.state li{margin-bottom:6px}
+/* thứ tự xây: bước có cổng chặn */
+ol.steps{list-style:none;padding:0;margin:12px 0 18px;max-width:880px;counter-reset:st}
+ol.steps > li{position:relative;padding:0 0 18px 44px;counter-increment:st}
+ol.steps > li::before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--surface);font-weight:600;font-size:14px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+ol.steps > li::after{content:"";position:absolute;left:13.5px;top:32px;bottom:4px;width:1px;background:var(--rule)}
+ol.steps > li:last-child::after{display:none}
+ol.steps > li.gate::before{content:"";background:var(--accent);width:14px;height:14px;left:7px;top:7px;border-radius:3px;transform:rotate(45deg)}
+ol.steps > li.gate{counter-increment:none}
+ol.steps b.t{display:block;font-size:16px}
+ol.steps p{margin:2px 0 0;font-size:15px;color:var(--ink-2)}
+ol.steps li.gate b.t{color:var(--accent)}
+/* nghiệm thu theo màn */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
+.tools button{font:inherit;font-size:14px;font-weight:500;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.tools button:hover{border-color:var(--accent);color:var(--accent)}
+.tools .prog{font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+h3.gh{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:26px 0 8px}
+details.scr{border:1px solid var(--rule);border-radius:14px;margin:0 0 8px;scroll-margin-top:16px}
+details.scr[open]{border-color:var(--ink-2)}
+details.scr summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:12px 16px;cursor:pointer;list-style:none}
+details.scr summary::-webkit-details-marker{display:none}
+details.scr summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:rotate(-45deg);align-self:center;transition:transform .15s}
+details.scr[open] summary::before{transform:rotate(45deg)}
+.sid{font-family:var(--font-mono);font-weight:600;font-size:14px}
+.sn{font-weight:600;flex:1;min-width:0}
+.cnt{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.cnt .done{color:var(--ok);font-weight:600}
+.sb{padding:0 16px 16px;min-width:0}
+.smeta{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;color:var(--ink-2);margin-bottom:6px}
+.smeta b{color:var(--ink);font-weight:600}
+.goal{font-size:15px;margin:4px 0 0}
+.fr{margin:0 0 12px}
+.fr h4{font-size:13.5px}
+ul.chk{list-style:none;padding:0;margin:0}
+ul.chk li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.5;padding:4px 0}
+ul.chk input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--ok)}
+ul.chk input:checked + label{color:var(--ink-2);text-decoration:line-through;text-decoration-color:var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 24px}
+@media (max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+ul.ev{font-size:14px}
+.keys{display:flex;flex-wrap:wrap;gap:4px;font-size:12px;line-height:1.4}
+.keys code{font-size:11.5px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <p class="eyebrow">Gaplai · thiết kế Bản 0</p>
+  <h1>Gói bàn giao thiết kế</h1>
+  <p class="lede">Một trang để bắt đầu: lấy tệp nào cho phần nào, khi hai nơi khác nhau thì theo đâu, xây theo thứ tự nào, và nghiệm thu từng màn ra sao. Mọi con số và danh sách bên dưới sinh từ chính các nguồn chuẩn, nên khớp với chúng.</p>
+  <div class="meta">
+    <span><strong>Phiên bản</strong> 1.0, {{DATE}}</span>
+    <span><strong>Trạng thái</strong> đặc tả sẵn sàng; code chờ Cổng 1 (#77)</span>
+    <span><strong>Đánh giá</strong> <a href="{{URL_audit}}" target="_blank" rel="noopener">lần 3, kết luận C</a></span>
+    <span><strong>Sinh bằng</strong> <code>handoff/build_handoff.py</code></span>
+  </div>
+  <nav class="toc" aria-label="Mục lục">
+    <a href="#trang-thai">Sẵn sàng và chưa</a><a href="#nguon">Nguồn chuẩn</a><a href="#uu-tien">Khi lệch nhau</a><a href="#thu-tu">Thứ tự xây</a><a href="#chung">Kiểm chung</a><a href="#man">Nghiệm thu theo màn</a><a href="#kiem">Kiểm tự động</a><a href="#mo">Việc còn mở</a><a href="#tep">Tệp trong Project</a>
+  </nav>
+</header>
+
+<section id="trang-thai">
+<h2>Sẵn sàng và chưa</h2>
+<div class="state">
+<div><h3><span class="tag ok">Dùng ngay</span></h3><ul>
+<li><code>app_tokens.dart</code>: màu, chữ, khoảng cách, bo góc, độ nổi, chuyển động cho ba nền sáng, tối, kem</li>
+<li><code>app_vi.arb</code>: {{NCOPY}} mục chữ giao diện, đã duyệt (#81)</li>
+<li><code>events.json</code>: {{NEV}} sự kiện, thuộc tính, cách tính chỉ số M1–M11</li>
+<li>Hệ thống thiết kế 0.3.1: bố cục, 11 thành phần gốc, tiếp cận, ca biên, chuyển động, chuyển màn</li>
+<li>High-fidelity {{HVER}}; prototype {{PVER}}</li>
+</ul></div>
+<div><h3><span class="tag wait">Chưa xong</span></h3><ul>
+<li>Cổng 1 chưa qua: chưa viết code sản phẩm (#77)</li>
+<li>Nguồn từ điển chưa chốt (P0-3): bảng tra phụ thuộc vào cấu trúc dữ liệu</li>
+<li>Chưa thử với người dùng (P1-9): kịch bản đã có</li>
+<li>Ba thử nghiệm kỹ thuật (P1-10), luật sư (P1-13), biểu tượng ứng dụng sau khi chốt tên (P1-6)</li>
+</ul></div>
+</div>
+</section>
+
+<section id="nguon">
+<h2>Nguồn chuẩn</h2>
+<div class="prose"><p>Mỗi phần có đúng một nguồn. Tệp cho code sinh từ nguồn đó bằng script; trang xem cũng sinh từ cùng nguồn.</p></div>
+<div class="tbl"><table>
+<thead><tr><th style="width:16%">Phần</th><th style="width:24%">Nguồn chuẩn</th><th style="width:22%">Tệp dùng trong code</th><th style="width:18%">Trang xem</th><th>Giữ khớp bằng</th></tr></thead>
+<tbody>
+<tr><td>Chức năng, điều kiện KHI/THÌ</td><td><code>requirements.md</code> 1.0</td><td>Viết test theo YC-x.y</td><td>Project</td><td>Truy vết ở §10</td></tr>
+<tr><td>Giá trị thiết kế</td><td><code>tokens/build_tokens.py</code></td><td><code>app_tokens.dart</code>, <code>tokens.json</code></td><td><a href="{{URL_ds}}" target="_blank" rel="noopener">Hệ thống thiết kế</a></td><td><code>check_tokens.py</code></td></tr>
+<tr><td>Quy tắc thành phần, bố cục, tiếp cận, chuyển màn</td><td>Hệ thống thiết kế 0.3.1 (<code>tokens/ds_template.html</code>)</td><td>Đọc khi dựng thành phần</td><td><a href="{{URL_ds}}" target="_blank" rel="noopener">Hệ thống thiết kế</a></td><td><code>check_ds.py</code></td></tr>
+<tr><td>Câu chữ</td><td><code>copy/copy_source.py</code></td><td><code>app_vi.arb</code> (gen-l10n)</td><td><a href="{{URL_chu}}" target="_blank" rel="noopener">Bảng chữ</a></td><td><code>check_copy.py</code></td></tr>
+<tr><td>Sự kiện sử dụng</td><td><code>events/events_source.py</code></td><td><code>events.json</code></td><td><a href="{{URL_ev}}" target="_blank" rel="noopener">Bảng sự kiện</a></td><td><code>test_events.py</code></td></tr>
+<tr><td>Hình dáng màn, trạng thái</td><td>High-fidelity {{HVER}}</td><td>So khung khi nghiệm thu</td><td><a href="{{URL_hifi}}" target="_blank" rel="noopener">High-fidelity</a></td><td>Danh sách ở mục Nghiệm thu</td></tr>
+<tr><td>Hành vi, thứ tự thao tác</td><td>Prototype {{PVER}}</td><td>Bấm thử từng luồng</td><td><a href="{{URL_proto}}" target="_blank" rel="noopener">Prototype</a></td><td><code>test_events.py</code> chạy luồng</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="uu-tien">
+<h2>Khi hai nơi khác nhau</h2>
+<ol class="plain">
+<li><b>Chức năng:</b> theo requirements (#76).</li>
+<li><b>Chữ:</b> theo Bảng chữ, kể cả khi high-fidelity hay prototype ghi khác (#81).</li>
+<li><b>Sự kiện:</b> theo <code>events.json</code> (#81).</li>
+<li><b>Giá trị màu, cỡ, khoảng, thời lượng:</b> theo <code>tokens.json</code>; không gõ tay mã màu hay số đo vào widget.</li>
+<li><b>Hình dáng:</b> theo high-fidelity; <b>hành vi và chuyển động:</b> theo prototype và đặc tả chuyển động trong Hệ thống thiết kế (#76).</li>
+<li>Còn mâu thuẫn sau các bước trên: ghi lại, hỏi trước khi chọn. Phase 3 bản 0.1 đã hết hiệu lực, không dùng.</li>
+</ol>
+</section>
+
+<section id="thu-tu">
+<h2>Thứ tự xây</h2>
+<div class="prose"><p>Ô vuông đỏ là cổng: chưa qua thì không sang bước sau.</p></div>
+<ol class="steps">
+<li><b class="t">Trước Cổng 1: kiểm chứng, không code sản phẩm</b><p>Ba thử nghiệm kỹ thuật dưới dạng bản thử bỏ đi (P1-10); thử 5 người với prototype (P1-9); Giai đoạn 0 và 1; chốt nguồn từ điển (P0-3).</p></li>
+<li class="gate"><b class="t">Cổng 1</b><p>Từ 40% người thử còn ôn ở tuần 3 và từ 40% sẽ rất thất vọng nếu dừng.</p></li>
+<li><b class="t">Nền móng</b><p><code>AppTokens</code> làm <code>ThemeExtension</code> ba bộ sáng, tối, kem; phông chữ; <code>TextScaler</code> riêng theo quy tắc cỡ chữ lớn; <code>app_vi.arb</code> qua gen-l10n; định tuyến 24 màn theo bảng chuyển màn; kho dữ liệu trên máy (requirements §5.3); lớp sự kiện sinh từ <code>events.json</code>, có cổng đồng ý và hàng đợi; Sentry chỉ khởi động khi đã đồng ý (#87).</p></li>
+<li><b class="t">Thành phần</b><p>11 thành phần gốc và các thành phần của Hệ thống thiết kế, mỗi thành phần một trang Widgetbook ở ba nền và hai cỡ chữ (P2-3).</p></li>
+<li class="gate"><b class="t">Nguồn từ điển đã chốt (P0-3)</b><p>50 từ thật đi qua bảng tra đúng cấu trúc.</p></li>
+<li><b class="t">Vòng lặp lõi</b><p>Mở bài (LN-01, EN-01, Chia sẻ trên Android, tiện ích chia sẻ iOS SX-01), đọc (RD-01, RD-02, RD-03), bảng tra và dịch (LK-01, LK-03), lưu.</p></li>
+<li><b class="t">Gặp lại và Hôm nay</b><p>RV-01, RV-02, thang 1, 3, 7, 14, 30 ngày; HM-01 với thẻ Đọc tiếp và khối Gặp lại.</p></li>
+<li><b class="t">Quản lý và dữ liệu</b><p>VB-01 đến VB-03, HS-01, HS-02, ST-01 đến ST-04, DL-01, OB-01, OB-02, LK-02 (Android).</p></li>
+<li><b class="t">Hoàn thiện và nghiệm thu</b><p>Trình đọc màn hình và cỡ chữ 200% theo nhóm Tiếp cận; đi hết danh sách nghiệm thu dưới đây trên máy thật Android và iOS; đo đủ M1–M11 sau một tuần dùng nội bộ.</p></li>
+</ol>
+</section>
+
+<section id="chung">
+<h2>Kiểm chung cho mọi màn</h2>
+<ol class="plain">
+<li>Màu, chữ, khoảng cách, bo góc, thời lượng lấy từ <code>AppTokens</code>; không có mã màu hay số đo rời trong widget.</li>
+<li>Mọi chữ lấy từ <code>app_vi.arb</code> đúng mã ở mục của màn; không chữ cứng trong code.</li>
+<li>Đúng ở nền sáng và tối; màn đọc thêm nền kem và nền trắng.</li>
+<li>Mọi thứ chạm được có vùng chạm từ 48 × 48 (NFR-15).</li>
+<li>Cỡ chữ hệ thống 200%: không cắt chữ; từ hệ số 1,5 hai nút cạnh nhau xếp dọc, tấm trượt mở ở 90%, nút nổi chỉ còn dấu +.</li>
+<li>TalkBack và VoiceOver: mọi nút có nhãn theo mã a11y trong Bảng chữ; thứ tự đọc theo thứ tự nhìn.</li>
+<li>Giảm chuyển động: hiệu ứng thành mờ 120 ms hoặc hiện ngay.</li>
+<li>Sự kiện của màn đúng tên và thuộc tính trong <code>events.json</code>; không gửi gì khi chưa đồng ý.</li>
+</ol>
+</section>
+
+<section id="man">
+<h2>Nghiệm thu theo màn</h2>
+<div class="prose"><p>{{NFRAMES}} khung high-fidelity, {{NCHECKS}} điểm so khung. Mỗi điểm là một chú thích trên khung; đánh dấu khi màn thật khớp. Dấu chỉ lưu trên trình duyệt này.</p></div>
+<div class="tools"><button type="button" id="openAll">Mở tất cả</button><button type="button" id="closeAll">Thu gọn tất cả</button><button type="button" id="clearAll">Bỏ mọi dấu</button><span class="prog" id="prog" aria-live="polite"></span></div>
+{{SCREENS}}
+</section>
+
+<section id="kiem">
+<h2>Kiểm tự động</h2>
+<div class="prose"><p>Chạy từ thư mục gốc, cần Python 3 và Playwright với Chromium. Kết quả dưới đây là lần chạy lúc sinh trang này.</p></div>
+<div class="tbl"><table>
+<thead><tr><th style="width:20%">Script</th><th style="width:40%">Kiểm gì</th><th>Kết quả</th></tr></thead>
+<tbody>{{CHECKS}}</tbody></table></div>
+<div class="note"><p><b>Sửa một chữ, một sự kiện hay một màu:</b> sửa nguồn (<code>copy_source.py</code>, <code>events_source.py</code>, <code>build_tokens.py</code>), chạy script build tương ứng (<code>build_copy.py</code>, <code>build_events.py</code>, <code>build_tokens.py</code> rồi <code>build_ds.py</code>), rồi chạy lại bốn script kiểm. Không sửa tay <code>app_vi.arb</code>, <code>events.json</code>, <code>app_tokens.dart</code>.</p></div>
+</section>
+
+<section id="mo">
+<h2>Việc còn mở</h2>
+<div class="tbl"><table>
+<thead><tr><th style="width:9%">Mã</th><th style="width:30%">Việc</th><th>Xong khi</th><th style="width:12%">Ai</th></tr></thead>
+<tbody>
+<tr><td>P0-3</td><td>Nguồn từ điển và giấy phép</td><td>Danh sách nguồn kèm giấy phép; 50 từ thật đi qua bảng tra; bảng tra chỉnh nếu dữ liệu khác giả định</td><td><span class="tag you">Bạn</span></td></tr>
+<tr><td>P1-9</td><td>Thử 5 người</td><td>Theo <a href="{{URL_test}}" target="_blank" rel="noopener">Kịch bản thử 5 người</a>: mỗi nhiệm vụ lõi từ 4/5 tự làm; vấn đề nghiêm trọng có cách sửa đã duyệt</td><td><span class="tag you">Bạn</span></td></tr>
+<tr><td>P1-10</td><td>Ba thử nghiệm kỹ thuật</td><td>Chế độ đọc 80% của 20–30 link; ML Kit 80% câu đạt 3/5; âm thanh dưới 4 KB, phát trong 300 ms</td><td><span class="tag you">Bạn</span></td></tr>
+<tr><td>P1-13</td><td>Luật sư xem phần pháp lý</td><td>Bảng chữ phần pháp lý và các câu hỏi đã gửi; câu trả lời ghi lại; lời văn sửa theo</td><td><span class="tag you">Bạn</span></td></tr>
+<tr><td>P1-6</td><td>Biểu tượng ứng dụng</td><td>Sau khi chốt tên: biểu tượng các cỡ, biểu tượng thích ứng Android, màn khởi động</td><td>Claude, sau khi bạn chốt tên</td></tr>
+<tr><td>P2-2</td><td>Hướng màn, máy tính bảng</td><td>Mặc định đang đề xuất khóa màn dọc trên điện thoại; bạn xác nhận hoặc đổi</td><td><span class="tag you">Bạn quyết</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="tep">
+<h2>Tệp trong Project</h2>
+<div class="tbl"><table>
+<thead><tr><th style="width:38%">Đường dẫn</th><th>Là gì</th></tr></thead>
+<tbody>
+<tr><td><code>requirements.md</code></td><td>Yêu cầu 1.0, quyết định #1–#88</td></tr>
+<tr><td><code>claude/tokens/app_tokens.dart</code>, <code>tokens.json</code></td><td>Token cho Flutter và dạng JSON</td></tr>
+<tr><td><code>claude/copy/app_vi.arb</code></td><td>Chữ giao diện tiếng Việt cho gen-l10n</td></tr>
+<tr><td><code>claude/events/events.json</code></td><td>Đặc tả sự kiện và chỉ số</td></tr>
+<tr><td><code>claude/tokens/</code>, <code>claude/copy/</code>, <code>claude/events/</code>, <code>claude/handoff/</code></td><td>Nguồn, script build và kiểm, mẫu trang. Để chạy: đặt bốn thư mục <code>tokens/</code>, <code>copy/</code>, <code>events/</code>, <code>handoff/</code> cạnh các trang mang tên ngắn <code>hifi.html</code>, <code>prototype.html</code>, <code>he-thong-thiet-ke.html</code>, <code>bang-chu.html</code>, <code>bang-su-kien.html</code></td></tr>
+<tr><td><code>claude/Hệ thống thiết kế Gaplai 0.3.1.html</code></td><td>Hệ thống thiết kế</td></tr>
+<tr><td><code>claude/UX_UI High-fidelity 0.8.html</code></td><td>58 khung</td></tr>
+<tr><td><code>claude/UX_UI Prototype Bản 0.html</code></td><td>Prototype 0.6, có chế độ thử trên điện thoại</td></tr>
+<tr><td><code>claude/Bảng chữ Gaplai 0.2.html</code>, <code>claude/Bảng sự kiện Gaplai 0.2.html</code></td><td>Trang xem chữ và sự kiện</td></tr>
+<tr><td><code>claude/Kịch bản thử 5 người.md</code></td><td>Bản sao của tài liệu kịch bản thử</td></tr>
+<tr><td><code>claude/Đánh giá độ hoàn thiện thiết kế, lần 3.html</code></td><td>Đánh giá sau khi hoàn thiện</td></tr>
+</tbody></table></div>
+</section>
+</div>
+
+<script>
+(function(){
+  var KEY="gaplai-ban-giao:";
+  function get(k){try{return localStorage.getItem(KEY+k);}catch(e){return null;}}
+  function set(k,v){try{if(v)localStorage.setItem(KEY+k,"1");else localStorage.removeItem(KEY+k);}catch(e){}}
+  var boxes=[].slice.call(document.querySelectorAll("ul.chk input"));
+  boxes.forEach(function(b){if(get(b.id))b.checked=true;b.addEventListener("change",function(){set(b.id,b.checked);update();});});
+  function update(){
+    var done=0;
+    [].forEach.call(document.querySelectorAll("details.scr"),function(d){
+      var bs=d.querySelectorAll("ul.chk input"),n=0;[].forEach.call(bs,function(b){if(b.checked)n++;});done+=n;
+      var c=d.querySelector(".cnt"),base=c.getAttribute("data-base")||c.textContent;c.setAttribute("data-base",base);
+      c.innerHTML=base+(bs.length?' · <span class="'+(n===bs.length?'done':'')+'">'+n+'/'+bs.length+' đã khớp</span>':'');
+    });
+    document.getElementById("prog").textContent=done+"/"+boxes.length+" điểm đã khớp";
+  }
+  document.getElementById("openAll").addEventListener("click",function(){[].forEach.call(document.querySelectorAll("details.scr"),function(d){d.open=true;});});
+  document.getElementById("closeAll").addEventListener("click",function(){[].forEach.call(document.querySelectorAll("details.scr"),function(d){d.open=false;});});
+  document.getElementById("clearAll").addEventListener("click",function(){boxes.forEach(function(b){b.checked=false;set(b.id,false);});update();});
+  var h=(location.hash||"").slice(1);if(h){var t=document.getElementById(h);if(t&&t.tagName==="DETAILS")t.open=true;}
+  update();
+})();
+</script>

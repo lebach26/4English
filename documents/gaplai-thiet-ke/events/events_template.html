@@ -1,0 +1,157 @@
+<title>Bảng sự kiện Gaplai</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Bố cục: tài liệu một cột cùng hệ với các trang dự án; mỗi sự kiện một khối có màn, thuộc tính, chỉ số; bảng màn × sự kiện và công thức chỉ số ở đầu */
+:root{
+  --bg:#FFFFFF; --surface:#F7F6F3; --ink:#222222; --ink-2:#686661; --rule:#E6E3DD;
+  --accent:#BD4235; --accent-soft:#FCECE9; --ok:#2E7D4F; --ok-soft:#E6F2EA; --hl:#FFF1C2; --nv:#EEEDEA; --info:#E3EEFF;
+  --font-ui:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#1C1C1E; --surface:#2A2A2C; --ink:#E8E6E3; --ink-2:#A3A19D; --rule:#3A3A3C; --accent:#F08A7E; --accent-soft:#3D2522; --ok:#5DBB7E; --ok-soft:#1E3326; --hl:#4A3A12; --nv:#333336; --info:#1E3357; color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#1C1C1E; --surface:#2A2A2C; --ink:#E8E6E3; --ink-2:#A3A19D; --rule:#3A3A3C; --accent:#F08A7E; --accent-soft:#3D2522; --ok:#5DBB7E; --ok-soft:#1E3326; --hl:#4A3A12; --nv:#333336; --info:#1E3357; color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:1.62}
+a{color:var(--accent);text-underline-offset:2px}
+a code{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+code{font-family:var(--font-mono);font-size:12.5px;background:var(--surface);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding-block:0 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.hero{padding:40px 0 4px;max-width:820px}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
+h1{font-size:clamp(30px,4.4vw,42px);line-height:1.15;font-weight:700;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:18px;color:var(--ink-2);margin:0 0 18px;max-width:740px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--ink-2)}
+.meta strong{color:var(--ink);font-weight:600}
+h2{font-size:25px;line-height:1.25;font-weight:600;margin:60px 0 12px;text-wrap:balance;scroll-margin-top:16px}
+h3{font-size:18px;font-weight:600;margin:0;line-height:1.35}
+h4{font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+p{margin:0 0 12px}
+.prose{max-width:760px}
+.muted{color:var(--ink-2)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:24px 0 0;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.toc a{font-size:13.5px;font-weight:500;text-decoration:none;color:var(--ink);padding:5px 12px;border-radius:999px;background:var(--surface)}
+.toc a:hover{background:var(--accent-soft);color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr));gap:10px;margin:14px 0 10px}
+.stats div{background:var(--surface);border-radius:14px;padding:12px 14px;min-width:0}
+.stats b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stats span{font-size:13.5px;color:var(--ink-2)}
+.tbl{overflow-x:auto;margin:8px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
+thead th{font-size:12.5px;font-weight:600;color:var(--ink-2);border-bottom:1.5px solid var(--ink-2)}
+.tag{display:inline-block;font-size:12px;line-height:1.5;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap;color:var(--ink)}
+.tag.keep{background:var(--nv)}.tag.merge{background:var(--info)}.tag.fix{background:var(--accent-soft);color:var(--accent)}
+.mchip{display:inline-block;font-family:var(--font-mono);font-size:12px;font-weight:600;background:var(--surface);border-radius:6px;padding:0 6px;margin-right:4px}
+ul.plain,ol.plain{padding-left:22px;margin:0 0 14px;max-width:820px}
+ul.plain li,ol.plain li{margin-bottom:8px}
+.note{background:var(--surface);border-radius:14px;padding:16px 20px;margin:8px 0 22px;font-size:15px;max-width:820px}
+.note p:last-child,.note ul:last-child{margin-bottom:0}
+.evc{border:1px solid var(--rule);border-radius:16px;padding:18px 20px;margin:0 0 16px;scroll-margin-top:16px}
+.evc header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:10px}
+.evc h3 code{font-size:17px;background:none;padding:0;font-weight:600}
+.evc .req{font-size:12.5px;color:var(--ink-2);margin-left:auto}
+.evc p{font-size:15px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;margin:12px 0 4px}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.scr{list-style:none;padding:0;margin:0;font-size:14px}
+.scr li{padding:5px 0;border-bottom:1px solid var(--rule)}
+.scr b{font-family:var(--font-mono);font-size:12.5px;font-weight:600;margin-right:6px}
+.pt table{font-size:13.5px}
+.pt td:first-child{white-space:nowrap;width:1%}
+.vals{list-style:none;margin:0;padding:0}
+.vals li{margin:0 0 3px}
+.foot{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:13.5px;color:var(--ink-2);margin:8px 0 0}
+.tst{font-size:12.5px;font-weight:600;border-radius:999px;padding:1px 9px}
+.tst.ok{background:var(--ok-soft);color:var(--ok)}.tst.no{background:var(--hl)}
+.nt{font-size:13.5px;color:var(--ink-2);border-top:1px dashed var(--rule);padding-top:8px;margin:10px 0 0}
+pre{font-family:var(--font-mono);font-size:12.5px;line-height:1.55;background:var(--surface);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:8px 0 18px}
+.src{font-size:13.5px;color:var(--ink-2)}
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <p class="eyebrow">Gaplai · P1-8 sự kiện theo màn</p>
+  <h1>Bảng sự kiện Gaplai</h1>
+  <p class="lede">{{N}} sự kiện của YC-9, mỗi sự kiện gắn với màn, thao tác và thuộc tính cụ thể, cùng công thức của từng chỉ số Cổng 2. Không sự kiện nào mang nội dung bài, câu, từ hay link: mọi thuộc tính là giá trị liệt kê, số nhỏ hoặc đúng/sai.</p>
+  <div class="meta">
+    <span><strong>Phiên bản</strong> 0.2, 14/10/2026</span>
+    <span><strong>Trạng thái</strong> đã duyệt, là nguồn chuẩn cho đo lường (#81)</span>
+    <span><strong>Tệp</strong> events/events.json, events_source.py, test_events.py</span>
+  </div>
+  <nav class="toc" aria-label="Mục lục">
+    <a href="#kiem-tra">Kiểm tra</a><a href="#can-quyet">Đã quyết</a><a href="#theo-man">Theo màn</a><a href="#chi-so">Chỉ số</a><a href="#chung">Thuộc tính chung</a><a href="#su-kien">Từng sự kiện</a><a href="#cai-dat">Cài đặt dịch vụ</a>
+  </nav>
+</header>
+
+<section id="kiem-tra">
+<h2>Kiểm tra bằng prototype</h2>
+<div class="prose"><p>Prototype 0.5 ghi sự kiện ở bảng bên phải khung điện thoại, đúng lúc ứng dụng thật sẽ gửi. Bảng chỉ hiển thị, không gửi đi đâu. Sự kiện xảy ra khi chưa đồng ý hiện gạch ngang kèm lý do không gửi.</p></div>
+{{TEST}}
+</section>
+
+<section id="can-quyet">
+<h2>Đã quyết</h2>
+<div class="prose"><p>Đã ghi vào requirements 1.0 (YC-6.1, YC-6.5, YC-9).</p></div>
+<ol class="plain">{{DECISIONS}}</ol>
+</section>
+
+<section id="theo-man">
+<h2>Sự kiện theo màn</h2>
+<div class="tbl"><table style="min-width:520px">
+<thead><tr><th style="width:16%">Màn</th><th>Sự kiện có thể phát sinh</th></tr></thead>
+<tbody>{{SCREENS}}</tbody></table></div>
+<p class="src">Không phát sinh sự kiện: {{NOEV}}. Tải bộ dịch câu (LK-03) và đổi hiển thị (RD-03) không đo ở Bản 0.</p>
+</section>
+
+<section id="chi-so">
+<h2>Chỉ số và cách tính</h2>
+<div class="prose"><p>Đây là cách tính chuẩn theo quyết định #88 (YC-9.4).</p></div>
+<div class="tbl"><table style="min-width:820px">
+<thead><tr><th style="width:6%">Mã</th><th>Chỉ số và công thức</th><th style="width:20%">Ngưỡng</th><th style="width:22%">Sự kiện</th></tr></thead>
+<tbody>{{METRICS}}</tbody></table></div>
+</section>
+
+<section id="chung">
+<h2>Thuộc tính chung</h2>
+<div class="prose"><p>Mọi sự kiện có đúng bốn thuộc tính này, cộng tên sự kiện. Không gửi thêm thông tin thiết bị, vị trí, địa chỉ IP, màn hình đang xem hay chữ nào khác (YC-9.2, YC-9.5).</p></div>
+<div class="tbl"><table style="min-width:620px">
+<thead><tr><th style="width:15%">Thuộc tính</th><th>Nghĩa</th><th style="width:22%">Giá trị</th></tr></thead>
+<tbody>{{COMMON}}</tbody></table></div>
+</section>
+
+<section id="su-kien">
+<h2>Từng sự kiện</h2>
+{{CARDS}}
+</section>
+
+<section id="cai-dat">
+<h2>Cài đặt dịch vụ</h2>
+<div class="prose"><p>Đây là gợi ý cho lúc viết code sau Cổng 1, không phải việc bây giờ.</p></div>
+<ul class="plain">
+<li><b>Tự gửi bằng hàng đợi của ứng dụng, không dùng thư viện tự thu thập.</b> Ứng dụng đằng nào cũng cần hàng đợi trên máy để giữ sự kiện khi mất mạng (YC-9.3) và để xóa khi rút đồng ý (YC-6.4). Gửi thẳng tới API nhận sự kiện của PostHog (<code>/batch/</code>) thì gói tin chỉ có đúng các trường khai báo; thư viện mặc định thường tự thêm thông tin thiết bị và màn hình.</li>
+<li><b>Kiểm trước khi gửi:</b> mỗi bản ghi được so với <code>events.json</code>; tên hay giá trị nào không có trong đặc tả thì bỏ, không gửi.</li>
+<li><b>Trong dự án PostHog:</b> bật "Discard client IP data", tắt làm giàu GeoIP. Chọn vùng máy chủ (Mỹ hoặc EU) sau khi luật sư trả lời câu hỏi chuyển dữ liệu ra nước ngoài.</li>
+<li><b>Sentry:</b> chỉ khởi động khi đã đồng ý (#87), tắt gửi thông tin cá nhân mặc định, không chụp màn hình, lọc chữ trong thông báo lỗi và breadcrumb để không có chữ của bài, câu, từ hay link (YC-6.7).</li>
+</ul>
+<pre>{
+  "api_key": "&lt;project token&gt;",
+  "batch": [{
+    "event": "item_saved",
+    "timestamp": "2026-10-14T03:12:45.120Z",
+    "properties": {
+      "distinct_id": "3f2c…-uuid-v4",
+      "platform": "android", "app_version": "0.1.0",
+      "save_type": "new_item", "kind": "word", "sense": "default"
+    }
+  }]
+}</pre>
+<p class="src">Nguồn: <a href="https://posthog.com/tutorials/api-capture-events">PostHog, Using the PostHog API to capture events</a>; <a href="https://posthog.com/docs/privacy/data-storage.md">PostHog, Controlling data storage</a>.</p>
+</section>
+</div>

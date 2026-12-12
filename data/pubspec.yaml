@@ -1,0 +1,71 @@
+name: data
+description: A new Flutter package project.
+version: 0.0.1
+publish_to: none
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=1.17.0"
+
+dependencies:
+  # artemis: 7.1.0-beta.0
+  async: 2.11.0
+  connectivity_plus: 6.0.3
+  dartx: ^1.2.0
+  # Ghim cứng dio: bản 5.11+ thêm enum DioExceptionType.transformTimeout làm vỡ
+  # switch trong dio_exception_mapper.dart. 5.8.0+1 là bản cao nhất chưa có enum
+  # đó, khớp với phiên bản nhánh main đang chạy ổn định.
+  dio: 5.8.0+1
+  dio_cookie_manager: ^3.1.0
+  domain:
+    path: ../domain
+  encrypted_shared_preferences: ^3.0.1
+  flutter:
+    sdk: flutter
+  get_it: ^7.6.7
+  gql: ^1.0.0
+  gql_dio_link: ^1.0.1
+  gql_exec: ^1.0.0
+  gql_link: ^1.0.0
+  # graphql_flutter: 5.0.0
+  injectable: ^2.3.2
+  json_annotation: ^4.8.1
+  location: ^5.0.1
+  objectbox: ^2.1.1-dev.2
+  objectbox_flutter_libs: ^2.1.1-dev.2
+  path_provider: ^2.0.15
+  # Đọc DB từ điển SQLCipher mã hoá (bundle trong assets).
+  # Ghim 2.2.1: các bản 3.x kéo kotlin-stdlib 2.1.x, không tương thích Kotlin
+  # Gradle plugin 1.9.22 của dự án (lỗi "metadata version 2.1.0, expected 1.9.0").
+  sqflite_sqlcipher: 2.2.1
+  rxdart: ^0.27.7
+  shared:
+    path: ../shared
+  tuple: ^2.0.2
+  shared_preferences: any
+  freezed_annotation: any
+  # Tách nội dung chính của trang (chế độ đọc, YC-1.5). Thuần Dart, đã có
+  # trong cây phụ thuộc của app qua flutter_widget_from_html_core.
+  html: 0.15.7
+  # Dịch câu trên máy (YC-3.1). Ghim 0.11.1: bản cao nhất còn khớp toolchain
+  # (AGP 7.4.2, compileSdk 34, iOS 12+). 0.12.0 đòi iOS 15.5; từ 0.13.0 đòi
+  # compileSdk 35 + AGP 8.7; từ 0.13.1 đòi Flutter 3.32. Native:
+  # com.google.mlkit:translate:17.0.3 (Android), GoogleMLKit/Translate 6.0.0
+  # (iOS). Miễn phí, chạy trên máy; mô hình tải theo yêu cầu (~30 MB/ngôn ngữ).
+  google_mlkit_translation: 0.11.1
+  # AES-GCM cho tệp nghĩa có cấu trúc (assets/data/vocab_senses.bin). Đã có
+  # sẵn trong cây phụ thuộc qua encrypted_shared_preferences → encrypt.
+  pointycastle: 3.9.1
+dev_dependencies:
+  build_runner: ^2.4.9
+  flutter_lints: ^3.0.1
+  flutter_test:
+    sdk: flutter
+  freezed: ^2.4.7
+  injectable_generator: ^2.4.1
+  json_serializable: ^6.7.1
+  mocktail: ^1.0.3
+  objectbox_generator: ^2.1.1-dev.2
+
+objectbox:
+  output_dir: src/repository/source/database/generated
